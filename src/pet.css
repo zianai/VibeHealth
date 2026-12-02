@@ -1,0 +1,290 @@
+:root {
+  /* 人物设定里的三样：围裙白、裙摆深蓝、金饰。右键面板、设置页、气泡都从这里取色。 */
+  --apron: #fdf8ef;
+  --apron-deep: #f4edde;
+  --dress: #3d517e;
+  --dress-deep: #31406b;
+  --ink: #2e3752;
+  --gold: #b9903f;
+  --voice: "LXGW WenKai", "KaiTi", "STKaiti", "楷体", serif;
+  --ui: "DengXian", "等线", "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+/* 她说话用的字：霞鹜文楷，只带界面上用到的字（tools/build-font.cjs）。
+   透明窗口里的文字不走亚像素抗锯齿，系统楷体在这个字号上又细又虚，所以自带一款；
+   字体文件加载不了就退回系统楷体。 */
+@font-face {
+  font-family: "LXGW WenKai";
+  src: url("fonts/lxgw-wenkai-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.sprite-host {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 174px;
+  cursor: grab;
+  pointer-events: none;
+}
+
+.sprite-host:active {
+  cursor: grabbing;
+}
+
+.bubble {
+  pointer-events: auto;
+}
+
+.sprite-host .sprite {
+  position: absolute;
+  right: 4px;
+  bottom: 0;
+  width: 225px;
+  height: 170px;
+  pointer-events: none;
+}
+
+/* 每种姿态一个裁切盒。精灵图横向排帧，不再用 object-fit 切帧：
+   内层图宽 = 帧数 × 裁切盒宽，切帧的位移只写在内层图上；
+   轻跳和拖动压扁仍放在外层 .sprite 上，两套 transform 不见面。 */
+.sprite-host .sprite .clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  cursor: grab;
+}
+
+.sprite-host .sprite .clip:active { cursor: grabbing; }
+
+.sprite-host .sprite .clip img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: calc(100% * var(--frames, 1));
+  transform: translateX(0);
+  pointer-events: none;
+  /* 只给当前姿态加动画（见下面各 pose 规则）；隐藏的姿态不播，保持第 1 帧。 */
+  animation: none;
+}
+
+.pose-idle .sprite .clip[data-pose="idle"],
+.pose-still .sprite .clip[data-pose="still"],
+.pose-stretch .sprite .clip[data-pose="stretch"],
+.pose-doze .sprite .clip[data-pose="doze"],
+.pose-rub .sprite .clip[data-pose="rub"],
+.pose-look .sprite .clip[data-pose="look"],
+.pose-sleep .sprite .clip[data-pose="sleep"],
+.pose-stand .sprite .clip[data-pose="stand"],
+.pose-sip .sprite .clip[data-pose="sip"],
+.pose-drag .sprite .clip[data-pose="drag"],
+.pose-hop .sprite .clip[data-pose="hop"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 帧动画只加在当前姿态、且真的有精灵图（.sheet-ready，即帧数 > 1）的裁切盒上。
+   时长由 sprite.js 的表内联给出。单帧姿态保持上面的 animation: none，
+   否则位移会按单帧宽度滑动——那就是人物平移的原因。 */
+.pose-idle .sprite .clip.sheet-ready[data-pose="idle"] img,
+.pose-drag .sprite .clip.sheet-ready[data-pose="drag"] img,
+.pose-hop .sprite .clip.sheet-ready[data-pose="hop"] img {
+  animation-name: sheet8-loop;
+  animation-timing-function: step-end;
+  animation-iteration-count: infinite;
+}
+
+.pose-still .sprite .clip.sheet-ready[data-pose="still"] img,
+.pose-doze .sprite .clip.sheet-ready[data-pose="doze"] img,
+.pose-sleep .sprite .clip.sheet-ready[data-pose="sleep"] img,
+.pose-rub .sprite .clip.sheet-ready[data-pose="rub"] img,
+.pose-look .sprite .clip.sheet-ready[data-pose="look"] img,
+.pose-stand .sprite .clip.sheet-ready[data-pose="stand"] img {
+  animation-name: sheet6-loop;
+  animation-timing-function: step-end;
+  animation-iteration-count: infinite;
+}
+
+/* 伸懒腰和喝水只播一遍，停在最后一帧；宿主换回姿态类时动画自己重头播。 */
+.pose-stretch .sprite .clip.sheet-ready[data-pose="stretch"] img,
+.pose-sip .sprite .clip.sheet-ready[data-pose="sip"] img {
+  animation-name: sheet6-once;
+  animation-timing-function: step-end;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+}
+
+/* 整图呼吸已删：idle 和 still 都有自己的帧动画，身体不能又缩放又动。
+   轻跳（hop）和拖动压扁是操作反馈，保留在 .sprite 上。 */
+.pose-drag .sprite {
+  transform: translateY(5px) scale(1.03, 0.95);
+  transform-origin: center bottom;
+}
+.pose-hop .sprite {
+  animation: hop 0.48s ease;
+  transform-origin: center bottom;
+}
+
+.is-quiet { opacity: 0.92; }
+
+/* 气泡：她说的话。和右键面板一个做法——围裙白渐变打底、金线加一道绣线双描边、
+   靠人物那一侧收小角，尾巴指向她的头。 */
+.bubble {
+  position: absolute;
+  right: 8px;
+  bottom: 178px;
+  width: 284px;
+  box-sizing: border-box;
+  padding: 14px 16px 13px;
+  background: linear-gradient(165deg, #fffefb 0%, var(--apron) 62%, var(--apron-deep) 90%);
+  color: var(--ink);
+  border: 1px solid rgba(185, 144, 63, 0.85);
+  border-radius: 16px 16px 6px 16px;
+  font-family: var(--voice);
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  /* 投影要跟着卡片和尾巴合起来的轮廓走，box-shadow 做不到 */
+  filter: drop-shadow(0 8px 18px rgba(20, 28, 52, 0.24));
+}
+
+/* 内圈那道细绣线（围裙缝线的意思），同面板 */
+.bubble::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(185, 144, 63, 0.3);
+  border-radius: 12px 12px 3px 12px;
+  pointer-events: none;
+}
+
+.bubble[hidden] { display: none; }
+
+/* 尾巴：一小片围裙白，外缘描金。上端探进卡片里，让金线和绣线在根部断开，
+   不然两道线会横穿尾巴。 */
+.bubble::after {
+  content: "";
+  position: absolute;
+  right: 98px;
+  bottom: -9px;
+  width: 18px;
+  height: 15px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 15'%3E%3Cpath fill='%23f4edde' d='M2 0H16V6C14.5 9.5 10.5 12.5 4 14C7 11.5 6 8.5 2 6Z'/%3E%3Cpath fill='none' stroke='%23b9903f' stroke-opacity='.85' d='M16 6.5C14.5 9.5 10.5 12.5 4 14C7 11.5 6 8.5 2 6.5'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  pointer-events: none;
+}
+
+.bubble-text { margin: 0; }
+
+/* 休息倒数：同一个字，大一号，裙摆深蓝 */
+.countdown {
+  margin-top: 2px;
+  font-family: var(--voice);
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--dress);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown[hidden] { display: none; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  font-family: var(--ui);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+/* 气泡里的按钮：围裙白的药丸、金线边、裙摆深蓝的字，和设置页的选项同一个手感。 */
+.actions button {
+  flex: 0 0 auto;
+  border: 1px solid rgba(185, 144, 63, 0.8);
+  background: #fffefb;
+  color: var(--dress-deep);
+  border-radius: 999px;
+  padding: 5px 11px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.actions button:hover { background: #eef1f8; border-color: #6a80b0; }
+
+.actions button:active { background: #e2e8f4; }
+
+.actions button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@keyframes hop {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-8px); }
+}
+
+/* 逐帧停靠用 step-end：每个区间停住不动，到点直接跳下一帧。
+   8 帧落在第 0 到第 7 帧，终点是第 7 帧再落回第 0 帧收尾，
+   不会像把终点写成整幅图宽那样多闪一格空白。
+   位移写成图自身宽度的百分比（-100% × k ÷ 帧数），
+   桌宠 225px、预览 140px、设置页 118px 都成立。 */
+@keyframes sheet8-loop {
+  0% { transform: translateX(0); }
+  12.5% { transform: translateX(calc(-100% * 1 / 8)); }
+  25% { transform: translateX(calc(-100% * 2 / 8)); }
+  37.5% { transform: translateX(calc(-100% * 3 / 8)); }
+  50% { transform: translateX(calc(-100% * 4 / 8)); }
+  62.5% { transform: translateX(calc(-100% * 5 / 8)); }
+  75% { transform: translateX(calc(-100% * 6 / 8)); }
+  87.5% { transform: translateX(calc(-100% * 7 / 8)); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes sheet6-loop {
+  0% { transform: translateX(0); }
+  16.6667% { transform: translateX(calc(-100% * 1 / 6)); }
+  33.3333% { transform: translateX(calc(-100% * 2 / 6)); }
+  50% { transform: translateX(calc(-100% * 3 / 6)); }
+  66.6667% { transform: translateX(calc(-100% * 4 / 6)); }
+  83.3333% { transform: translateX(calc(-100% * 5 / 6)); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes sheet6-once {
+  0% { transform: translateX(0); }
+  16.6667% { transform: translateX(calc(-100% * 1 / 6)); }
+  33.3333% { transform: translateX(calc(-100% * 2 / 6)); }
+  50% { transform: translateX(calc(-100% * 3 / 6)); }
+  66.6667% { transform: translateX(calc(-100% * 4 / 6)); }
+  83.3333%,
+  100% { transform: translateX(calc(-100% * 5 / 6)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite { animation: none !important; }
+  .sprite .clip img { animation: none !important; }
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>护眼精灵</title>
+  <link rel="stylesheet" href="pet.css" />
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="mast">
+      <div class="sprite-host pose-idle" id="mark"></div>
+      <div>
+        <h1>护眼精灵</h1>
+        <p class="lede">待在角落。想起的时候才出声。</p>
+      </div>
+    </header>
+
+    <section class="now">
+      <div class="row">
+        <div>
+          <h2>安静一会儿</h2>
+          <p class="hint">开会、专注，或只是不想被叫。这段时间里，计时也停着。</p>
+        </div>
+        <button type="button" class="switch" id="quiet" aria-label="安静模式"><i></i></button>
+      </div>
+    </section>
+
+    <section data-feature="eyeEnabled">
+      <div class="row head">
+        <h2>望远</h2>
+        <button type="button" class="switch" data-setting="eyeEnabled" aria-label="开启护眼提醒"><i></i></button>
+      </div>
+      <div class="row">
+        <span>隔多久出声</span>
+        <div class="choices" data-setting="eyeIntervalMin" data-options="10,20,30,45,60" data-suffix=" 分钟"></div>
+      </div>
+      <div class="row">
+        <span>看远处</span>
+        <div class="choices" data-setting="restSec" data-options="10,20,30" data-suffix=" 秒"></div>
+      </div>
+      <div class="row">
+        <span>过一会儿</span>
+        <div class="choices" data-setting="postponeMin" data-options="5,10,15" data-suffix=" 分钟"></div>
+      </div>
+      <button type="button" class="try" data-preview="eye">让它现在说一句</button>
+    </section>
+
+    <section data-feature="standEnabled">
+      <div class="row head">
+        <h2>起身</h2>
+        <button type="button" class="switch" data-setting="standEnabled" aria-label="开启起身提醒"><i></i></button>
+      </div>
+      <p class="hint">关掉的时候完全不问。开了也只是问一句，不用回报做了没有。</p>
+      <div class="row">
+        <span>间隔</span>
+        <div class="choices" data-setting="standIntervalMin" data-options="30,45,60,90" data-suffix=" 分钟"></div>
+      </div>
+      <button type="button" class="try" data-preview="stand">试一次</button>
+    </section>
+
+    <section data-feature="waterEnabled">
+      <div class="row head">
+        <h2>喝水</h2>
+        <button type="button" class="switch" data-setting="waterEnabled" aria-label="开启喝水提醒"><i></i></button>
+      </div>
+      <div class="row">
+        <span>间隔</span>
+        <div class="choices" data-setting="waterIntervalMin" data-options="30,45,60,90" data-suffix=" 分钟"></div>
+      </div>
+      <button type="button" class="try" data-preview="water">试一次</button>
+    </section>
+
+    <section data-feature="bedtimeEnabled">
+      <div class="row head">
+        <h2>睡前</h2>
+        <button type="button" class="switch" data-setting="bedtimeEnabled" aria-label="开启睡前提醒"><i></i></button>
+      </div>
+      <div class="row">
+        <span>时间</span>
+        <input type="time" id="bedtime" />
+      </div>
+      <p class="hint">到点后的两小时里说一次。今天先不用提醒，当晚就不再说。</p>
+      <button type="button" class="try" data-preview="bedtime">试一次</button>
+    </section>
+
+    <section>
+      <div class="row">
+        <span>轻声一声</span>
+        <button type="button" class="switch" data-setting="sound" aria-label="提示音"><i></i></button>
+      </div>
+      <div class="row">
+        <span>登录后自己出来</span>
+        <button type="button" class="switch" data-setting="openAtLogin" aria-label="开机启动"><i></i></button>
+      </div>
+    </section>
+
+    <p class="foot">推迟、跳过、关掉，都不会被记下来。</p>
+  </main>
+  <script src="sprite.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

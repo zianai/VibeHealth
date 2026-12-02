@@ -1,0 +1,138 @@
+schema_version: 3
+protocol_version: "3.0"
+id: T-002-pose-anim
+status: awaiting-human-review
+goal: "把静态姿态做成短动画：每种姿态一张横向精灵图，CSS 裁切盒逐帧播，人物画法和边界不动。"
+scope:
+  - "播放器改裁切盒：sprite.js 姿态表（路径/帧数/毫秒/loop-once）+ pet.css steps 逐帧"
+  - "先只画 idle 8 帧（眨眼一次，发梢/鲸尾/裙摆 ±1-2px），接到 idle、drag、hop"
+  - "idle 有帧后去掉它的整图呼吸；still 未画帧前保留呼吸"
+  - "reduced-motion 停第 1 帧，轻跳也停"
+  - "通过后按同法补 still/stretch/sleep/rub/look/stand/sip"
+non_goals:
+  - "不改提醒文案、秒数、按钮、调度（scheduler.cjs 与 test 不动）"
+  - "不用 GIF/APNG/动图 WebP，不引新渲染库，不做 Live2D"
+  - "不放大窗口，不改人物位置和点击逻辑（main.cjs 光标穿透逻辑不动）"
+  - "一次性帧生成后其余姿态未获人确认前不动笔"
+acceptance:
+  - "第 1 帧逐像素等于现在的静图（idle: src/poses/idle.png sha256 472b976b5a0bd87f…）"
+  - "每帧 450×340，贴地底边（脚/裙底）偏差 ≤3px，悬空发梢不计"
+  - "伸懒腰、喝水只播一遍停最后一帧；隐藏姿态 animation-name: none"
+  - "npm run selftest 通过（含裁切盒在播、逐帧落在 225px 整数倍、步进变化）"
+  - "打盹、伸懒腰到点后自己切回待机（selftest ambient 段：时长临时缩到 400ms，两种各验一次）"
+  - "人看过桌宠确认脸、衣服、比例没漂——这一条只有人能判"
+  - "人看过打盹约 7 秒、伸懒腰约 3 秒后自己站回待机——这一条只有人能判"
+risk: low
+risk_reasons:
+  - local-reversible
+protected_paths: []
+context_refs:
+  - work/active/T-001-initial/task.yaml
+decision_refs: []
+evidence_refs: []
+updated: "2026-12-02"
+notes: >-
+  2026-11-19 播放器与 idle 精灵图已接好，selftest 通过。
+  精灵图 src/poses/sheets/idle.png (sha256 ecc88f428b5d54df…, 3600×340=8×450)
+  由 tools/make-sheets.js 生成（一次性工具，可删，不在运行路径）。
+  眨眼做法：眼窝整体取自 still.png（still 是整幅重绘，不能只抠眼睛矩形），
+  羽化边盖回 idle，只保留垂在眼前的发丝用 idle 自己的像素。
+  摆幅：发梢/鲸尾 ±1-2px、裙摆侧尖 ±1px（450 宽原图上），
+  第 0 帧无任何扭动。原静图 src/poses/*.png 一张未删未改。
+  2026-11-19 人指出伸懒腰/躺着会平移：6 帧 keyframes 的位移是图宽百分比，
+  单帧姿态（frames:1）图只有一格宽，被当成 6 帧宽算位移，逐步滑走。
+  修法：sprite.js 只给帧数>1 的裁切盒标 .sheet-ready，pet.css 三组姿态
+  动画规则都加该类；selftest 在护眼提醒（pose=rub，单帧）时断言
+  animation-name 为 none 且可见。单帧姿态显示原静图，等待各自精灵图。
+  2026-11-23 人指出切姿态人物大小跳：量了各图，站姿一家（rub/look/stand/sip
+  头宽 139-143 vs idle 151）同一档不动；sleep.png（趴睡，doze/sleep 共用）
+  画大了约 1.5 倍，是唯一离群。归一化：tools/make-sheets.js norm 模式，
+  绕底边中点 (225,336) 缩 0.68，头宽对齐 idle，输出 src/poses/norm/sleep.png
+  （新文件，原图未动，退回即把表指回 poses/sleep.png）。
+  以后画 doze/sleep 精灵图必须从 poses/norm/sleep.png 出发，别从原图。
+  2026-11-23 人批准逐张做，做完一张审一张。工具已改成 POSE_JOBS 按姿态
+  驱动（electron tools/make-sheets.js build <pose>）。
+  已完成：still 6 帧 4s（半幅度摆动，不眨眼，眼本来闭着），
+  sheets/still.png 已接（.sheet-ready 门控），呼吸动画随 still 接帧整个删掉
+  （idle/still 都有帧了，@keyframes breathe 不复存在）。
+  selftest 的 quiet 段现在断言 still 裁切盒播 sheet6-loop（reduced-motion 时 none）。
+  2026-11-23 still 经人审核通过。stretch 6 帧 1.2s 已做：只动画两条举着的手臂
+  （先挺 2 帧到最高，再 3 帧收回，once 停最后帧），头饰/脸/身体/鲸尾不动，
+  sheets/stretch.png (sha256 11f69d432864f22e…) 已接。
+  工具新增：debug-masks.png 掩膜覆盖图随每次 build 输出；savePng 会透传
+  渲染端错误；executeJavaScript 里数组字面量内联 .forEach 会莫名失败，
+  要先赋给具名 const 再调（MASKEPS 写法）。
+  2026-11-24 人反馈伸懒腰看不出变化：诊断成立——旧 stretch 只动两只拳头
+  1-2px 源像素，桌宠按一半大小显示（225px）屏上仅 0.5-1px，肉眼不可见。
+  重做：单椭圆罩整个上半身（头+呆毛+两臂+上躯干）ellipse (225,100,112,100)，
+  dy [0,-4,-8,-8,-3,0]，峰值 -8px 源 = 屏上 4px；腰以下羽化归零，
+  裙摆/鲸尾/脚不动（debug-motion 热图全集中在头臂胸，腰部 3× 放大无重影）。
+  ms 1200→1800：挺上 0.9s、顶点停 0.3s、收回 0.6s；末帧=第 0 帧内容，
+  once+forwards 停住即静图。sheets/stretch.png 新 sha256 2354a49b4663c849…
+  selftest ok。触发：pet.js armAmbient 每 36-88s，55% 是伸懒腰（其余打盹），
+  显示 3.2s（1.8s 动画 + 1.4s 静帧保持）。
+  2026-11-24 人指示继续下一姿态（stretch 视为通过）。
+  sleep（躺着，doze/sleep 共用）已做：从 norm/sleep.png 出发，单椭圆
+  (245,200,108,66) 罩头+帽+背+鲸尾，呼吸 dy [0,-2,-4,-4,-2,0]，峰值 -4px 源
+  = 屏上 2px，慢循环（doze 5s / sleep 3.5s）。羽化下缘 y≈289 收零：枕地的手、
+  下巴、发梢、裙边不动；Zzz 漂浮字在掩膜外保持静（第一版 rx 115 会蹭到
+  最左的 z，收到 108 排除）。脸部整体 w≥0.93 不错位；地线 6 帧偏差 0。
+  sheets/sleep.png sha256 5b0a497b7ea3ae28…。sprite.js doze/sleep 都指
+  sheets/sleep.png frames 6；selftest 的 bedtime 段新增断言：非 reduced-motion
+  时 sleep 裁切盒必须播 sheet6-loop（reduced 时 none）。
+  2026-11-24 人指示继续（sleep 视为通过）。
+  rub（揉眼）已做：两拳对相位小圆搓，椭圆 (168,150,22,18)/(274,145,22,18)，
+  dx ±3 源（屏 ±1.5px）交替 + dy ±1，1.2s 循环（护眼提醒时可见）。
+  脸中间鼻嘴、身体、地线不动（热图红只两团拳头）。sheets/rub.png
+  sha256 f2c2dc07250c46a2…。sprite.js rub frames 6。
+  selftest eye-prompt 段改断言：rub 必须播 sheet6-loop 且 running
+  （reduced 时 none）——原「单帧不动画」防护的语义升级为「只许正确循环」。
+  2026-11-24 人指示继续（rub 视为通过）。
+  look（远望）已做：睁眼望远 + 第 3 帧眨一次眼（467ms）+ 发梢/鲸尾半幅度摆，
+  2.8s 循环（休息提醒时可见）。眨眼的关键：look 和 still 两张脸 x 对齐
+  （左眼中心都 ≈x200，右眼 ≈x255）但 y 差十几像素，眼窝贴补不能同坐标搬——
+  patchEyes 每个 socket 新增 oy 取样偏移（左 oy 8 / 右 oy 4，从 still 更低处
+  取闭眼内容贴回 look 眼位），strandZone 做成参数（look [223,240]；
+  不能覆盖虹膜——蓝色虹膜会被颜色测试误判成发丝保留下来）。
+  眼窝按 6× 实测：look 左眼 x186-222 y119-150、右眼 x240-274 y105-138。
+  sheets/look.png sha256 6382a090ec196e00…。selftest rest 段新增断言
+  pose-look + look 裁切盒播 sheet6-loop。
+  2026-11-24 人指出揉眼动的是脸不是手：rub 掩膜当时是整图目测的，
+  椭圆中心 (168,150)/(274,145) 偏离实际拳头 9-22px——拳头只被低权重扫到，
+  罩住的多是脸颊头发，读感就是脸在动。6× 实测左拳 (177-204,153-170)、
+  右拳 (252-278,139-156)，重定椭圆 (190,164,16,12)/(265,151,13,11)；
+  拳头离闭眼线只有 2-3px，rub 任务羽化 0.35→0.2，眼线保证不动。
+  幅度 ±3→±4 源（屏 ±2px）。热图红两团正好压在拳头上，眼线静。
+  sheets/rub.png 新 sha256 2cb285f96dc70533…。
+  教训：掩膜坐标一律先 6× 放大实测再写，不要在整图上目测。
+  2026-11-24 人指出 look 眨眼时眼位偏低偏离正常位置：原目标定为「闭眼线贴
+  虹膜底端」，左眼落在眼缝 87% 高度、右眼 82%，睫毛吊在眼缝底。改为
+  「闭眼线贴眼缝垂直中部」（安静图自身就是这个比例）：左眼缝 119-150
+  中点 134.5 → oy 8→18；右眼缝 105-138 中点 121.5 → oy 4→16。
+  sheets/look.png 新 sha256 545de41453102607…。
+  2026-11-24 人指示继续（rub、look 均视为通过）。
+  stand（站立）已做：单椭圆 (218,139,112,98) 罩头+躯干+两臂，重心左右
+  轻移 dx [0,4,4,0,-4,-4]（屏 ±2px），1.6s 一来回。裙摆以下羽化收零
+  （w=0 在 y≈271，白褶边 275 起）：裙摆摩擦、鲸尾、双脚不动（热图确认，
+  裙摆过渡带 3× 放大无重影）。sheets/stand.png sha256 a40e8e519a350b5b…。
+  selftest stand 段新增断言 pose-stand + 播 sheet6-loop。
+  2026-11-24 人反馈起身摇摆「看着有点奇怪」：v2 差速（躯干先走头慢一拍）
+  仍不对；v3（人物完全不动、只裙摆+垂发轻晃）也没留住——人最终拍板：
+  「起身就保持静态」。stand 姿态表指回原静图 poses/stand.png frames 1
+  （与 sip 同款单帧静置路径，.sheet-ready 不加 → animation: none），
+  sheets/stand.png 留档不引用。selftest stand 探针改为断言恒不播
+  （stand-static），reduced/非 reduced 都 none。桌宠已重启。
+  2026-11-24 人随后拍板「伸懒腰也保持静态」：stretch 同样指回
+  poses/stretch.png frames 1（selftest 本无 stretch 断言，无需改）。
+  sheets/stretch.png 留档不引用。桌宠已重启。
+  待做：sip（最后一张）。
+  2026-12-02 人指示修「打盹到时不切回待机」。原因：armAmbient 起了伸懒腰/打盹后
+  只重画一次，到点没有人再重画（空闲时 viewModel 不变，主进程每秒的 tick 不广播），
+  所以上面写的 3.2s/7.2s 时长一直没生效，她会一直躺着或举着手，直到下一次点击、
+  拖动或提醒。修法：src/pet.js 把起势拆成 startAmbient(pose)，到点把 ambientUntil
+  归零再重画回待机，时长收在 AMBIENT_MS；scheduler、main.cjs 没动。
+  selftest 末尾新增 ambient 段：时长临时缩到 400ms，doze、stretch 各起一次，断言
+  姿态类名、报给主进程的姿态、到点回 idle；去掉到点重画后该段确实报
+  「doze did not settle back to idle」。npm test 28 条、selftest 绿，桌宠已重启。
+  待人现场看：打盹约 7 秒、伸懒腰约 3 秒后自己站回待机。
+  另：T-004-interaction（逐像素命中 + 面板贴人物轮廓）同日改完，也在等人现场审。

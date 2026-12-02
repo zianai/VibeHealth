@@ -1,0 +1,82 @@
+html,
+body {
+  height: auto;
+  overflow: auto;
+  background: #efe4d4;
+}
+
+.sheet {
+  padding: 36px 40px 48px;
+}
+
+.kicker {
+  margin: 0;
+  font-family: "DengXian", "等线", "Segoe UI", sans-serif;
+  letter-spacing: 0.22em;
+  font-size: 12px;
+  color: #6e8b72;
+}
+
+.sheet h1 {
+  margin: 4px 0 20px;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-weight: normal;
+  font-size: 42px;
+  letter-spacing: 0.14em;
+  color: #2c2825;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 140px);
+  gap: 10px 8px;
+}
+
+.grid figure {
+  margin: 0;
+}
+
+.grid .sprite-host {
+  position: relative;
+  width: 140px;
+  height: 106px;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  cursor: default;
+}
+
+.grid .sprite-host .sprite {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.grid .sprite-host::before { display: none; }
+
+.grid .sprite-host .sprite,
+.grid .sprite-host .sprite .clip { cursor: default; }
+
+.grid .pose-hop .sprite {
+  animation: none;
+  transform: translateY(-6px);
+}
+
+.grid figcaption {
+  text-align: center;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  color: #6d6258;
+  font-size: 16px;
+}
+
+.sample {
+  margin-top: 12px;
+  height: 150px;
+  position: relative;
+}
+
+.sample .bubble {
+  position: relative;
+  right: auto;
+  bottom: auto;
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>护眼精灵</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <div class="panel">
+    <header class="panel-head">
+      <span class="panel-title">护眼精灵</span>
+      <span class="panel-badge" hidden>安静中</span>
+    </header>
+    <div class="panel-status">
+      <div class="status-row" data-kind="eye"><span class="status-name">护眼休息</span><span class="status-value">—</span></div>
+      <div class="status-row" data-kind="stand"><span class="status-name">起身提醒</span><span class="status-value">—</span></div>
+      <div class="status-row" data-kind="water"><span class="status-name">喝水提醒</span><span class="status-value">—</span></div>
+    </div>
+    <div class="panel-actions">
+      <button type="button" data-panel="rest">现在就休息一下</button>
+      <button type="button" data-panel="quiet">安静一会儿</button>
+    </div>
+    <div class="panel-foot">
+      <button type="button" data-panel="settings">设置</button>
+      <button type="button" data-panel="hide">先躲起来</button>
+    </div>
+    <div class="panel-quit">
+      <button type="button" data-panel="quit">退出</button>
+    </div>
+  </div>
+  <script src="panel.js"></script>
+</body>
+</html>

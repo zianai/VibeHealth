@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+preview-*.png
+selftest-result.json
+# 精灵图工具的调试图，6MB，随时能重新生成
+tools/out/

@@ -1,0 +1,37 @@
+schema_version: 3
+protocol_version: "3.0"
+id: T-004-interaction
+status: awaiting-human-review
+goal: "重构右键交互：删掉悬停按钮，右键改为人物主题的独立面板小窗（状态一览 + 现在休息 + 安静开关 + 设置/躲起来/退出），面板贴着人物看得见的轮廓、压不到人物和气泡；桌宠窗口只有看得见的人物像素和气泡接点击。"
+scope:
+  - "src/pet.html 删除 .tools/.menu 与窗内面板，右键改为通知主进程开面板"
+  - "新增 src/panel.html / panel.css / panel.js：独立无边框透明小窗（260×334），裙摆深蓝渐变 + 金线双描边 + 绣线内框 + 金鲸尾标题/快捷项 + 右下鲸尾水印 + 气泡式收角"
+  - "electron/figure.cjs（新，纯计算）：姿态精灵图缩到显示尺寸取逐像素轮廓（各帧并集、alpha≥12 算看得见、外圈放宽 4px、hop 上移 8px）、点击命中、面板摆位；test/figure.test.cjs"
+  - "electron/main.cjs 命中：maskFor 用 nativeImage 读精灵图交给 figure.buildMask；checkCursor 取代「光标在窗口里就整扇接点击」；轮询兜底 + petWin.webContents 的 before-mouse-event（穿透时 Electron 转发的鼠标移动）当场重查；pet:layout 收渲染端报的 {pose, sprite, bubble}"
+  - "electron/main.cjs 面板：createPanelWindow 加载后量卡片矩形；placePanel 按人物轮廓摆（卡片离轮廓 8px，左→上→右，工作区内钳位，让开气泡）；blur 收起；hidePet/openSettings/rest:start/pointer-held 均收面板"
+  - "src/pet.js reportLayout：姿态、人物图、气泡在窗口里的位置变了就报给主进程；src/sprite.js 以 CommonJS 导出 POSES（hop 标 lift:8）；electron/preload.cjs 新增 getStatus/startRest/openPanel/hidePanel/setHitLayout"
+  - "package.json：npm test 同时跑 test/scheduler.test.cjs 与 test/figure.test.cjs"
+non_goals:
+  - "不改 src/scheduler.cjs、提醒文案、秒数、气泡按钮"
+  - "不改窗口尺寸（仍 300×360）、人物在窗口里的位置和大小、面板卡片的视觉与文案、托盘菜单"
+  - "不把气泡拆成独立窗口，不收紧拖动时的 clampPos（仍按窗口留 80px）"
+acceptance:
+  - "npm test 绿：scheduler 15 条 + figure 13 条；npm run selftest 退出码 0"
+  - "selftest panel：右下角时 side=left、卡片右缘离人物轮廓 8px、卡片在工作区内；selftest panel-edge：贴左缘躺着时 side=above、卡片底在人物顶上方 8px"
+  - "selftest hit-area：人物身上与外圈 4px 可点；再往外一格、人物图留白、气泡区、窗口外都穿透；气泡开着时气泡可点而空白仍穿透；停掉轮询后一条鼠标移动仍能让窗口接点击；躺着时站姿头部的位置穿透"
+  - "preview-panel.png / preview-panel-edge.png：人物窗口与面板窗口按屏幕真实相对位置的合成图（虚线框是窗口边界），供人核"
+  - "现场用真人鼠标核：空白处穿到桌面、人物身上点得到拖得动、右键面板贴着人物、甩过去立刻点不点空——只有人能判"
+risk: low
+risk_reasons: [local-reversible]
+protected_paths: []
+context_refs:
+  - work/active/T-003-ui-theme/task.yaml
+decision_refs: []
+evidence_refs: []
+updated: "2026-12-02"
+notes:
+  - "2026-11-24 人否掉旧右键交互，两问定案：悬停按钮全部去掉；面板要状态+休息+安静全量版。第一版面板放在桌宠窗口内，人复审指出两点：面板压住人物、UI 没和人物适配。第二版改为独立小窗：300×360 的窗口装不下不压人的面板是结构性问题，拆窗根治；视觉换成裙摆深蓝（#45578c→#31406b 渐变）、围裙白文字、金饰勾边、绣线内框、鲸尾水印，与 T-003 的配色纹样体系一致。收起方式：点别处（blur）、Esc、抓取/点按人物、休息/设置/躲起来动作。"
+  - "2026-12-02 人复审第二版：右键面板离人物太远，人物隐形体积占比太大。量过像素，两件事同根——都在贴 300×360 的窗口矩形而不是人物：站着的她只有 118×166、约 1.37 万像素（窗口的 12.6%），其余是气泡位（上方 190px）和姿态图左右各 54px 留白。面板贴窗口左边，截图里的空隙 139px = 面板阴影边 10 + 窗口左空位 71 + 姿态图留白 54；人物贴左缘时走「上方」分支，连气泡区一起让开（约 280px）。整扇窗口接点击是 2026-11-19 修「点击没反应」时的取舍，不是有意要这么大的命中区。"
+  - "2026-12-02 修法：逐像素命中 + 面板贴轮廓，可点区域 100% → 15.3%（idle）。实测到两件以后用得上的事：(1) Windows 上主进程 setTimeout 最快 15.6ms 一跳（设 16 实测 31ms，设 4 实测 15ms；开着 setInterval(1)、powerSaveBlocker、离屏窗口都不变），光靠轮询「甩到人物身上立刻点」会有一拍点空；(2) Electron 37 的 setIgnoreMouseEvents(true, {forward:true}) 在 Windows 上靠全局低级鼠标钩子把 WM_MOUSEMOVE PostMessage 给窗口，每条都先触发主进程 webContents 的 before-mouse-event（往自家测试窗投假消息实测 6 条全到、约 1-3ms），而 hookWindowMessage 收不到这类消息（走中间子窗口，不经过 PreHandleMSG）。所以「进入人物」靠转发的鼠标移动当场翻面，轮询只做兜底；停掉轮询后单靠一条鼠标移动翻面已写进 selftest。这两条来自读 Electron 源码加本机实测，换 Electron 大版本要重验。"
+  - "范围变化：原 non_goal「点击穿透逻辑一字未动」由人这次的直接指示取代——同一条反馈里的两件事同根，一并改；窗口尺寸、气泡、人物位置没动。npm test 28 条、selftest 绿，preview-panel.png / preview-panel-edge.png（两扇窗口按真实相对位置的合成图）已核，桌宠已用新代码重启。待人现场审：空白处穿透的手感、面板距离、快速点击不点空。"
+  - "2026-12-02 追记：人随后指示修「打盹到时不切回待机」。那属于 T-002 的姿态播放（src/pet.js 的 startAmbient 到点重画），记在 T-002-pose-anim 的 notes 里；selftest 相应多了 ambient 段。"

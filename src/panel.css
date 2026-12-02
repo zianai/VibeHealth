@@ -1,0 +1,159 @@
+/* 右键面板：独立小窗，贴在人物窗口旁边，永不盖住人物。
+   视觉取自人物本身：裙摆深蓝打底、围裙白文字、金饰勾边——
+   外圈金线 + 内圈细绣线（围裙缝线的意思），标题带金鲸尾，
+   右下角压一枚淡水印鲸尾；左下角收小圆角，和气泡同款话姿。 */
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  font-family: "DengXian", "等线", "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+.panel {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 236px;
+  box-sizing: border-box;
+  padding: 14px 16px 12px;
+  background: linear-gradient(165deg, #45578c 0%, #3a4a78 52%, #31406b 100%);
+  border: 1px solid rgba(185, 144, 63, 0.8);
+  border-radius: 16px 16px 16px 6px;
+  box-shadow: 0 12px 30px rgba(20, 28, 52, 0.4);
+  color: #f4f0e6;
+  font-size: 12.5px;
+}
+
+/* 内圈细绣线 */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(185, 144, 63, 0.3);
+  border-radius: 12px 12px 12px 4px;
+  pointer-events: none;
+}
+
+/* 右下角淡水印鲸尾 */
+.panel::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  bottom: -4px;
+  width: 70px;
+  height: 70px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fdf8ef' d='M10.9 22 L11.05 13.8 C9.6 13.6 7.8 12.9 6.5 11.3 C4.6 9.2 4.9 6.2 7.1 4.7 C8.4 5.6 9.7 6.5 10.6 8.0 C11.2 9.1 11.5 9.8 12 10.7 C12.5 9.8 12.8 9.1 13.4 8.0 C14.3 6.5 15.6 5.6 16.9 4.7 C19.1 6.2 19.4 9.2 17.5 11.3 C16.2 12.9 14.4 13.6 12.95 13.8 L13.4 22 Z'/%3E%3C/svg%3E") no-repeat center / contain;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-title {
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  color: #f6f1e4;
+}
+
+.panel-title::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b9903f' d='M10.9 22 L11.05 13.8 C9.6 13.6 7.8 12.9 6.5 11.3 C4.6 9.2 4.9 6.2 7.1 4.7 C8.4 5.6 9.7 6.5 10.6 8.0 C11.2 9.1 11.5 9.8 12 10.7 C12.5 9.8 12.8 9.1 13.4 8.0 C14.3 6.5 15.6 5.6 16.9 4.7 C19.1 6.2 19.4 9.2 17.5 11.3 C16.2 12.9 14.4 13.6 12.95 13.8 L13.4 22 Z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.panel-badge {
+  font-size: 11px;
+  line-height: 1;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #b9903f;
+  color: #2c3a5e;
+}
+
+.panel-badge[hidden] { display: none; }
+
+.panel-status {
+  margin: 10px 0 4px;
+  padding: 7px 0;
+  border-top: 1px solid rgba(244, 240, 230, 0.22);
+  border-bottom: 1px solid rgba(244, 240, 230, 0.22);
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  line-height: 1.9;
+}
+
+.status-name { color: #b9c4de; }
+
+.status-value {
+  color: #fdf8ef;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-row.off .status-value { color: #808cb0; }
+
+.panel-actions,
+.panel-foot,
+.panel-quit {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1px;
+  margin-top: 5px;
+}
+
+.panel button {
+  border: 0;
+  background: none;
+  color: #f2eee1;
+  text-align: left;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.panel button:hover { background: rgba(253, 248, 239, 0.12); }
+
+.panel button:focus-visible {
+  outline: 2px solid #b9903f;
+  outline-offset: 1px;
+}
+
+/* 快捷动作前的金鲸尾（同控制面板小节前缀的纹样） */
+.panel-actions button::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b9903f' d='M10.9 22 L11.05 13.8 C9.6 13.6 7.8 12.9 6.5 11.3 C4.6 9.2 4.9 6.2 7.1 4.7 C8.4 5.6 9.7 6.5 10.6 8.0 C11.2 9.1 11.5 9.8 12 10.7 C12.5 9.8 12.8 9.1 13.4 8.0 C14.3 6.5 15.6 5.6 16.9 4.7 C19.1 6.2 19.4 9.2 17.5 11.3 C16.2 12.9 14.4 13.6 12.95 13.8 L13.4 22 Z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.panel-quit {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(244, 240, 230, 0.18);
+}
+
+.panel-quit button { color: #9aa5c5; }
+
+.panel-quit button:hover { background: rgba(253, 248, 239, 0.08); }

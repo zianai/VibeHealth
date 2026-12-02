@@ -1,0 +1,36 @@
+schema_version: 3
+protocol_version: "3.0"
+id: T-003-ui-theme
+status: awaiting-human-review
+goal: "把控制面板、人物左侧功能模块、托盘/窗口图标改成符合人物设定的视觉（深蓝裙、围裙白、金饰、鲸尾纹样）。"
+scope:
+  - "src/settings.css 整体主题：冷瓷底、深蓝标题墨色、金色鲸尾前缀（h2/试一试）、选中项浅蓝、开关深蓝"
+  - "src/pet.css 拆分按钮规则：.tools/.menu（安静/设置/隐藏+右键菜单）换围裙白底深蓝字金边，顶部加小鲸尾标；.actions（气泡按钮）保持原暖色"
+  - "electron/icon.cjs 新增 trayPng：围裙白圆底 + 深蓝鲸尾鳍（旋转椭圆双瓣+深凹+短茎，4× 超采样）；main.cjs 托盘与设置窗图标改用 trayPng(48)"
+non_goals:
+  - "不改任何文案、按钮行为、秒数、调度、点击穿透"
+  - "不动气泡（提醒 UI 受 T-002 约束保护）和 pet.html 结构"
+acceptance:
+  - "npm run selftest 通过（设置窗仅断言文案，不受配色影响；preview-settings.png 供人核）"
+  - "人看过托盘图标、左侧功能模块、控制面板确认风格统一——这一条只有人能判"
+risk: low
+risk_reasons:
+  - local-reversible
+protected_paths: []
+context_refs:
+  - work/active/T-002-pose-anim/task.yaml
+decision_refs: []
+evidence_refs: []
+updated: "2026-11-24"
+notes: >-
+  2026-11-24 人提出三块 UI 改成符合人物设定。人物视觉语言取样自立绘：
+  深蓝裙 #3d517e/#4d639a、围裙白 #fdf8ef、金饰 #b9903f、蓝灰墨 #2e3752，
+  纹样用鲸尾（围裙绣样；图标几何照 idle.png 尾鳍描：双椭圆瓣外倾 30°
+  + 深凹楔 + 梯形茎）。旧圆脸图标 circlePng 仍保留在 icon.cjs 可回退
+  （main.cjs 改回一行即可）。气泡与提醒按钮刻意未动。
+  selftest 绿；preview-settings.png 已核。待人审：托盘图标、面板。
+  2026-11-24 追记：本任务给 .tools/.menu 的按钮样式已被 T-004-interaction
+  整体删除替换（悬停按钮取消，右键面板接手同套视觉）；气泡 .actions 暖色
+  未动，托盘/窗口图标仍待人审。
+  2026-12-02 追记：气泡连字体一起由 T-005-bubble-theme 换了装（人直接指示），
+  本任务「气泡刻意未动」的边界到此为止；托盘/窗口图标仍待人审。

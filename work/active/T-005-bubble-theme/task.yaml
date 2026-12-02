@@ -1,0 +1,35 @@
+schema_version: 3
+protocol_version: "3.0"
+id: T-005-bubble-theme
+status: awaiting-human-review
+goal: "说话的气泡和右键面板、设置页同一套视觉：围裙白卡片、金线加绣线、尾巴指向人物；字体换成自带的霞鹜文楷子集，不再用系统楷体。"
+scope:
+  - "src/pet.css：:root 换成人物配色的变量（围裙白/裙摆深蓝/金饰）和 --voice、--ui 两套字体；.bubble 渐变打底 + 金线 + ::before 绣线 + drop-shadow 投影，::after 改成描金的小尾巴、指向人物头顶；.countdown 和 .actions 按钮换成同色系；加 @font-face"
+  - "src/fonts/：lxgw-wenkai-medium.woff2（霞鹜文楷 Medium v1.530 的子集，46.9KB、267 字）、glyphs.txt、manifest.json、OFL.txt"
+  - "tools/build-font.cjs：从界面文案收字符表；带原字体路径时调用 fonttools 切子集并写 manifest"
+  - "test/bubble-font.test.cjs：文案用到的字都在字符表里、子集是照当前字符表切的、字体带许可且样式表要的文件都在；npm test 一并跑"
+  - "src/pet.js 开机时预先加载说话字体，第一句话不先闪系统楷体"
+  - "electron/main.cjs 的 selftest 加 voice-font 断言；README 补字体出处，并改正早已过时的「悬停」两处（悬停按钮 T-004 已删）"
+non_goals:
+  - "不改提醒文案、秒数、按钮行为和调度（scheduler.cjs 没动）"
+  - "不改气泡宽度和位置（仍 284px、右贴 8px、底 178px），不改面板和设置页的视觉"
+  - "面板标题、设置页标题仍是系统楷体；要不要一并换成这一款，等人定"
+acceptance:
+  - "npm test 绿（含 test/bubble-font.test.cjs 的 3 条）；npm run selftest 绿，含 voice-font（气泡用的是加载成功的霞鹜文楷）"
+  - "离屏对照图核过：点击台词、护眼提醒、休息倒数、睡前两行，各在浅色/深色/花哨背景上可读"
+  - "人看过桌上的气泡，认这套样式和字体——这一条只有人能判"
+risk: low
+risk_reasons: [local-reversible]
+protected_paths: []
+context_refs:
+  - work/active/T-004-interaction/task.yaml
+  - work/active/T-003-ui-theme/task.yaml
+decision_refs: []
+evidence_refs: []
+updated: "2026-12-02"
+notes:
+  - "2026-12-02 人指出气泡样式与整体风格格格不入，要连字体一起优化。原因：T-003 换装时刻意没动气泡（当时的 non_goal），气泡还是最早石子造型那套——暖纸 #fff8f1、棕字 #342d28、苔绿倒数、暖色药丸按钮；字体是系统楷体 20px。透明窗口里的文字走灰度抗锯齿，楷体在这个字号上又细又虚。"
+  - "字体为什么自带：这台机器上没有圆体，中文只有楷体/雅黑/等线/黑体，系统里挑不出合适的。选了霞鹜文楷 Medium（SIL OFL 1.1）。注意它的 OFL 多了一条附加许可：子集化或转成 WOFF/WOFF2 的修改版可以继续用保留字体名，前提是只作网页字体投递、不作为可安装的桌面字体发布——本项目的用法正好落在这一条里，别把这个 woff2 单独拿去当字体包装。界面文案一共只用 267 个字符（含数字标点），子集 46.9KB；对照过系统楷体、雅黑、等线、Noto Sans，文楷最贴人物、笔画最实。"
+  - "样式照右键面板的做法：围裙白渐变、金线加一道绣线双描边、右下收小角；尾巴从离右缘 48px 处移到人物头顶正上方（她的头心在窗口 x≈183）；投影用 drop-shadow，因为它跟着卡片和尾巴合起来的轮廓走，box-shadow 只跟矩形。离屏渲染（真实 pet.css 加精灵图）比过三种备选，都没采用：深蓝底同面板，在深色壁纸上会糊进背景；句首加金鲸尾像颗多余的子弹；按钮换成文楷会挤成两行。字距定在 0.03em，是为了让睡前那句断成「…把今天收 / 一收。」而不是拆开「收一收」。"
+  - "文案一个字没动；按钮行为、气泡宽度和位置没动；scheduler.cjs 没动。npm test 31 条、selftest 绿，桌宠已重启。待人现场看。"
+  - "同日另有 T-004-interaction（逐像素命中 + 面板贴人物轮廓）和 T-002 的打盹到点切回待机，也都在等人现场审。"

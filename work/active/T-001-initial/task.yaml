@@ -1,0 +1,28 @@
+schema_version: 3
+protocol_version: "3.0"
+id: T-001-initial
+status: implemented
+goal: "一只安静的 Windows 桌宠：到点提醒望远、可选起身和喝水、睡前收尾，推迟或跳过都不会被责备。"
+scope:
+  - "透明置顶桌宠：待机、伸懒腰、打盹、拖动、点击、隐藏、安静模式"
+  - "护眼默认 20 分钟一次、望远 20 秒，可推迟或跳过"
+  - "起身和喝水默认关闭，打开后只询问、不打卡"
+  - "睡前提醒每个夜晚一次，可当天关闭"
+  - "托盘和设置"
+non_goals:
+  - "不移植到 Tauri，除非以后要装 Rust"
+  - "不内置 DesktopMascot 的皮肤或 Live2D 模型"
+  - "不记录连续打卡，也不用指责的文案"
+  - "这一轮不做安装包"
+acceptance:
+  - "node --test test/scheduler.test.cjs 通过"
+  - "electron . --selftest 退出码为 0"
+risk: low
+risk_reasons:
+  - local-reversible
+protected_paths: []
+context_refs: []
+decision_refs: []
+evidence_refs: []
+updated: "2026-11-19"
+notes: "2026-11-19 用户否掉石子造型，桌宠换成用户提供的蓝发鲸尾女仆立绘。站立比心做待机，趴睡做打盹和睡前，其余姿势从站立图改出，透明底。提醒文案和计时规则没改。外观没有单独的人工验收。"

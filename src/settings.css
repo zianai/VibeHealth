@@ -1,0 +1,212 @@
+/* 控制面板主题：取自人物设定——深蓝裙 #3d517e、围裙白 #fdf8ef、金饰 #b9903f。
+   布局、文案、控件行为一律不动，只换视觉。鲸尾纹样作为小节与试一试的前缀。 */
+
+html,
+body {
+  height: auto;
+  min-height: 100%;
+  overflow: auto;
+  background:
+    radial-gradient(800px 240px at 0% -10%, rgba(255, 255, 255, 0.8), transparent 55%),
+    #f1f1f7;
+  color: #2e3752;
+  user-select: text;
+}
+
+.wrap {
+  padding: 28px 32px 48px;
+}
+
+.mast {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  margin-bottom: 8px;
+}
+
+.mast .sprite-host {
+  position: relative;
+  width: 118px;
+  height: 90px;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  flex: none;
+  cursor: default;
+}
+
+.mast .sprite-host .sprite {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mast .sprite-host::before { display: none; }
+
+.mast .sprite-host .sprite,
+.mast .sprite-host .sprite .clip { cursor: default; }
+
+h1 {
+  margin: 0;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 40px;
+  font-weight: normal;
+  letter-spacing: 0.12em;
+  color: #2c3a5e;
+}
+
+.lede,
+.hint,
+.foot {
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  color: #6b7286;
+}
+
+.lede {
+  margin: 4px 0 0;
+  font-size: 18px;
+}
+
+section {
+  padding: 16px 0 8px;
+  border-top: 1px solid #dfe0eb;
+}
+
+.now { border-top: 0; padding-top: 8px; }
+
+h2 {
+  margin: 0;
+  font-family: "DengXian", "等线", "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  color: #3d517e;
+}
+
+/* 小节名的鲸尾前缀（人物围裙上绣的那个纹样） */
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 7px;
+  vertical-align: -1.5px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b9903f' d='M10.9 22 L11.05 13.8 C9.6 13.6 7.8 12.9 6.5 11.3 C4.6 9.2 4.9 6.2 7.1 4.7 C8.4 5.6 9.7 6.5 10.6 8.0 C11.2 9.1 11.5 9.8 12 10.7 C12.5 9.8 12.8 9.1 13.4 8.0 C14.3 6.5 15.6 5.6 16.9 4.7 C19.1 6.2 19.4 9.2 17.5 11.3 C16.2 12.9 14.4 13.6 12.95 13.8 L13.4 22 Z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.hint,
+.foot {
+  margin: 6px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.foot { margin-top: 18px; }
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 10px 0;
+  font-family: "DengXian", "等线", "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+}
+
+.row > span {
+  flex: none;
+  padding-top: 5px;
+  white-space: nowrap;
+}
+
+.row.head { margin-bottom: 0; }
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.choices button {
+  border: 1px solid #d8daea;
+  background: transparent;
+  color: #39415e;
+  border-radius: 999px;
+  padding: 4px 9px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+}
+
+.choices button:hover { border-color: #6a80b0; }
+
+.choices button.on {
+  background: #e7ecf7;
+  border-color: #6a80b0;
+  color: #2c3a5e;
+}
+
+section.off .choices,
+section.off .hint,
+section.off input { opacity: 0.45; }
+
+.switch {
+  width: 46px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #d7d8e5;
+  position: relative;
+  cursor: pointer;
+  flex: none;
+  padding: 0;
+}
+
+.switch i {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fffdf8;
+  display: block;
+  transition: transform 0.18s ease;
+}
+
+.switch.on { background: #4d639a; }
+.switch.on i { transform: translateX(18px); }
+.switch:focus-visible { outline: 2px solid #3d517e; outline-offset: 3px; }
+
+.try {
+  margin-top: 8px;
+  border: 0;
+  background: transparent;
+  color: #3d517e;
+  padding: 0;
+  cursor: pointer;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 16px;
+}
+
+.try::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 5px;
+  vertical-align: -1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b9903f' d='M10.9 22 L11.05 13.8 C9.6 13.6 7.8 12.9 6.5 11.3 C4.6 9.2 4.9 6.2 7.1 4.7 C8.4 5.6 9.7 6.5 10.6 8.0 C11.2 9.1 11.5 9.8 12 10.7 C12.5 9.8 12.8 9.1 13.4 8.0 C14.3 6.5 15.6 5.6 16.9 4.7 C19.1 6.2 19.4 9.2 17.5 11.3 C16.2 12.9 14.4 13.6 12.95 13.8 L13.4 22 Z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.try:hover { color: #2c3a5e; }
+
+input[type="time"] {
+  border: 1px solid #d8daea;
+  background: #fdfcff;
+  color: #2e3752;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+}
