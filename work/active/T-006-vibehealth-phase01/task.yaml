@@ -1,0 +1,60 @@
+schema_version: 3
+protocol_version: "3.0"
+id: T-006-vibehealth-phase01
+status: awaiting-human-review
+goal: "VibeHealth Phase 01 产品定义落地：在 docs/vibehealth/phase01/ 沉淀待确认的 PRD、验收矩阵、仓库基线审计、决策登记与 Phase 02 交接，并把新版 PRD 与 eye-care-sprite 581e074 的真实代码逐项对齐。"
+scope:
+  - "docs/vibehealth/phase01/：PRD.md、ACCEPTANCE.md、BASELINE-AUDIT.md、DECISIONS.md、PHASE02-HANDOFF.md"
+  - "work/active/T-006-vibehealth-phase01/：本任务记录"
+  - "project/state.yaml：恢复焦点指向本任务"
+non_goals:
+  - "不修改 src、electron、test、tools、assets 下的任何代码与资源"
+  - "不修改 package.json 与 package-lock.json，不安装、升级或移除依赖"
+  - "不重构界面，不改提醒默认值与文案，不实施 Health Engine"
+  - "不提交、不推送、不建 PR，除非用户明确授权"
+  - "不运行 npm start、npm run selftest、npm run shot"
+  - "不读取用户数据，不联网核验医学信源，不做医学审核"
+  - "不替产品负责人确认 PRD：所有产品内容保持待确认"
+acceptance:
+  - "docs/vibehealth/phase01/ 下五份文档齐备；PRD 保留 R01–R09、P0/P1/P2、医疗边界与待确认状态；ACCEPTANCE 保留 A01–A40 与 G01–G08 且全部标为待测"
+  - "BASELINE-AUDIT 对 A01–A40 逐条给出基线差距，并区分实证、推断、未核验"
+  - "除新增文档与本任务记录外工作树无其他变化；npm test 仍为 31 条通过"
+  - "产品负责人审阅并签收 G01–G08——这一条只有人能判"
+risk: low
+risk_reasons: [local-reversible]
+protected_paths:
+  - src
+  - electron
+  - test
+  - tools
+  - assets
+  - package.json
+  - package-lock.json
+  - README.md
+  - .gitignore
+  - work/active/T-001-initial
+  - work/active/T-002-pose-anim
+  - work/active/T-003-ui-theme
+  - work/active/T-004-interaction
+  - work/active/T-005-bubble-theme
+context_refs:
+  - docs/vibehealth/phase01/PRD.md
+  - docs/vibehealth/phase01/ACCEPTANCE.md
+  - docs/vibehealth/phase01/BASELINE-AUDIT.md
+  - docs/vibehealth/phase01/DECISIONS.md
+decision_refs: []
+evidence_refs: []
+unresolved_choices:
+  - "PD-01 至 PD-15：待产品负责人确认，见 docs/vibehealth/phase01/DECISIONS.md 第 4 节"
+  - "MR-00 至 MR-07：待医学独立复核，见 DECISIONS.md 第 5 节"
+external_effects: none
+handoff_ref: docs/vibehealth/phase01/PHASE02-HANDOFF.md
+handoff_current: true
+updated: "2026-12-04"
+notes:
+  - "2026-12-04 人指示：正式进入 VibeHealth Phase 01 产品定义专项，按交付包 VibeHealth-Phase01-Product-Definition.zip（sha256 8f2087d7 开头）的执行约束，只做产品定义、文档落地与工程基线对齐；不改业务代码、不引新依赖、不重构界面、不实施 Health Engine；不擅自提交或推送。"
+  - "审计方式：通读全部 39 个受控文本文件；npm test 31 条全过（Node v24.13.0，实跑前后 git status 均为空）；对 src/scheduler.cjs 做只读内存探针。没有启动应用，没有跑 selftest 或 shot（会开窗、覆盖截图，而且本 worktree 的 node_modules/electron 下没有 dist 与 path.txt），没有读取用户数据，没有联网，没有做医学核验。"
+  - "交付包对代码的观察全部属实，但只覆盖 6 个文件。补齐后，与新版语义相悖的旧行为共 14 项，见 BASELINE-AUDIT 第 6 节；只读审计发现的缺陷与加固待办见第 7 节。"
+  - "既有问题，非本次引入，没有改动：项目记忆校验器 --full 对 T-002、T-003 的 task.yaml 报错，原因是 notes 用了块标量，而协议只接受扁平 YAML。"
+  - "2026-12-04 人同意后分四笔提交到本地分支 zianai/VibeHealth，没有推送：PRD 与验收矩阵、基线审计、决策登记，第四笔是交接记录、本任务记录与 project/state.yaml（恢复焦点按人的要求保持在 T-006）。交接记录 docs/vibehealth/phase01/PHASE02-HANDOFF.md 的 subject 绑定四份主文档在提交 670f959 时的内容；它们一旦再改动，就要把 subject 改绑到新的提交。"
+  - "等人做：审阅五份文档并签收 G01–G08；对 DECISIONS 第 4 节的 PD-01 至 PD-15 逐条拍板，其中 PD-06 与 PD-09 在 Phase 02 启动前必须有答案；指定独立医学审核人（PD-15）。"
