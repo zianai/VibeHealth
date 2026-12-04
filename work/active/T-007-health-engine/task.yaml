@@ -1,7 +1,7 @@
 schema_version: 3
 protocol_version: "3.0"
 id: T-007-health-engine
-status: implemented
+status: done
 goal: "VibeHealth Phase 02 健康决策引擎：在 src/health 新增纯逻辑、离线、可测试的 Health Engine（证据注册表、规则库、暴露计时、确定性求值、事件契约与状态机、迁移纯函数），不接入桌宠运行入口。"
 scope:
   - "src/health/：11 个 CommonJS 模块与 2 份 seed 数据"
@@ -26,7 +26,7 @@ acceptance:
   - "交付包 06 的 16 个场景全部有可执行断言"
   - "HE01 至 HE42 逐条有真实证据；E 与 M 部分如实标为未做"
   - "docs/vibehealth/phase02 六份文档齐备"
-  - "产品负责人对 G21 至 G26 的工程签收——尚未发生"
+  - "产品负责人对 G21 至 G26 的工程签收——已于 2026-12-04 完成，对象是提交 ff4dcb3"
 risk: low
 risk_reasons: [local-reversible]
 protected_paths:
@@ -75,5 +75,5 @@ notes:
   - "实现方式：11 个零依赖的 CommonJS 模块加 2 份原样落入的 seed 数据；107 条引擎测试，全部虚拟时间与合成事件；旧测试 31 条断言未改。开发中测试抓到并修掉 5 个问题，明细见 docs/vibehealth/phase02/IMPLEMENTATION-REPORT.md 第 4 节。"
   - "10 条证据全部 clinical pending；本次 HTTP 复查 4 条可达且措辞相符、6 条无法核实；没有指定独立医学审核人。release 模式的医学数值输出不可用。"
   - "既有问题，非本任务引入，没有改动：记忆校验器 --full 对 T-002、T-003 的 task.yaml 报错（notes 用了块标量）。本 worktree 没有安装 Electron 二进制，所以没有跑 selftest、shot、start。"
-  - "产品负责人于 2026-12-04 授权分三笔提交并推送 origin。上一会话在交接绑定处因限额中断；续作已重跑 npm test（31+107 全过）、修正 ENGINE-SPEC 模块计数与过期交接陈述。Phase 03 未获指令，不得启动。"
+  - "产品负责人于 2026-12-04 授权分三笔提交并推送 origin。同日签收 G21–G26（对象 ff4dcb3），任务据此结项。PD-05 与两条感知决定仍未决，Phase 03 未获指令，不得启动。"
   - "交接记录 docs/vibehealth/phase02/PHASE03-HANDOFF.md 的 subject 绑定引擎源码、数据、测试、package.json、Phase 02 其余五份文档与本任务记录的精确内容；它们每改动或提交一次，都要把 subject 改绑到当时的对象。"

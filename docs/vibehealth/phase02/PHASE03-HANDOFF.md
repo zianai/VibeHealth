@@ -1,6 +1,6 @@
 ---
 task_ref: "work/active/T-007-health-engine/task.yaml"
-subject: "git:60daed2cea0062f6443bbb6bb8440528961cc768"
+subject: "worktree:97e1d6a4b7739d83b6d69d738d35ed0ef14b272a1749f872af46c3b7aff5456d"
 subject_ref: ""
 subject_paths:
   - "src/health/actions.cjs"
@@ -42,12 +42,12 @@ subject_paths:
 |---|---|
 | 版本 | 1（2026-12-04） |
 | 性质 | Phase 02 → Phase 03（Context Engine）的交接件；同时是项目记忆协议里 T-007 的交接记录 |
-| 状态 | Phase 02 已实现、已测试、已提交到本地分支 `zianai/VibeHealth`，产品负责人已授权推送。**未获工程签收**。Phase 03 **没有获准启动** |
+| 状态 | Phase 02 已实现、已测试、已提交并推送。G21–G26 已于 2026-12-04 签收（对象 `ff4dcb3`）。Phase 03 **没有获准启动**；还差 PD-05、PD-18、PD-19 与 Electron 二进制 |
 | 配套 | [ENGINE-SPEC.md](ENGINE-SPEC.md) · [EVENT-CONTRACT.md](EVENT-CONTRACT.md) · [EVIDENCE-AUDIT.md](EVIDENCE-AUDIT.md) · [ACCEPTANCE.md](ACCEPTANCE.md) · [IMPLEMENTATION-REPORT.md](IMPLEMENTATION-REPORT.md) |
 
 ## 1. 这份文件是什么
 
-它是离开者的陈述。接手的人应当对照仓库核实，不要把它当作权威、批准或验证结论。文件头的 YAML 是项目记忆协议的交接元数据：`subject` 绑定引擎源码、数据、测试、`package.json`、Phase 02 其余五份文档与任务记录在提交 `60daed2` 时的精确内容；**本文件自身不在绑定范围内**。这些文件一旦被改动或提交，`subject` 就不再匹配，那时以文件本身为准。
+它是离开者的陈述。接手的人应当对照仓库核实，不要把它当作权威、批准或验证结论。文件头的 YAML 是项目记忆协议的交接元数据：`subject` 绑定引擎源码、数据、测试、`package.json`、Phase 02 其余五份文档与任务记录的精确内容；**本文件自身不在绑定范围内**。签收登记使这些文件离开了 `60daed2`，所以暂时改绑为工作树摘要。提交后再改绑到新提交。
 
 ## 2. 交接状态
 
@@ -60,7 +60,6 @@ subject_paths:
 
 ### 2.2 未完成
 
-- 产品负责人对 G21–G26 的工程签收。
 - 独立医学审核：10 条证据全部 pending，审核人未指定。
 - 真实平台的任何东西：OS 信号、真实时钟、系统时区、权限。
 - 持久化、Phase 04 的调度、界面。
@@ -98,8 +97,8 @@ subject_paths:
 
 ### 2.7 接手后的第一步
 
-1. 等产品负责人对 Phase 02 的 G21–G26 工程签收。
-2. 本文件头的 `subject` 已绑定 `git:60daed2cea0062f6443bbb6bb8440528961cc768`。绑定文件再改动或再提交时，要重新改绑。
+1. 等 PD-05、PD-18、PD-19 的答复，以及是否安装 Electron 二进制。
+2. 本文件头的 `subject` 在签收登记落盘后改绑为当前工作树摘要；提交后再改绑到新提交。
 3. §3 的进入条件满足后，为 Phase 03 建任务记录，把平台优先级写进它的范围，再把恢复焦点指过去。
 
 ## 3. Phase 03 进入条件
@@ -108,11 +107,11 @@ subject_paths:
 
 | # | 条件 | 现状 |
 |---|---|---|
-| EC-1 | 产品负责人对 Phase 02 的 G21–G26 做工程签收 | 未发生 |
-| EC-2 | 平台优先级有答案（Phase 01 DECISIONS 的 PD-05）。建议：Phase 03 先做 Windows——逐像素穿透等行为是按 Windows 实测调出来的，有基础 | 未决 |
+| EC-1 | 产品负责人对 Phase 02 的 G21–G26 做工程签收 | 满足：2026-12-04 签收，对象是提交 `ff4dcb3` |
+| EC-2 | 平台优先级有答案（Phase 01 DECISIONS 的 PD-05）。建议：Phase 03 先做 Windows——逐像素穿透等行为是按 Windows 实测调出来的，有基础 | 未决（建议已写入 DECISIONS PD-05） |
 | EC-3 | Phase 02 产出已提交 | 满足：已提交到本地分支 `zianai/VibeHealth`，产品负责人已授权推送 |
 | EC-4 | 获准安装 Electron 二进制。真实信号测试必须在真实应用进程里跑，纯 Node 测不了 | 未安装；需要用户同意 |
-| EC-5 | 两条 Phase 03 的产品决定：手动计时模式怎么做（没有工作代理授权时，用户自己开始/结束计时）；无输入阈值 5 分钟是否作为默认的 UX 参数 | 未决 |
+| EC-5 | 两条 Phase 03 的产品决定：手动计时模式怎么做（PD-18）；无输入阈值 5 分钟是否作为默认的 UX 参数（PD-19） | 未决（建议已写入 DECISIONS） |
 
 不挡进入、但要在 Phase 03 期间推进的：独立医学审核人（PD-15）。它挡的是任何带医学出处的数字，不挡感知本身。
 
@@ -152,7 +151,7 @@ subject_paths:
 
 | 类别 | 阻塞项 | 谁来解 |
 |---|---|---|
-| 产品决定 | G21–G26 的工程签收；PD-05 平台优先级；手动计时模式；无输入阈值 | 产品负责人 |
+| 产品决定 | PD-05 平台优先级；PD-18 手动计时；PD-19 无输入阈值 | 产品负责人 |
 | 医学 | 审核人未指定；E02、E03、E04、E06、E08、E09 六条来源本次无法核实 | 产品负责人（PD-15）与审核人 |
 | 环境 | Electron 二进制未安装；没有 macOS 真机与签名配置 | 需要用户同意安装；设备由产品负责人提供 |
 | 仓库 | 校验器对 T-002、T-003 的两个既有错误 | 由人决定何时修 |

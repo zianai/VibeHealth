@@ -28,3 +28,12 @@
 - Scope and conditions: 这是「交付包有要求」的情况，不属于「按建议」。交互层面的细节（要不要追问、怎么追问）仍未定。
 - Not decided: PD-04 的交互细节（Phase 04 之前）；PD-03 是否与设置页既有承诺逐字对齐（Phase 05 之前）。
 - Authority or source: direct human instruction（要求严格按交付包执行）加上交付包本身。
+
+## Phase 02 门禁签收
+
+- Question: Phase 02 的六条门禁 G21–G26 是否通过，Phase 02 能否结项。
+- Decision: 通过。产品负责人于 2026-12-04 签收了 G21–G26。Phase 02 Health Engine 专项据此结项。
+- Subject or revision: 签收对象是提交 `ff4dcb338360d73aeae7f2a7082713507518b01c`（分支 `zianai/VibeHealth`，已推送 origin）时的 Phase 02 产出：`src/health/`、`test/health/`、`docs/vibehealth/phase02/` 六份文档、T-007 任务与决策记录。同日在签收之后追加的登记性修订不在签收范围内。
+- Scope and conditions: 签收的是 Phase 02 的工程门禁。它不等于医学审核完成，不等于真实平台已验证，也不等于下达启动 Phase 03 的指令。PD-05（平台优先级）与两条感知决定（手动计时模式、无输入阈值）仍挡在 Phase 03 启动之前。
+- Not decided: PD-05；手动计时模式怎么做；无输入 5 分钟是否作为默认 UX 参数；PD-15；是否安装 Electron 二进制。
+- Authority or source: direct human instruction，2026-12-04，原话「签收 G21–G26」。
