@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0-draft",
+  "parameter_status": "UX_ENGINEERING_CANDIDATE_NOT_MEDICAL",
+  "defaults": {
+    "poll_ms": 5000,
+    "inactivity_threshold_sec": 300,
+    "max_interval_ms": 15000,
+    "wall_drift_tolerance_ms": 5000,
+    "manual_work_ttl_ms": 600000,
+    "task_hint_ttl_ms": 120000,
+    "retry_backoff_ms": 30000,
+    "focus_presets_minutes": [25, 50],
+    "work_proxy_consent": false,
+    "history_opt_in": false,
+    "notifications": false
+  },
+  "constraints": {
+    "max_interval_upstream_cap_ms": 60000,
+    "interval_requires_two_eligible_anchors": true,
+    "no_wall_time_backfill": true,
+    "actual_health_measurements": null,
+    "raw_samples_persisted": false,
+    "network_allowed": false,
+    "task_hint_live_allowed": false,
+    "synthetic_release_allowed": false
+  }
+}
