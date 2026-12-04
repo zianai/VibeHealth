@@ -1,0 +1,78 @@
+schema_version: 3
+protocol_version: "3.0"
+id: T-008-context-engine
+status: active
+goal: "VibeHealth Phase 03 上下文感知引擎：在 src/context 新增独立、可测试的 Context Engine（系统活动适配器、状态机、单调时钟、授权治理、Health 事件桥与合成 task_hint 端口），不接入桌宠正常启动路径。"
+scope:
+  - "src/context/：领域模块、fake/electron/task-hint 适配器与 signal-policy 种子"
+  - "test/context/：CE 与 CTX-F01..F28 自动化测试"
+  - "scripts/context-probe.cjs：隔离实机探测入口"
+  - "package.json 的 scripts：新增 test:context，test 串联 legacy + health + context"
+  - "docs/vibehealth/phase03/：规格、桥接、能力矩阵、验收、平台验证、实现报告、Phase 04 交接"
+  - "docs/vibehealth/phase01/DECISIONS.md：登记 PC-10 与 PD-05/18/19"
+  - "work/active/T-008-context-engine/：本任务记录与决策记录"
+  - "project/state.yaml：恢复焦点指向本任务"
+non_goals:
+  - "不修改 electron 目录与现有正常启动路径"
+  - "不提前开发真实 Coding Agent 集成、Companion Agent、桌宠视觉重构或云服务"
+  - "不安装、升级或移除依赖；不改 package-lock.json"
+  - "不接入 Phase 04 的提醒合并、冷却与时机选择"
+  - "不做界面、真实 state.json 读写与持久化时间线"
+  - "不把键鼠活动等同于久坐或真实用眼；不采集键盘内容、用户代码、屏幕截图或未授权个人数据"
+  - "不运行 npm start、npm run selftest、npm run shot，除非用户明确授权 opt-in 探测"
+  - "不提交、不推送、不发布，除非用户明确授权"
+  - "不伪造真实 OS 探测或医学审核结果"
+acceptance:
+  - "npm test 退出码 0：旧测试 31、Health 107、Context 53，无失败无跳过"
+  - "CTX-F01 至 F28 全部有可执行断言"
+  - "CE01 至 CE48 逐条有真实证据；真实 OS 与性能测如实标 BLOCKED/NOT_RUN"
+  - "docs/vibehealth/phase03 七份文档齐备"
+  - "不擅自提交或推送"
+risk: low
+risk_reasons: [local-reversible]
+protected_paths:
+  - electron
+  - src/scheduler.cjs
+  - src/pet.js
+  - src/pet.html
+  - src/pet.css
+  - src/panel.js
+  - src/panel.html
+  - src/panel.css
+  - src/settings.js
+  - src/settings.html
+  - src/settings.css
+  - src/sprite.js
+  - src/preview.js
+  - src/preview.html
+  - src/preview.css
+  - src/fonts
+  - src/poses
+  - assets
+  - tools
+  - test/scheduler.test.cjs
+  - test/figure.test.cjs
+  - test/bubble-font.test.cjs
+  - package-lock.json
+  - README.md
+  - work/active/T-007-health-engine
+context_refs:
+  - docs/vibehealth/phase03/CONTEXT-SPEC.md
+  - docs/vibehealth/phase03/EVENT-BRIDGE.md
+  - docs/vibehealth/phase03/ACCEPTANCE.md
+  - docs/vibehealth/phase02/EVENT-CONTRACT.md
+  - docs/vibehealth/phase02/ENGINE-SPEC.md
+  - docs/vibehealth/phase01/PRD.md
+  - docs/vibehealth/phase01/DECISIONS.md
+decision_refs:
+  - work/active/T-008-context-engine/decisions.md
+evidence_refs: []
+external_effects: none
+handoff_ref: docs/vibehealth/phase03/PHASE04-HANDOFF.md
+handoff_current: true
+updated: "2026-12-04"
+notes:
+  - "2026-12-04 人下达 Phase 03 开发指令：按交付包 VibeHealth-Phase03-Context-Engine.zip（sha256 54f41d6428a335e50f9a3eb4a83ad234a48ba97ac1a9b8711402a6d023fac572）的 07-CODEX-PROMPT.md 执行；本专项授权实际代码开发；禁止键鼠=久坐/真实用眼；禁止采集键盘内容、代码、截图与未授权个人数据；Phase 02 接口不兼容时允许独立模块加合成测试并明确阻塞真实联调；不提前真实 Agent/Companion/视觉重构/云；不改现有启动路径；不擅自提交、推送或发布。"
+  - "交付包规定 Windows 优先、5s 轮询、5 分钟无输入不确定、15s 间隔上限、10 分钟仍在工作 TTL。Health 契约不接受 user_self_report 的 WORK_INTERVAL，失败闭合。"
+  - "本 worktree 没有安装 Electron 二进制，真实 OS P01–P14 标 BLOCKED/NOT_RUN。"
+  - "产品负责人于 2026-12-04 授权提交并推送 origin。T-007 的 G21–G26 签收登记一并入仓。"
