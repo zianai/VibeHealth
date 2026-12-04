@@ -37,6 +37,8 @@
 
 交付包日期 2026-12-03，自述「设计候选基线」「依据只读获取的 README、package.json、electron/main.cjs（前部）、electron/preload.cjs、src/scheduler.cjs、test/scheduler.test.cjs 制作，非完整仓库审计。未运行测试、未改动仓库、未实施正式医学审核」。原件在仓库之外，没有随仓库存档。
 
+交付包反复引用的 Phase 00 调研不在包里；它由产品负责人在 2026-12-04 另行提供，已落入 `docs/vibehealth/phase00/MEDICAL-EVIDENCE-RESEARCH.md`。本审计不涉及它的医学内容。
+
 ### 1.2 环境【实证】
 
 | 项 | 观察结果 |
