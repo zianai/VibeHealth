@@ -1,6 +1,6 @@
 ---
 task_ref: "work/active/T-008-context-engine/task.yaml"
-subject: "git:87e24618516cb7dc0e206f80bdccb9191ae16d12"
+subject: "git:71a1a2eedb3e891e84ec065d51cfc9964de7b968"
 subject_ref: ""
 subject_paths:
   - "src/context/adapters/electron.cjs"
@@ -47,7 +47,7 @@ subject_paths:
 
 ## 1. 这份文件是什么
 
-离开者的陈述。接手的人应当对照仓库核实。文件头 `subject` 绑定 Context 源码、测试、probe、`package.json`、Phase 03 其余文档与任务记录在提交 `87e2461` 时的精确内容；**本文件自身不在绑定范围内**。这些文件一旦被改动或提交，`subject` 就不再匹配，那时以文件本身为准。
+离开者的陈述。接手的人应当对照仓库核实。文件头 `subject` 绑定 Context 源码、测试、probe、`package.json`、Phase 03 其余文档与任务记录在提交 `71a1a2e` 时的精确内容；**本文件自身不在绑定范围内**。这些文件一旦被改动或提交，`subject` 就不再匹配，那时以文件本身为准。
 
 ## 2. 交接状态
 
