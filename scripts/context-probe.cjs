@@ -48,7 +48,7 @@ try {
 const { app } = electron
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vh-context-probe-'))
 app.setPath('userData', tmp)
-app.setAppUserModelId('com.eyecare.sprite.context-probe')
+app.setAppUserModelId('com.vibehealth.context-probe')
 
 const { createElectronAdapter, inspectPowerMonitor } = require('../src/context/adapters/electron.cjs')
 const { createContextController } = require('../src/context/index.cjs')

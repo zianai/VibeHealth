@@ -53,7 +53,7 @@ test('HE03: the desk pet runtime entry, the old scheduler and the old tests are 
   assert.equal(pkg.main, 'electron/main.cjs', 'the Electron entry is unchanged')
   for (const file of ['electron/main.cjs', 'electron/preload.cjs', 'src/scheduler.cjs', 'src/pet.js', 'src/panel.js', 'src/settings.js']) {
     const text = fs.readFileSync(path.join(ROOT, file), 'utf8')
-    assert.equal(/health/.test(text), false, `${file} does not reference the health engine`)
+    assert.equal(/src\/health/.test(text), false, `${file} does not reference the health engine`)
   }
   for (const file of ['test/scheduler.test.cjs', 'test/figure.test.cjs', 'test/bubble-font.test.cjs']) {
     assert.ok(fs.existsSync(path.join(ROOT, file)), `${file} still exists`)

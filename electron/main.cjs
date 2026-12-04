@@ -18,10 +18,21 @@ const shot = process.argv.includes('--shot')
 const preload = path.join(__dirname, 'preload.cjs')
 
 if (selftest || shot) {
-  app.setPath('userData', path.join(os.tmpdir(), selftest ? 'eye-care-sprite-selftest' : 'eye-care-sprite-shot'))
+  app.setPath('userData', path.join(os.tmpdir(), selftest ? 'vibehealth-selftest' : 'vibehealth-shot'))
+} else {
+  const appData = app.getPath('appData')
+  const next = path.join(appData, 'VibeHealth')
+  const legacy = path.join(appData, '护眼精灵')
+  const nextState = path.join(next, 'state.json')
+  const legacyState = path.join(legacy, 'state.json')
+  if (!fs.existsSync(nextState) && fs.existsSync(legacyState)) {
+    fs.mkdirSync(next, { recursive: true })
+    fs.copyFileSync(legacyState, nextState)
+  }
+  app.setPath('userData', next)
 }
 
-app.setAppUserModelId('com.eyecare.sprite')
+app.setAppUserModelId('com.vibehealth.app')
 
 const gotLock = app.requestSingleInstanceLock()
 if (!gotLock) {
@@ -178,7 +189,7 @@ function rebuildTray() {
   if (!tray || !state) return
   const quiet = state.runtime.quiet
   const hidden = state.runtime.hidden
-  tray.setToolTip(quiet ? '护眼精灵 · 安静' : '护眼精灵')
+  tray.setToolTip(quiet ? 'VibeHealth · 安静' : 'VibeHealth')
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: hidden ? '出来一下' : '先躲起来', click: () => (hidden ? showPet() : hidePet()) },
     { label: quiet ? '结束安静' : '安静一会儿', click: () => toggleQuiet() },
@@ -417,7 +428,7 @@ function openSettings() {
     show: false,
     autoHideMenuBar: true,
     backgroundColor: '#F3EADF',
-    title: '护眼精灵',
+    title: 'VibeHealth',
     icon: nativeImage.createFromBuffer(trayPng(48)),
     webPreferences: {
       preload,

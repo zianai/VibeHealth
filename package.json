@@ -1,9 +1,9 @@
 {
-  "name": "eye-care-sprite",
-  "productName": "护眼精灵",
+  "name": "vibehealth",
+  "productName": "VibeHealth",
   "version": "0.1.0",
   "private": true,
-  "description": "安静待在角落的护眼桌宠",
+  "description": "安静待在角落的桌面健康伴侣",
   "main": "electron/main.cjs",
   "scripts": {
     "start": "electron .",

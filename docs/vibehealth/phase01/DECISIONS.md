@@ -3,7 +3,7 @@
 | 项 | 内容 |
 |---|---|
 | 版本 | 1 · 落地版 1（2026-12-04） |
-| 状态 | **登记册**，不是签收单。§1 的十条有直接人类指令依据（含 Phase 01 / Phase 02 门禁签收与 Phase 03 启动）；§4 没有被逐条答复，其中 PD-06、PD-09 已按建议定下，PD-03、PD-04、PD-16 已由 Phase 02 交付包规定，PD-05、PD-18、PD-19 已由 Phase 03 交付包规定 |
+| 状态 | **登记册**，不是签收单。§1 的十一条有直接人类指令依据（含 Phase 01 / Phase 02 门禁签收、Phase 03 启动与产品更名）；§4 没有被逐条答复，其中 PD-06、PD-09 已按建议定下，PD-03、PD-04、PD-16 已由 Phase 02 交付包规定，PD-05、PD-18、PD-19 已由 Phase 03 交付包规定，PD-08 已定为 VibeHealth |
 | 对齐的代码基线 | eye-care-sprite `581e074` |
 | 配套 | [PRD.md](PRD.md) · [ACCEPTANCE.md](ACCEPTANCE.md) · [BASELINE-AUDIT.md](BASELINE-AUDIT.md) · [PHASE02-HANDOFF.md](PHASE02-HANDOFF.md) |
 
@@ -13,7 +13,7 @@
 
 | 类 | 含义 | 条数 |
 |---|---|---|
-| §1 已确认 | 有直接的人类指令作依据 | 10 |
+| §1 已确认 | 有直接的人类指令作依据 | 11 |
 | §2 现行产品基线 | 过去由人定下的方向，现在仍然有效，除非被显式取代 | 6 |
 | §3 产品设计建议 | 提出来了，但**没有人确认过** | 15 |
 | §4 待产品负责人确认 | 只有本人能拍板的产品选择 | 19 |
@@ -42,6 +42,7 @@
 | PC-08 | 启动 Phase 02「Health Engine V1.0」开发，按交付包 `07-CODEX-PROMPT.md` 执行：不改桌宠运行入口，不提前做真实 OS 感知、Agent、视觉重构、云端服务；不伪造健康数据、测试结果或审核记录；未经医学审核的参数不作为正式医学建议发布；不擅自提交、推送、发布 | Phase 02。正式记录在 `work/active/T-007-health-engine/decisions.md` |
 | PC-09 | **签收 Phase 02 门禁 G21–G26**（原话「签收 G21–G26」）。签收对象是提交 `ff4dcb3` 时的 Phase 02 产出 | Phase 02 结项。它**不**等于医学审核完成，也**不**等于 PD-05 与两条感知决定有了答案，也**不**等于下达了启动 Phase 03 的指令 |
 | PC-10 | 正式进入 VibeHealth Phase 03「Context Engine V1.0」，按交付包 `07-CODEX-PROMPT.md` 执行：不改桌宠运行入口；不提前真实 Agent / Companion / 视觉重构 / 云；禁止键鼠=久坐或真实用眼；禁止采集键盘内容、代码、截图与未授权个人数据；不伪造测试；不擅自提交、推送、发布 | Phase 03。正式记录在 `work/active/T-008-context-engine/decisions.md`。据此 PD-05、PD-18、PD-19 按交付包规定落地 |
+| PC-11 | 产品名、npm 包名改为 VibeHealth。GitHub 仓库已是 `zianai/VibeHealth`。界面显示名与 `productName` 用 `VibeHealth`；npm `name` 用小写 `vibehealth`。旧安装的 `state.json` 从「护眼精灵」目录复制到 `VibeHealth`，不丢设置 | 产品标识。据此 PD-08 已定 |
 
 PC-01 到 PC-04 是**流程约束**，不是对 PRD 产品内容的确认。PC-05、PC-09 是对文档与工程门禁的签收。产品内容本身仍然在 §3 和 §4 里，按下面的状态逐条看。
 
@@ -89,6 +90,7 @@ PC-01 到 PC-04 是**流程约束**，不是对 PRD 产品内容的确认。PC-0
 > - **已按建议定下**：PD-06、PD-09。
 > - **已由 Phase 02 交付包规定，引擎照此实现**：PD-03（默认不持久化行为历史，开启后只把最小字段的自报行动交给存储端口，处置记录不进历史）；PD-04（计时结束不等于确认，无响应是未知）；PD-16（用户直接填计划入睡时间，提前量可配）。
 > - **已由 Phase 03 交付包规定，Context Engine 照此实现**（PC-10）：PD-05、PD-18、PD-19。
+> - **已定产品标识**（PC-11）：PD-08。
 > - **仍然未决**：其余各条。
 
 ### PD-01 安静与躲起来的新语义，以及旧用户怎么迁移
@@ -175,10 +177,11 @@ PC-01 到 PC-04 是**流程约束**，不是对 PRD 产品内容的确认。PC-0
 
 ### PD-08 工作名与代码标识
 
+- **状态**：**已定**（2026-12-04，PC-11）。
 - **问题**：VibeHealth 这个名字用到什么程度？产品显示名、包名、应用标识、数据目录要不要跟着改？
-- **现状**【实证】：`name: eye-care-sprite`、`productName: 护眼精灵`、应用标识 `com.eyecare.sprite`；数据目录按 productName 命名【推断】。
-- **建议**：专项与文档用 VibeHealth；代码标识与数据目录在迁移方案定稿并验证之前**不改**，免得旧设置被留在原目录。正式品牌（PRD §11.1）另议。
-- **最晚**：任何改名动作之前。
+- **决定**：产品显示名与 Electron `productName` 为 `VibeHealth`；npm `name` 为 `vibehealth`（包名小写）；Windows 应用标识为 `com.vibehealth.app`。数据目录改用 `%AppData%/VibeHealth`；若本机只有旧的 `%AppData%/护眼精灵/state.json`，启动时复制过去，不丢设置。GitHub 仓库为 `zianai/VibeHealth`。
+- **现状**【实证，改名前】：`name: eye-care-sprite`、`productName: 护眼精灵`、应用标识 `com.eyecare.sprite`。
+- **未定**：正式品牌检索与对外商标（PRD §11.1）。
 - **牵连**：A02、A33；PRD §7 落地补充。
 
 ### PD-09 Phase 02 的范围切分

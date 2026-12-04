@@ -1,7 +1,7 @@
 schema_version: 3
 protocol_version: "3.0"
 project_id: EYE_CARE_SPRITE
-project_name: "护眼精灵"
+project_name: "VibeHealth"
 status: active
 active_task: T-008-context-engine
 updated: "2026-12-04"
