@@ -1,6 +1,6 @@
 ---
 task_ref: "work/active/T-006-vibehealth-phase01/task.yaml"
-subject: "git:0803fdb648c0d00dc1e6f57d36221a8677733f3f"
+subject: "git:60daed2cea0062f6443bbb6bb8440528961cc768"
 subject_ref: ""
 subject_paths:
   - "docs/vibehealth/phase01/PRD.md"
@@ -15,7 +15,7 @@ subject_paths:
 |---|---|
 | 版本 | 2（2026-12-04，登记门禁签收与 Phase 00 调研之后的更新；版本 1 是签收时的 `15cc98c`） |
 | 性质 | Phase 01 → Phase 02 的交接件；同时是本仓库项目记忆协议里 T-006 的交接记录 |
-| 状态 | Phase 01 门禁已签收，专项已结项。进入条件 EC-1、EC-2、EC-4、EC-5、EC-7 已满足；EC-3 只差医学审核人。Phase 02 的启动以产品负责人的开发指令为准（2026-12-04 已下达） |
+| 状态 | Phase 01 门禁已签收，专项已结项。进入条件 EC-1、EC-2、EC-4、EC-5、EC-6、EC-7 已满足；EC-3 只差医学审核人。Phase 02 已按产品负责人 2026-12-04 的开发指令实施，并已提交到本地分支 |
 | 内容 | 交接状态、Phase 02 进入条件、Health Engine 最小接口、测试策略、可先用 mock 验证的规则、依赖阻塞、Evidence Registry 审核任务 |
 | 没有的 | 没有任何实现代码；§4–§9 的设计没有被逐条确认过 |
 
@@ -37,7 +37,7 @@ subject_paths:
 
 ### 2.2 未完成
 
-- DECISIONS §4 的产品选择 PD-01…PD-17、§5 的医学复核 MR-00…MR-07 全部未决。门禁签收没有逐条答复它们。
+- DECISIONS §4：PD-06、PD-09 已按建议定下；PD-03、PD-04、PD-16 已由 Phase 02 交付包规定并由引擎实现。其余产品选择与 §5 的医学复核 MR-00…MR-07 仍未决。门禁签收没有逐条答复它们。
 - 签收之后追加的修订（登记签收、接入 Phase 00、DECISIONS 新增五条）不在签收范围内。产品负责人随后授权「文档里没有要求的按建议」处理，它们已提交为 `f1b9fbc` 与 `0803fdb`，但**没有被逐条过目**。
 - 没有验证的：`npm run selftest`、真实桌面上的一切、macOS、性能、医学信源。BASELINE-AUDIT §12 列了 16 项未核验。
 
@@ -45,7 +45,7 @@ subject_paths:
 
 - 分支 `zianai/VibeHealth`，worktree 在 `C:\Users\loctek\orca\workspaces\护眼精灵桌宠\VibeHealth`。审计基线是 `581e074`。
 - 已提交、**没有推送**的四个提交：`7197b5e`（PRD 与验收矩阵）、`dff7470`（基线审计）、`670f959`（决策登记）、`15cc98c`（版本 1 的本文件、T-006 任务记录、`project/state.yaml`）。签收对象是 `15cc98c`。
-- 签收之后的修订也已提交、没有推送：`f1b9fbc`（Phase 00 调研入仓）、`0803fdb`（四份主文档的登记性修订、`task.yaml`、`decisions.md`），以及版本 2 的本文件。本文件头的 `subject` 绑定 `0803fdb`。stash 为空。
+- 签收之后的修订也已提交：`f1b9fbc`（Phase 00 调研入仓）、`0803fdb`（四份主文档的登记性修订、`task.yaml`、`decisions.md`），以及版本 2 的本文件。Phase 02 开发期间 `DECISIONS.md` 再次修订，已纳入 `60daed2`；本文件头的 `subject` 绑定该提交。stash 为空。
 - 主检出（`F:/projects/护眼精灵桌宠`，`main`）没有碰。
 - 本 worktree 没有安装 Electron 二进制：`node_modules/electron/` 下缺 `dist/` 与 `path.txt`。
 
@@ -94,7 +94,7 @@ subject_paths:
 | EC-3 | 医学复核有着落：审核人（PD-15）与 H01–H20 信源清单到位 | 一半：信源清单已由 Phase 00 调研提供并入仓；审核人未定。不阻塞引擎骨架，阻塞任何带医学出处的数字与 Evidence 视图的内容 |
 | EC-4 | 文档已提交，Phase 02 从一个提交过的基线开始 | 满足：全部文档已提交到本地分支 `zianai/VibeHealth`，未推送 |
 | EC-5 | 确认落地方式：Phase 02 是**新增**模块与测试，不改 `src/scheduler.cjs`、不改 `electron/`、不改现有 31 条测试，应用的运行行为保持不变（DECISIONS PS-14） | 满足：Phase 02 交付包的执行指令同样要求不改运行入口、不覆盖旧调度器；产品负责人已下达 Phase 02 开发指令 |
-| EC-6 | 为 Phase 02 建任务记录，写明目标、范围、非目标、验收，恢复焦点指过去 | 待 EC-1 之后做 |
+| EC-6 | 为 Phase 02 建任务记录，写明目标、范围、非目标、验收，恢复焦点指过去 | 满足：`work/active/T-007-health-engine/`，恢复焦点已指向 T-007 |
 | EC-7 | 环境：Node 18 以上即可，不需要 Electron 二进制 | 满足（本机 v24.13.0，`npm test` 31/31） |
 | EC-8 | 知情项，不阻塞：校验器对 T-002、T-003 的两个既有错误；本 worktree 没装 Electron 二进制 | 已知 |
 
@@ -235,7 +235,7 @@ migrateLegacyState(rawJson) → { settings, legacy_flags, dropped_keys }
 | 工具链 | 重切字体需要原字体文件和 Python 的 fonttools、brotli，两者都不在仓库里 | 新文案落地（Phase 05） | 需要提供原字体文件 |
 | 环境 | Electron 二进制未安装 | `selftest`、`shot`、`start`（Phase 03 起需要） | 需要用户同意安装 |
 | 环境 | 没有 macOS 真机，没有签名配置 | Phase 03 的 macOS 适配 | 产品负责人（PD-05） |
-| 仓库 | 文档未提交 | 起点不干净 | 产品负责人决定提交方式 |
+| 仓库 | Phase 00/01/02 文档已提交到本地分支，产品负责人已授权推送 | — | — |
 | 仓库 | 校验器的两个既有错误 | `--full` 校验不过 | 由人决定何时修 |
 | 仓库 | T-002 到 T-005 待人工验收 | Phase 05 的视觉基线 | 产品负责人（PD-14） |
 | 依赖 | Electron 37.10.3 的安全支持窗口没有核对 | 安全；是否升级 | 独立的依赖审计（BASELINE-AUDIT DEP-01） |

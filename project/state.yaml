@@ -3,5 +3,5 @@ protocol_version: "3.0"
 project_id: EYE_CARE_SPRITE
 project_name: "护眼精灵"
 status: active
-active_task: T-006-vibehealth-phase01
+active_task: T-007-health-engine
 updated: "2026-12-04"
