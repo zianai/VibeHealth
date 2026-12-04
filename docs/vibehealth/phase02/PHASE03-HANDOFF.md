@@ -1,6 +1,6 @@
 ---
 task_ref: "work/active/T-007-health-engine/task.yaml"
-subject: "worktree:97e1d6a4b7739d83b6d69d738d35ed0ef14b272a1749f872af46c3b7aff5456d"
+subject: "git:40a90c23511abc5ef8d6bb30874c94a5929d0b81"
 subject_ref: ""
 subject_paths:
   - "src/health/actions.cjs"
@@ -27,7 +27,6 @@ subject_paths:
   - "test/health/registry.test.cjs"
   - "test/health/rules.test.cjs"
   - "test/health/time.test.cjs"
-  - "package.json"
   - "docs/vibehealth/phase02/ENGINE-SPEC.md"
   - "docs/vibehealth/phase02/EVENT-CONTRACT.md"
   - "docs/vibehealth/phase02/EVIDENCE-AUDIT.md"
@@ -42,12 +41,12 @@ subject_paths:
 |---|---|
 | 版本 | 1（2026-12-04） |
 | 性质 | Phase 02 → Phase 03（Context Engine）的交接件；同时是项目记忆协议里 T-007 的交接记录 |
-| 状态 | Phase 02 已实现、已测试、已提交并推送。G21–G26 已于 2026-12-04 签收（对象 `ff4dcb3`）。Phase 03 **没有获准启动**；还差 PD-05、PD-18、PD-19 与 Electron 二进制 |
+| 状态 | Phase 02 已实现、已测试、已提交并推送。G21–G26 已于 2026-12-04 签收（对象 `ff4dcb3`）。Phase 03 随后按 PC-10 启动，见 T-008。 |
 | 配套 | [ENGINE-SPEC.md](ENGINE-SPEC.md) · [EVENT-CONTRACT.md](EVENT-CONTRACT.md) · [EVIDENCE-AUDIT.md](EVIDENCE-AUDIT.md) · [ACCEPTANCE.md](ACCEPTANCE.md) · [IMPLEMENTATION-REPORT.md](IMPLEMENTATION-REPORT.md) |
 
 ## 1. 这份文件是什么
 
-它是离开者的陈述。接手的人应当对照仓库核实，不要把它当作权威、批准或验证结论。文件头的 YAML 是项目记忆协议的交接元数据：`subject` 绑定引擎源码、数据、测试、`package.json`、Phase 02 其余五份文档与任务记录的精确内容；**本文件自身不在绑定范围内**。签收登记使这些文件离开了 `60daed2`，所以暂时改绑为工作树摘要。提交后再改绑到新提交。
+它是离开者的陈述。接手的人应当对照仓库核实，不要把它当作权威、批准或验证结论。文件头的 YAML 是项目记忆协议的交接元数据：`subject` 绑定引擎源码、数据、测试、Phase 02 其余五份文档与任务记录在提交 `40a90c2` 时的精确内容；**本文件自身不在绑定范围内**。`package.json` 此后由 Phase 03 继续改，已从本交接绑定中移除。
 
 ## 2. 交接状态
 
@@ -98,7 +97,7 @@ subject_paths:
 ### 2.7 接手后的第一步
 
 1. 等 PD-05、PD-18、PD-19 的答复，以及是否安装 Electron 二进制。
-2. 本文件头的 `subject` 在签收登记落盘后改绑为当前工作树摘要；提交后再改绑到新提交。
+2. 本文件头的 `subject` 已绑定 `git:40a90c23511abc5ef8d6bb30874c94a5929d0b81`。绑定文件再改动或再提交时，要重新改绑。
 3. §3 的进入条件满足后，为 Phase 03 建任务记录，把平台优先级写进它的范围，再把恢复焦点指过去。
 
 ## 3. Phase 03 进入条件

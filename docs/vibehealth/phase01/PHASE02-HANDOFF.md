@@ -1,6 +1,6 @@
 ---
 task_ref: "work/active/T-006-vibehealth-phase01/task.yaml"
-subject: "git:60daed2cea0062f6443bbb6bb8440528961cc768"
+subject: "git:87e24618516cb7dc0e206f80bdccb9191ae16d12"
 subject_ref: ""
 subject_paths:
   - "docs/vibehealth/phase01/PRD.md"
