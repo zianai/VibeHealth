@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "registry_version": "1.0.0-draft",
+  "prepared_at": "2026-12-04",
+  "review_status": "clinical_review_pending",
+  "source_types_not_grade": true,
+  "notes": [
+    "本轮只核查P0来源，非系统综述。论文仅摘要；公开网页/索引正文访问不代表独立医学审核。",
+    "证据分级采用来源类型；只有原文提供的明确GRADE/确定性才填写。",
+    "版本或内容变化后旧批准失效，重新审核。"
+  ],
+  "records": [
+    {
+      "id": "E01",
+      "version": "1.0.0",
+      "title": "Eye Strain and Sleepy Eyes: How to Prevent Eye Discomfort",
+      "publisher": "American Academy of Ophthalmology",
+      "source_url": "https://www.aao.org/eye-health/diseases/what-is-eye-strain",
+      "publication_year": 2023,
+      "evidence_type": "professional_patient_guidance",
+      "access_scope": "indexed_page_text",
+      "source_checked_at": "2026-12-04",
+      "source_check_status": "source_checked",
+      "clinical_review_status": "pending",
+      "supports_claim": "每20分钟看约20英尺外物体至少20秒，是缓解用眼不适的常用建议。",
+      "population": "一般屏幕使用者",
+      "limitations": "非正式GRADE指南；不是预防近视或眼部结构损伤的保证。",
+      "locator": "20-20-20 rule 段",
+      "certainty_if_reported": null,
+      "study_details": null
+    },
+    {
+      "id": "E02",
+      "version": "1.0.0",
+      "title": "Computer vision syndrome",
+      "publisher": "American Optometric Association",
+      "source_url": "https://www.aoa.org/healthy-eyes/eye-and-vision-conditions/computer-vision-syndrome?pubDate=20250319",
+      "publication_year": null,
+      "evidence_type": "professional_patient_guidance",
+      "access_scope": "indexed_page_text",
+      "source_checked_at": "2026-12-04",
+      "source_check_status": "source_checked",
+      "clinical_review_status": "pending",
+      "supports_claim": "20-20-20；连续电脑使用两小时后可休息眼睛15分钟；经常眨眼。",
+      "population": "一般电脑/数字屏幕使用者",
+      "limitations": "网页建议；精确频率、长期疗效未由网页本身证实；发布日期未可靠确认。",
+      "locator": "Viewing the computer / Rest breaks / Blinking",
+      "certainty_if_reported": null,
+      "study_details": null
+    },
+    {
+      "id": "E03",
+      "version": "1.0.0",
+      "title": "20-20-20 Rule: Are These Numbers Justified?",
+      "publisher": "Optometry and Vision Science",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/36473088/",
+      "publication_year": 2023,
+      "evidence_type": "experimental_study",
+      "access_scope": "abstract",
+      "source_checked_at": "2026-12-04",
+      "source_check_status": "source_checked",
+      "clinical_review_status": "pending",
+      "supports_claim": "30名年轻受试者的40分钟平板阅读任务，20秒间歇频率不同，症状、阅读速度与准确性均无显著组间差异。",
+      "population": "年轻受试者，40分钟实验阅读",
+      "limitations": "短期实验、样本小，不能推断所有办公人群或长期结果；与E04并列保留。",
+      "locator": "PubMed abstract / methods, results, conclusions",
+      "certainty_if_reported": null,
+      "study_details": {
+        "n": 30,
+        "task_minutes": 40,
+        "break_intervals_minutes": [
+          5,
+          10,
+          20,
+          40
+        ],
+        "symptoms_p": 0.7
+      }
+    },
+    {
+      "id": "E04",
+      "version": "1.0.0",
+      "title": "The effects of breaks on digital eye strain, dry eye and binocular vision: Testing the 20-20-20 rule",
+      "publisher": "Contact Lens and Anterior Eye",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/35963776/",
+      "publication_year": 2023,
+      "evidence_type": "before_after_intervention",
+      "access_scope": "abstract",
+      "source_checked_at": "2026-12-04",
+      "source_check_status": "source_checked",
+      "clinical_review_status": "pending",
+      "supports_claim": "29名有症状的电脑使用者使用提醒软件两周后主观症状减轻，停用后一周未保持；未发现眼表与泪膜参数改善。",
+      "population": "有症状的电脑使用者",
+      "limitations": "小样本、短随访、前后比较；不支持近视/散光逆转，不能推断长期治疗效果。",
+      "locator": "PubMed abstract / methods, results, conclusions",
+      "certainty_if_reported": null,
+      "study_details": {
+        "n": 29,
+        "intervention_weeks": 2,
+        "followup_after_discontinuation_weeks": 1
+      }
+    },
+    {
+      "id": "E05",
+      "version": "1.0.0",
+      "title": "WHO guidelines on physical activity and sedentary behaviour — Recommendations",
+      "publisher": "WHO",
+      "source_url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK566046/",
+      "publication_year": 2020,
+      "evidence_type": "formal_guideline",
+      "access_scope": "online_recommendations_text",
+      "source_checked_at": "2026-12-04",
+      "source_check_status": "source_checked",
+      "clinical_review_status": "pending",
+      "supports_claim": "成年人应减少久坐，以任何强度的身体活动（包括轻度）替代久坐可带来健康益处。",
+      "population": "成年人；此记录主要对应18–64岁推荐",
+      "limitations": "不规定30分钟安全阈值，也不支持精确软件计时推断真实久坐。",
+      "locator": "ADULTS / SEDENTARY BEHAVIOUR RECOMMENDATION",
+      "certainty_if_reported": "strong recommendation; moderate certainty (quoted recommendation only)",
+      "study_details": {
+        "canonical_publication_url": "https://www.who.int/publications/i/item/9789240015128/"
+      }
+    },
+    {
+      "id": "E06",
+      "version": "1.0.0",
+      "title": "Breaking Up Prolonged Sitting to Improve Cardiometabolic Risk: Dose-Response Analysis of a Randomized Crossover Trial",
+      "publisher": "Medicine & Science in Sports & Exercise",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/36728338/",
+      "publication_year": 2023,
+      "evidence_type": "randomized_crossover_trial",
+      "access_scope": "abstract",
+      "source_checked_at": "2026-12-04",
+      "source_check_status": "source_checked",
+      "clinical_review_status": "pending",
+      "supports_claim": "11名中老年人分别完成8h坐姿实验；每30min低强度步行5min时餐后血糖iAUC显著减弱；其他三种方案对该结局未显著。各活动方案收缩压较对照改善。",
+      "population": "11名中老年人",
+      "limitations": "短期代谢及血压替代指标，不是长期疾病预防证明，不是所有人最佳频率；1分钟方案有实验依据，2分钟选项为UX。",
+      "locator": "PubMed abstract / methods, results",
+      "certainty_if_reported": null,
+      "study_details": {
+        "n": 11,
+        "session_hours": 8,
+        "walking_doses_min": [
+          [
+            30,
+            1
+          ],
+          [
+            30,
+            5
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            60,
+            5
+          ]
+        ],
+        "glucose_significant_dose": [
+          30,
+          5
+        ]
+      }
+    },
+    {
+      "id": "E07",
+      "version": "1.0.0",
+      "title": "Working safely with display screen equipment — Work routine and breaks",
+      "publisher": "UK Health and Safety Executive",
+      "source_url": "https://www.hse.gov.uk/msd/dse/work-routine.htm",
+      "publication_year": null,
+      "evidence_type": "occupational_guidance",
+      "access_scope": "webpage_text",
+      "source_checked_at": "2026-12-04",
+      "source_check_status": "source_checked",
+      "clinical_review_status": "pending",
+      "supports_claim": "频繁短休息更好；举例每小时5–10分钟比每两小时20分钟好；休息或改变活动可离开工位、走动或伸展。",
+      "population": "英国显示屏设备工作者",
+      "limitations": "没有法定统一休息时长与频率；这是职业指导示例，不是生理安全上限；用户应尽量可选择休息时机。",
+      "locator": "Section 4 / Work routine and breaks",
+      "certainty_if_reported": null,
+      "study_details": null
+    },
+    {
+      "id": "E08",
+      "version": "1.0.0",
+      "title": "中国居民膳食指南2022 | 准则六 规律进餐，足量饮水",
+      "publisher": "中国营养学会",
+      "source_url": "https://dg.cnsoc.org/article/04/wDCyy7cWSJCN6pwKHOo5Dw.html",
+      "publication_year": 2022,
+      "evidence_type": "dietary_guideline",
+      "access_scope": "indexed_page_text",
+      "source_checked_at": "2026-12-04",
+      "source_check_status": "source_checked",
+      "clinical_review_status": "pending",
+      "supports_claim": "温和气候、低身体活动水平成年男性每日饮水参考1700mL、女性1500mL，少量多次；实践示例约200mL/杯、其他时间每1–2小时一杯。",
+      "population": "中国一般健康成人，温和气候、低活动",
+      "limitations": "直接饮水口径，非总水摄入；非最低医学处方；不同环境与特殊人群需要调整；软件不强制每次饮水200mL。",
+      "locator": "核心推荐 / （九）日常生活如何适量喝水",
+      "certainty_if_reported": null,
+      "study_details": {
+        "direct_drinking_water_ml_per_day": [
+          1500,
+          1700
+        ],
+        "illustrative_interval_minutes": [
+          60,
+          120
+        ],
+        "illustrative_cup_ml": 200
+      }
+    },
+    {
+      "id": "E09",
+      "version": "1.0.0",
+      "title": "About Sleep",
+      "publisher": "CDC",
+      "source_url": "https://www.cdc.gov/sleep/about/index.html",
+      "publication_year": 2024,
+      "evidence_type": "public_health_guidance",
+      "access_scope": "webpage_text",
+      "source_checked_at": "2026-12-04",
+      "source_check_status": "source_checked",
+      "clinical_review_status": "pending",
+      "supports_claim": "睡前至少30分钟关闭电子设备；18–60岁成人推荐7小时及以上，61–64岁7–9小时，65岁及以上7–8小时。",
+      "population": "一般成人（睡眠时长按年龄分层）",
+      "limitations": "睡眠卫生建议，睡眠时长因人而异；软件不能测睡眠、判断失眠或制定治疗方案。",
+      "locator": "Getting enough sleep / What to do",
+      "certainty_if_reported": null,
+      "study_details": {
+        "screen_off_minutes": 30,
+        "age_hours": [
+          {
+            "age": "18–60",
+            "min_hours": 7
+          },
+          {
+            "age": "61–64",
+            "min_hours": 7,
+            "max_hours": 9
+          },
+          {
+            "age": "65+",
+            "min_hours": 7,
+            "max_hours": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "E10",
+      "version": "1.0.0",
+      "title": "Nutrition and Home Dialysis",
+      "publisher": "National Kidney Foundation",
+      "source_url": "https://www.kidney.org/kidney-topics/nutrition-and-home-dialysis",
+      "publication_year": null,
+      "evidence_type": "professional_patient_guidance",
+      "access_scope": "indexed_page_text",
+      "source_checked_at": "2026-12-04",
+      "source_check_status": "source_checked",
+      "clinical_review_status": "pending",
+      "supports_claim": "居家透析者可能需要遵守医疗团队的液体限制；过多液体可能有害。",
+      "population": "居家透析患者",
+      "limitations": "用于通用补水策略安全边界，不提供个体限液量；限液医嘱优先于软件建议；不能由应用识别疾病。",
+      "locator": "Limit the amount of fluid in your body",
+      "certainty_if_reported": null,
+      "study_details": null
+    }
+  ]
+}

@@ -7,7 +7,9 @@
   "main": "electron/main.cjs",
   "scripts": {
     "start": "electron .",
-    "test": "node --test test/scheduler.test.cjs test/figure.test.cjs test/bubble-font.test.cjs",
+    "test": "npm run test:legacy && npm run test:health",
+    "test:legacy": "node --test test/scheduler.test.cjs test/figure.test.cjs test/bubble-font.test.cjs",
+    "test:health": "node --test test/health/time.test.cjs test/health/modes.test.cjs test/health/rules.test.cjs test/health/lifecycle.test.cjs test/health/calendar.test.cjs test/health/registry.test.cjs test/health/contract.test.cjs test/health/migration.test.cjs test/health/explain.test.cjs",
     "shot": "electron . --shot",
     "selftest": "electron . --selftest"
   },

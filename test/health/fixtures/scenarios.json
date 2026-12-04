@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "synthetic_only": true,
+  "description": "描述性测试向量，由Codex转换为可执行虚拟时间/事件断言。不是测试结果。",
+  "scenarios": [
+    {
+      "id": "S01",
+      "name": "远眺阈值",
+      "preconditions": "已授权并开启 R01，模拟同会话合格间隔，每段≤60s",
+      "steps": [
+        "累计1199999ms",
+        "再累计1ms",
+        "重复 evaluate"
+      ],
+      "expected": [
+        "第一步未到期",
+        "第二步出现R01候选",
+        "重复evaluate候选ID不变"
+      ]
+    },
+    {
+      "id": "S02",
+      "name": "倒计时不是行为",
+      "preconditions": "R01 已到期",
+      "steps": [
+        "OFFERED",
+        "ACCEPTED",
+        "TIMER_STARTED 20000ms",
+        "TIMER_FINISHED"
+      ],
+      "expected": [
+        "没有 ACTION_REPORTED",
+        "没有远眺完成记录",
+        "实际视线时长 unknown"
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "远眺独立确认",
+      "preconditions": "R01/R02已开启并累计30min",
+      "steps": [
+        "ACTION_REPORTED look_away 20000ms looked_far_confirmed=true"
+      ],
+      "expected": [
+        "R01重排/目标满足",
+        "R02仍到期",
+        "没有步行完成记录"
+      ]
+    },
+    {
+      "id": "S04",
+      "name": "短步行",
+      "preconditions": "R02已开启并累计30min",
+      "steps": [
+        "ACTION_REPORTED walking 60000ms"
+      ],
+      "expected": [
+        "机会重排",
+        "5分钟目标未满足",
+        "仅记录自报步行1分钟"
+      ]
+    },
+    {
+      "id": "S05",
+      "name": "离屏与远眺不能混同",
+      "preconditions": "开启 R01/R02/R03-S/R03-L，模拟累计120min",
+      "steps": [
+        "ACTION_REPORTED offscreen_break 300000ms offscreen_confirmed=true"
+      ],
+      "expected": [
+        "短离屏目标满足",
+        "长休息代理段重排但15分钟目标未确认",
+        "远眺未确认",
+        "步行未确认"
+      ]
+    },
+    {
+      "id": "S06",
+      "name": "多属性只按真实确认覆盖",
+      "preconditions": "R01/R02/R03-S/R03-L 同时开启",
+      "steps": [
+        "ACTION_REPORTED extended_eye_rest 900000ms eye_rest_confirmed=true offscreen_confirmed=true",
+        "重复同action_id"
+      ],
+      "expected": [
+        "长眼休息与短离屏可满足",
+        "未明确远眺/走动不确认",
+        "同action只统计一次"
+      ]
+    },
+    {
+      "id": "S07",
+      "name": "不确定区间",
+      "preconditions": "工作代理已累计15min",
+      "steps": [
+        "DEVICE_STATE_CHANGED INACTIVITY_UNCERTAIN",
+        "未知10min",
+        "恢复 ACTIVE_ESTIMATE",
+        "合法工作5min"
+      ],
+      "expected": [
+        "未知区间不累计、不自动记休息",
+        "累计估计20min，标记不连续",
+        "实际坐姿/视线未知"
+      ]
+    },
+    {
+      "id": "S08",
+      "name": "休眠和重启",
+      "preconditions": "已累计20min且候选存在",
+      "steps": [
+        "DEVICE_STATE_CHANGED LOCKED_OR_SUSPENDED",
+        "墙钟+8h",
+        "SESSION_BEGIN 新session"
+      ],
+      "expected": [
+        "旧候选取消",
+        "不补8h",
+        "新观测段从0开始",
+        "不产生完成"
+      ]
+    },
+    {
+      "id": "S09",
+      "name": "专注与暂停",
+      "preconditions": "授权且 R01 开启",
+      "steps": [
+        "USER_MODE_CHANGED focus=true",
+        "累计20min合规工作",
+        "尝试 OFFERED",
+        "focus=false",
+        "pause=true",
+        "尝试自动工作累计",
+        "pause=false"
+      ],
+      "expected": [
+        "focus时到期但不允许展示",
+        "恢复时可重新评估",
+        "pause停止并开始新段",
+        "无重复历史推送"
+      ]
+    },
+    {
+      "id": "S10",
+      "name": "推迟和跳过",
+      "preconditions": "R02已到期且展示",
+      "steps": [
+        "SNOOZED 300000ms",
+        "推进虚拟时间至允许时点",
+        "重新展示后 SKIPPED"
+      ],
+      "expected": [
+        "推迟不清零已知工作代理",
+        "跳过无行为完成",
+        "下一邀请由新合格工作预算安排"
+      ]
+    },
+    {
+      "id": "S11",
+      "name": "饮水不造量",
+      "preconditions": "R04开启、适用且工作窗口内",
+      "steps": [
+        "累计60min",
+        "OFFERED",
+        "ACTION_REPORTED drink volume_ml=null",
+        "重复 action_id"
+      ],
+      "expected": [
+        "饮水需求提醒不是缺水判断",
+        "邀请重排",
+        "体积未知且不添加毫升数",
+        "重复事件不新增"
+      ]
+    },
+    {
+      "id": "S12",
+      "name": "饮水安全限制",
+      "preconditions": "启用R04/R05且用户标明有医嘱限液",
+      "steps": [
+        "evaluate",
+        "尝试应用1700mL参考目标"
+      ],
+      "expected": [
+        "通用饮水提醒/目标不输出",
+        "不推荐补齐或个人限液处方",
+        "诊断字段不采集"
+      ]
+    },
+    {
+      "id": "S13",
+      "name": "跨午夜日历",
+      "preconditions": "计划入睡当地00:15，提前30min，测试resolver指定时区",
+      "steps": [
+        "当地23:44评估",
+        "23:45评估并展示",
+        "次日00:00重启，恢复最小去重账本",
+        "00:15评估"
+      ],
+      "expected": [
+        "23:44未到期",
+        "23:45到期且occurrence锚定次日计划入睡日期",
+        "重启不重复",
+        "窗口结束不补发"
+      ]
+    },
+    {
+      "id": "S14",
+      "name": "异常时钟和重复",
+      "preconditions": "同一session已知前序事件",
+      "steps": [
+        "WORK_INTERVAL 60000ms",
+        "重复同event_id",
+        "WORK_INTERVAL 60001ms",
+        "墙钟回退",
+        "序号错序/重复/区间重叠"
+      ],
+      "expected": [
+        "合法区间累计一次",
+        "超过上限未知不累计",
+        "墙钟变化不补时间",
+        "冲突拒绝且无状态破坏"
+      ]
+    },
+    {
+      "id": "S15",
+      "name": "审核门禁",
+      "preconditions": "候选规则全部 clinical_review_status=pending",
+      "steps": [
+        "loadRegistry prototype with synthetic harness",
+        "loadRegistry release without valid manifest",
+        "修改单个证据外键为不存在"
+      ],
+      "expected": [
+        "原型仅合成测试",
+        "release不输出可展示医学参数",
+        "坏规则局部禁用并输出诊断"
+      ]
+    },
+    {
+      "id": "S16",
+      "name": "旧用户迁移",
+      "preconditions": "合成旧state: eyeEnabled=false,standEnabled=true,standIntervalMin=60,waterEnabled=false,bedtime=23:00,quiet=true,hidden=true",
+      "steps": [
+        "migrateLegacySettings",
+        "检查新配置及历史"
+      ],
+      "expected": [
+        "保留旧设置",
+        "quiet/hide不擅自恢复感知",
+        "23:00保留旧提醒语义，未设新入睡计划",
+        "无伪造行为历史"
+      ]
+    }
+  ]
+}

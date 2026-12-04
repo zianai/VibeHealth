@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "ruleset_version": "1.0.0-draft",
+  "evidence_registry_version": "1.0.0-draft",
+  "runtime_mode_default": "release",
+  "clinical_release_approved": false,
+  "policy_defaults": {
+    "max_work_interval_ms": 60000,
+    "inactivity_uncertainty_ms": 300000,
+    "snooze_ms": 300000,
+    "merge_window_ms": 300000,
+    "cooldown_ms": 300000,
+    "history_opt_in": false,
+    "generic_drinking_target_ml": null,
+    "sleep_plan": null,
+    "notes": "时间边界为UX/工程候选，非临床阈值。合并及冷却由Phase04实现。"
+  },
+  "rules": [
+    {
+      "id": "R01.EYE_LOOK_AWAY",
+      "prd_id": "R01",
+      "version": "1.0.0-draft",
+      "name": "远眺休息",
+      "kind": "reminder",
+      "enabled_by_default": false,
+      "enable_policy": "recommend_then_confirm",
+      "trigger_basis": "work_proxy_since_opportunity",
+      "parameters": [
+        {
+          "name": "interval",
+          "value": 20,
+          "unit": "min",
+          "parameter_status": "GUIDELINE",
+          "evidence_ids": [
+            "E01",
+            "E02"
+          ],
+          "notes": "产品以电脑活动代理触发，精确频率实验结果不一致。",
+          "product_bounds": [
+            5,
+            120
+          ]
+        },
+        {
+          "name": "goal_duration",
+          "value": 20,
+          "unit": "s",
+          "parameter_status": "GUIDELINE",
+          "evidence_ids": [
+            "E01",
+            "E02"
+          ],
+          "notes": "建议至少20秒。",
+          "product_bounds": [
+            5,
+            180
+          ]
+        },
+        {
+          "name": "distance_approx",
+          "value": 6.096,
+          "unit": "m",
+          "parameter_status": "GUIDELINE",
+          "evidence_ids": [
+            "E01",
+            "E02"
+          ],
+          "notes": "20英尺换算值；界面约6米，用户确认远处，设备不测距。",
+          "product_bounds": null
+        },
+        {
+          "name": "offscreen_opportunity",
+          "value": 5,
+          "unit": "min",
+          "parameter_status": "UX_POLICY",
+          "evidence_ids": [],
+          "notes": "明确离屏可重排短休息邀请，不等于远眺。",
+          "product_bounds": null
+        }
+      ],
+      "evidence_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ],
+      "applicability": [
+        "adult_general",
+        "user_enabled",
+        "authorized_work_proxy_or_manual"
+      ],
+      "action": "look_away",
+      "completion_condition": "独立自报远眺，时长满足目标且确认远处；未报时长或距离为目标满足未知；timer_finished仅计时结束。",
+      "merge_family": "screen_break",
+      "clinical_review_status": "pending",
+      "release_policy": "requires_signed_review_manifest"
+    },
+    {
+      "id": "R02.MOVEMENT_BREAK",
+      "prd_id": "R02",
+      "version": "1.0.0-draft",
+      "name": "身体活动间歇",
+      "kind": "reminder",
+      "enabled_by_default": false,
+      "enable_policy": "recommend_then_confirm",
+      "trigger_basis": "work_proxy_since_opportunity",
+      "parameters": [
+        {
+          "name": "interval",
+          "value": 30,
+          "unit": "min",
+          "parameter_status": "RESEARCH_INFORMED",
+          "evidence_ids": [
+            "E05",
+            "E06"
+          ],
+          "notes": "研究参考，非久坐安全阈值。",
+          "product_bounds": [
+            10,
+            240
+          ]
+        },
+        {
+          "name": "walking_goal",
+          "value": 5,
+          "unit": "min",
+          "parameter_status": "RESEARCH_INFORMED",
+          "evidence_ids": [
+            "E06"
+          ],
+          "notes": "轻度步行目标。",
+          "product_bounds": [
+            1,
+            10
+          ]
+        },
+        {
+          "name": "short_walk_min",
+          "value": 1,
+          "unit": "min",
+          "parameter_status": "RESEARCH_INFORMED",
+          "evidence_ids": [
+            "E06"
+          ],
+          "notes": "短方案；确认至少1分钟可重排邀请但不自动满足5分钟目标。",
+          "product_bounds": null
+        },
+        {
+          "name": "short_walk_optional",
+          "value": 2,
+          "unit": "min",
+          "parameter_status": "UX_POLICY",
+          "evidence_ids": [],
+          "notes": "低打扰选项，不声称与5分钟等效。",
+          "product_bounds": null
+        }
+      ],
+      "evidence_ids": [
+        "E05",
+        "E06"
+      ],
+      "applicability": [
+        "adult_general",
+        "user_enabled",
+        "authorized_work_proxy_or_manual",
+        "movement_appropriate_or_user_selected_alternative"
+      ],
+      "action": "gentle_movement",
+      "completion_condition": "分别确认 walking/standing/stretching/other；实际时长符合才满足对应目标，替代行动可重排但不是步行完成。",
+      "merge_family": "movement_break",
+      "clinical_review_status": "pending",
+      "release_policy": "requires_signed_review_manifest"
+    },
+    {
+      "id": "R03.WORK_BREAK_SHORT",
+      "prd_id": "R03",
+      "version": "1.0.0-draft",
+      "name": "短离屏机会",
+      "kind": "reminder",
+      "enabled_by_default": false,
+      "enable_policy": "recommend_then_confirm",
+      "trigger_basis": "work_proxy_since_offscreen_break",
+      "parameters": [
+        {
+          "name": "interval",
+          "value": 60,
+          "unit": "min",
+          "parameter_status": "GUIDELINE",
+          "evidence_ids": [
+            "E07"
+          ],
+          "notes": "职业指导举例，非统一法律/医学阈值。",
+          "product_bounds": [
+            30,
+            180
+          ]
+        },
+        {
+          "name": "goal_min",
+          "value": 5,
+          "unit": "min",
+          "parameter_status": "GUIDELINE",
+          "evidence_ids": [
+            "E07"
+          ],
+          "notes": "目标区间5–10分钟。",
+          "product_bounds": [
+            1,
+            30
+          ]
+        },
+        {
+          "name": "goal_max",
+          "value": 10,
+          "unit": "min",
+          "parameter_status": "GUIDELINE",
+          "evidence_ids": [
+            "E07"
+          ],
+          "notes": "建议区间上端不是安全上限。",
+          "product_bounds": null
+        }
+      ],
+      "evidence_ids": [
+        "E07"
+      ],
+      "applicability": [
+        "adult_general",
+        "user_enabled",
+        "authorized_work_proxy_or_manual"
+      ],
+      "action": "offscreen_break",
+      "completion_condition": "自报明确离屏≥5min或当前配置目标；仅离开键鼠不算。",
+      "merge_family": "screen_break",
+      "clinical_review_status": "pending",
+      "release_policy": "requires_signed_review_manifest"
+    },
+    {
+      "id": "R03.WORK_BREAK_EXTENDED",
+      "prd_id": "R03",
+      "version": "1.0.0-draft",
+      "name": "较长眼休息机会",
+      "kind": "reminder",
+      "enabled_by_default": false,
+      "enable_policy": "recommend_then_confirm",
+      "trigger_basis": "work_proxy_since_meaningful_offscreen",
+      "parameters": [
+        {
+          "name": "interval",
+          "value": 120,
+          "unit": "min",
+          "parameter_status": "GUIDELINE",
+          "evidence_ids": [
+            "E02"
+          ],
+          "notes": "针对连续电脑使用的专业建议；仅代理。",
+          "product_bounds": [
+            60,
+            240
+          ]
+        },
+        {
+          "name": "goal_duration",
+          "value": 15,
+          "unit": "min",
+          "parameter_status": "GUIDELINE",
+          "evidence_ids": [
+            "E02"
+          ],
+          "notes": "较长眼休息。",
+          "product_bounds": [
+            5,
+            30
+          ]
+        },
+        {
+          "name": "meaningful_interruption",
+          "value": 5,
+          "unit": "min",
+          "parameter_status": "UX_POLICY",
+          "evidence_ids": [],
+          "notes": "明确离屏至少5min中断连续代理区间，但不标记15min完成。",
+          "product_bounds": null
+        }
+      ],
+      "evidence_ids": [
+        "E02",
+        "E07"
+      ],
+      "applicability": [
+        "adult_general",
+        "user_enabled",
+        "authorized_work_proxy_or_manual"
+      ],
+      "action": "extended_eye_rest",
+      "completion_condition": "自报明确眼休息≥15min或当前配置目标；另确认离屏属性才满足短离屏。",
+      "merge_family": "screen_break",
+      "clinical_review_status": "pending",
+      "release_policy": "requires_signed_review_manifest"
+    },
+    {
+      "id": "R04.HYDRATION_CHECK",
+      "prd_id": "R04",
+      "version": "1.0.0-draft",
+      "name": "饮水需求检查",
+      "kind": "reminder",
+      "enabled_by_default": false,
+      "enable_policy": "opt_in",
+      "trigger_basis": "eligible_work_proxy_since_drink_or_enable",
+      "parameters": [
+        {
+          "name": "interval",
+          "value": 60,
+          "unit": "min",
+          "parameter_status": "UX_POLICY",
+          "evidence_ids": [
+            "E08"
+          ],
+          "notes": "指南实践示例为1–2小时一杯；软件60min仅需求检查，非强制剂量。",
+          "product_bounds": [
+            10,
+            240
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "E08",
+        "E10"
+      ],
+      "applicability": [
+        "adult_general",
+        "explicit_opt_in",
+        "fluid_restriction_not_applicable",
+        "user_defined_work_window_or_manual_session"
+      ],
+      "action": "hydration_check",
+      "completion_condition": "自报饮水（体积可空）；关闭提示、计时结束不生成体积或饮水回执。",
+      "merge_family": "hydration",
+      "clinical_review_status": "pending",
+      "release_policy": "requires_signed_review_manifest"
+    },
+    {
+      "id": "R05.HYDRATION_REFERENCE",
+      "prd_id": "R05",
+      "version": "1.0.0-draft",
+      "name": "饮水参考量",
+      "kind": "reference_only",
+      "enabled_by_default": false,
+      "enable_policy": "opt_in",
+      "trigger_basis": "none",
+      "parameters": [
+        {
+          "name": "optional_direct_water_reference",
+          "value": [
+            1500,
+            1700
+          ],
+          "unit": "mL/day",
+          "parameter_status": "GUIDELINE",
+          "evidence_ids": [
+            "E08"
+          ],
+          "notes": "中国健康成人温和气候低活动参考，用户自行确认适用及选择；默认null，不等同总水摄入。",
+          "product_bounds": null
+        }
+      ],
+      "evidence_ids": [
+        "E08",
+        "E10"
+      ],
+      "applicability": [
+        "adult_general",
+        "explicit_opt_in",
+        "fluid_restriction_not_applicable",
+        "reference_conditions_confirmed"
+      ],
+      "action": "show_optional_reference",
+      "completion_condition": "无提醒完成语义。实际已记录饮水量才计入自报记录总量；缺失不等于0。",
+      "merge_family": null,
+      "clinical_review_status": "pending",
+      "release_policy": "requires_signed_review_manifest"
+    },
+    {
+      "id": "R06.SLEEP_WIND_DOWN",
+      "prd_id": "R06",
+      "version": "1.0.0-draft",
+      "name": "睡前离屏",
+      "kind": "calendar_reminder",
+      "enabled_by_default": false,
+      "enable_policy": "opt_in",
+      "trigger_basis": "local_plan_occurrence",
+      "parameters": [
+        {
+          "name": "lead_time",
+          "value": 30,
+          "unit": "min",
+          "parameter_status": "GUIDELINE",
+          "evidence_ids": [
+            "E09"
+          ],
+          "notes": "睡前至少30分钟离屏。",
+          "product_bounds": [
+            15,
+            120
+          ]
+        },
+        {
+          "name": "cross_zone_duplicate_guard",
+          "value": 12,
+          "unit": "h",
+          "parameter_status": "UX_POLICY",
+          "evidence_ids": [],
+          "notes": "防跨时区重复提醒，不是医学标准。",
+          "product_bounds": null
+        }
+      ],
+      "evidence_ids": [
+        "E09"
+      ],
+      "applicability": [
+        "adult_general",
+        "explicit_opt_in",
+        "valid_user_sleep_plan_and_zone"
+      ],
+      "action": "wind_down",
+      "completion_condition": "用户处置或自报准备休息；不推断入睡、时长或睡眠质量。",
+      "merge_family": "sleep",
+      "clinical_review_status": "pending",
+      "release_policy": "requires_signed_review_manifest"
+    }
+  ]
+}
