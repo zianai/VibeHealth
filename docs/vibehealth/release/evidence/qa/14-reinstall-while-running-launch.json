@@ -1,0 +1,1 @@
+{"method":"runas /trustlevel:0x20000 (restricted token)","commandLine":"\"E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe\" /S","startedAt":"2026-12-06T10:42:05","launched":true,"runasExitCode":0,"processName":"VibeHealth-Setup-0.1.0-x64","processIds":[45900],"stillRunning":0,"timedOut":false}

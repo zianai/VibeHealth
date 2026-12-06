@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "status": "proposal_pending_human_approval",
+  "brand": {
+    "name": "VibeHealth",
+    "tagline_candidate": "Stay in flow. Stay well.",
+    "direction": "Quiet Atelier / 安静的工作室",
+    "mark": "existing geometric whale-tail mark"
+  },
+  "colors": {
+    "porcelain": {
+      "value": "#F4F2EE",
+      "role": "main window background",
+      "status": "proposed"
+    },
+    "surface": {
+      "value": "#FFFEFB",
+      "role": "cards and dialogs",
+      "status": "proposed"
+    },
+    "apron": {
+      "value": "#FDF8EF",
+      "role": "existing character-derived warm white",
+      "status": "existing"
+    },
+    "apron_deep": {
+      "value": "#F4EDDE",
+      "role": "existing character-derived shade",
+      "status": "existing"
+    },
+    "dress": {
+      "value": "#3D517E",
+      "role": "existing character navy",
+      "status": "existing"
+    },
+    "dress_deep": {
+      "value": "#31406B",
+      "role": "existing deep navy",
+      "status": "existing"
+    },
+    "ink": {
+      "value": "#2E3752",
+      "role": "existing primary text",
+      "status": "existing"
+    },
+    "gold": {
+      "value": "#B9903F",
+      "role": "existing accent; use sparingly",
+      "status": "existing"
+    },
+    "mist_blue": {
+      "value": "#E9EDF5",
+      "role": "quiet selected surface",
+      "status": "proposed"
+    },
+    "sage": {
+      "value": "#81998F",
+      "role": "subtle positive/neutral accent; not a clinical status",
+      "status": "proposed"
+    },
+    "line": {
+      "value": "#E5E3DE",
+      "role": "borders and dividers",
+      "status": "proposed"
+    },
+    "muted": {
+      "value": "#7A8190",
+      "role": "secondary text",
+      "status": "proposed"
+    },
+    "warning": {
+      "value": "#B9813D",
+      "role": "attention without alarm",
+      "status": "proposed"
+    },
+    "danger": {
+      "value": "#A85E58",
+      "role": "destructive/error only",
+      "status": "proposed"
+    }
+  },
+  "typography": {
+    "ui": "system sans; Segoe UI / Microsoft YaHei / DengXian fallbacks on Windows; system UI / Noto Sans CJK elsewhere",
+    "companion_voice": "existing LXGW WenKai Medium subset only; verify glyph manifest before adding copy",
+    "numeric": "tabular numerals",
+    "minimum_body_px": 13,
+    "body_line_height": 1.55
+  },
+  "spacing_px": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    32,
+    40,
+    48
+  ],
+  "radii_px": {
+    "small": 8,
+    "medium": 12,
+    "large": 18,
+    "window": 22,
+    "pill": 999
+  },
+  "shadows": {
+    "card": "0 6px 20px rgba(35,45,70,.06)",
+    "window": "0 24px 64px rgba(30,38,58,.16)"
+  },
+  "motion": {
+    "ui_transition_ms": [
+      120,
+      180
+    ],
+    "pet_animation": "reuse existing sprite sheets",
+    "respect_prefers_reduced_motion": true,
+    "no_attention_grabbing_loop": true
+  },
+  "layout": {
+    "main_window_candidate": {
+      "width": 1120,
+      "height": 780,
+      "min_width": 920,
+      "min_height": 640
+    },
+    "sidebar_width": 216,
+    "pet_window_existing": {
+      "width": 300,
+      "height": 360
+    },
+    "quick_panel_existing": {
+      "width": 260,
+      "height": 334
+    }
+  },
+  "rules": [
+    "no_health_score",
+    "no_streaks_or_leaderboards",
+    "no_medical_numbers_before_review",
+    "never equate keyboard/mouse activity with sitting or gaze",
+    "unknown stays unknown"
+  ]
+}

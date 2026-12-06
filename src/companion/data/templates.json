@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0-draft",
+  "source": "VibeHealth Phase04 交付包 04-COMPANION-VOICE-AND-MODEL.md 的安全模板词典。ID 稳定；文案逐条照搬，没有新增任何模板。",
+  "notes": "全部是 UX 文案，不含医学数字、事实或来源。新增模板需要白名单与文案审核。TASK_OPPORTUNITY 只在合成测试里出现，真实环境不得渲染。",
+  "required": ["EYE", "MOVE", "SHORT_BREAK", "EXTENDED_BREAK", "WATER", "WIND_DOWN", "MOVE_WITH_EYE", "BREAK_WITH_RELATED", "WITH_WATER_OPTION", "SNOOZE_ACK", "SKIP_ACK", "TIMER_DONE", "MANUAL_GENERIC", "TASK_OPPORTUNITY"],
+  "guard": {
+    "notes": "载入模板时逐条检查：出现指责词、事实断言词或任何数字（含全角）即拒绝载入。这是工程白名单，不是医学判断。",
+    "blame_terms": ["应该", "必须", "怎么还", "又忘", "偷懒", "失败", "坚持一下", "打卡", "连续", "警告", "太久", "再不", "你怎么", "未完成", "没做到"],
+    "claim_terms": ["久坐", "坐了", "缺水", "颈椎病", "已保护", "已完成", "脱水", "保护视力", "视力", "得病", "生病", "风险", "疲劳", "分钟", "毫升", "小时", "秒"]
+  },
+  "templates": [
+    { "id": "EYE", "category": "offer", "rules": ["R01.EYE_LOOK_AWAY"], "combo": "single", "text": "要不要把视线移到远处，休息一小会儿？" },
+    { "id": "MOVE", "category": "offer", "rules": ["R02.MOVEMENT_BREAK"], "combo": "single", "text": "方便的话，起来活动活动。" },
+    { "id": "SHORT_BREAK", "category": "offer", "rules": ["R03.WORK_BREAK_SHORT"], "combo": "single", "text": "要不要离开屏幕，休息一会儿？" },
+    { "id": "EXTENDED_BREAK", "category": "offer", "rules": ["R03.WORK_BREAK_EXTENDED"], "combo": "single", "text": "可以安排一段稍长的离屏休息。" },
+    { "id": "WATER", "category": "offer", "rules": ["R04.HYDRATION_CHECK"], "combo": "single", "text": "水杯在手边的话，可以喝几口。" },
+    { "id": "WIND_DOWN", "category": "offer", "rules": ["R06.SLEEP_WIND_DOWN"], "combo": "single", "text": "离你计划的休息时间不远了，要不要收尾？" },
+    { "id": "MOVE_WITH_EYE", "category": "offer", "rules": ["R02.MOVEMENT_BREAK", "R01.EYE_LOOK_AWAY"], "combo": "pair", "text": "起来走走，顺便看看远处吧。" },
+    { "id": "BREAK_WITH_RELATED", "category": "offer", "rules": ["R03.WORK_BREAK_EXTENDED", "R03.WORK_BREAK_SHORT", "R02.MOVEMENT_BREAK", "R01.EYE_LOOK_AWAY"], "combo": "related", "text": "要不要一起离屏休息一会儿？" },
+    { "id": "WITH_WATER_OPTION", "category": "offer", "rules": ["R04.HYDRATION_CHECK"], "combo": "secondary", "text": "如果水杯在手边，也可以喝几口。" },
+    { "id": "SNOOZE_ACK", "category": "ack", "rules": [], "combo": "ack", "text": "好，等你方便。" },
+    { "id": "SKIP_ACK", "category": "ack", "rules": [], "combo": "ack", "text": "好呀。" },
+    { "id": "TIMER_DONE", "category": "timer", "rules": [], "combo": "timer", "text": "计时结束。如果你愿意，可以确认刚才做了什么。" },
+    { "id": "MANUAL_GENERIC", "category": "manual", "rules": [], "combo": "manual", "text": "要不要休息一下？" },
+    { "id": "TASK_OPPORTUNITY", "category": "synthetic_only", "rules": [], "combo": "synthetic", "text": "任务正在运行，如果方便，可以休息一下。" }
+  ]
+}

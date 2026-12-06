@@ -1,0 +1,22 @@
+
+> vibehealth@0.1.0 selftest
+> electron . --selftest
+
+
+Error occurred in handler for 'app:settings:update': Error: eyeIntervalMin 应为 5–120 的整数
+    at guard (E:\projects\VibeHealth\electron\main.cjs:630:24)
+    at app:settings:update (E:\projects\VibeHealth\electron\main.cjs:640:20)
+Error occurred in handler for 'app:settings:update': Error: 不支持设置的键：position
+    at guard (E:\projects\VibeHealth\electron\main.cjs:630:24)
+    at app:settings:update (E:\projects\VibeHealth\electron\main.cjs:640:20)
+Error occurred in handler for 'app:settings:update': Error: 设置必须是对象
+    at guard (E:\projects\VibeHealth\electron\main.cjs:630:24)
+    at app:settings:update (E:\projects\VibeHealth\electron\main.cjs:640:20)
+Error occurred in handler for 'app:settings:update': Error: eyeEnabled 应为开关
+    at guard (E:\projects\VibeHealth\electron\main.cjs:630:24)
+    at app:settings:update (E:\projects\VibeHealth\electron\main.cjs:640:20)
+main window failed to load: -6 ERR_FILE_NOT_FOUND
+(node:38392) electron: Failed to load URL: file:///E:/projects/VibeHealth/app/no-such-page.html with error: ERR_FILE_NOT_FOUND
+(Use `electron --trace-warnings ...` to show where the warning was created)
+main window failed, falling back to the legacy settings window: ERR_FILE_NOT_FOUND (-6) loading 'file:///E:/projects/VibeHealth/app/no-such-page.html'
+main window renderer is gone (crashed); it is rebuilt the next time it is opened

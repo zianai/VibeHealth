@@ -1,0 +1,86 @@
+schema_version: 3
+protocol_version: "3.0"
+id: T-009-desktop-experience
+status: active
+goal: "VibeHealth Phase 05A：建立桌面体验与品牌视觉候选基线，交付 IA、设计规范、可交互原型和真实渲染证据；等待产品负责人视觉批准后才进入生产 UI 改造。"
+scope:
+  - "docs/vibehealth/phase05：设计规格、IA、tokens、组件/可访问性、资产盘点、未决决策、验收与实施门禁"
+  - "design/vibehealth/phase05/prototype：独立静态 HTML/CSS/JS 原型"
+  - "design/vibehealth/phase05/visual-evidence：真实浏览器渲染截图与 manifest"
+  - "work/active/T-009-desktop-experience：任务与决策记录"
+  - "对照 Phase 01–03 的真实代码与项目记忆，记录 Phase 04 缺失及上游接入门禁"
+non_goals:
+  - "不修改任何生产 Electron/UI/Health/Context 代码"
+  - "不重绘或替换用户提供的蓝发鲸尾桌宠立绘，不新增未经授权角色资产"
+  - "不接入 Companion Agent 或真实引擎，不修改正常启动路径"
+  - "不改变旧用户设置、安静/隐藏语义、提醒默认值或医学参数"
+  - "不新增依赖，不修改 package.json / package-lock.json"
+  - "不提交、不推送、不发布"
+acceptance:
+  - "Phase 05 设计文档与原型文件齐全"
+  - "Today / Plan / Evidence / Settings / Quick Panel / Desktop Companion 原型可打开"
+  - "真实浏览器渲染截图和 SHA-256 manifest 齐全；无法渲染则如实 NOT_RUN"
+  - "候选 baseline 与人工批准状态明确分离"
+  - "T-002 至 T-005 awaiting-human-review 状态不被伪造为已批准"
+  - "Phase 04 缺失与 Health/Context 尚未接入启动路径的阻塞明确记录"
+  - "不修改 protected production paths"
+risk: low
+risk_reasons: [local-reversible]
+protected_paths:
+  - electron
+  - src/pet.js
+  - src/pet.html
+  - src/pet.css
+  - src/panel.js
+  - src/panel.html
+  - src/panel.css
+  - src/settings.js
+  - src/settings.html
+  - src/settings.css
+  - src/sprite.js
+  - src/poses
+  - src/fonts
+  - assets
+  - src/scheduler.cjs
+  - src/health
+  - src/context
+  - package.json
+  - package-lock.json
+  - README.md
+  - work/active/T-002-pose-anim
+  - work/active/T-003-ui-theme
+  - work/active/T-004-interaction
+  - work/active/T-005-bubble-theme
+  - work/active/T-008-context-engine
+context_refs:
+  - docs/vibehealth/phase01/PRD.md
+  - docs/vibehealth/phase01/DECISIONS.md
+  - docs/vibehealth/phase01/BASELINE-AUDIT.md
+  - docs/vibehealth/phase02/ENGINE-SPEC.md
+  - docs/vibehealth/phase02/EVENT-CONTRACT.md
+  - docs/vibehealth/phase03/CONTEXT-SPEC.md
+  - docs/vibehealth/phase03/PHASE04-HANDOFF.md
+  - work/active/T-002-pose-anim/task.yaml
+  - work/active/T-003-ui-theme/task.yaml
+  - work/active/T-004-interaction/task.yaml
+  - work/active/T-005-bubble-theme/task.yaml
+  - work/active/T-008-context-engine/task.yaml
+  - work/active/T-008-context-engine/decisions.md
+  - docs/vibehealth/phase05/BASELINE-DECISION.md
+  - docs/vibehealth/phase05/IMPLEMENTATION-GATES.md
+decision_refs:
+  - work/active/T-009-desktop-experience/decisions.md
+evidence_refs:
+  - design/vibehealth/phase05/visual-evidence/manifest.json
+external_effects: none
+visual_alignment:
+  approved_baseline_subject: "pending-human-approval"
+  candidate_baseline_subject: "sha256:f611af097dbe6ae83b6b71d1b3b8d20203ab0476556604f0de4377207f16b7f0"
+  implementation_render_subject: "not-created"
+  baseline_decision_ref: "docs/vibehealth/phase05/BASELINE-DECISION.md"
+  conformance_status: "awaiting-human-review"
+notes:
+  - "当前仓库公开 HEAD（本交付包审计时）为 51e3d35afd413d9fc8e2048f8820041d7bd6f66b；Codex 必须重新核验当前 HEAD。"
+  - "Phase 04 Companion Agent 当前仅有上一轮交付包设计文件，仓库未见实际代码/任务/文档；不得声称已实现。"
+  - "Phase 03 handoff 当前，但 G35 真实平台验证仍 BLOCKED；Health/Context 尚未接入正常启动路径。"
+  - "本任务只做 Phase 05A 设计和原型，不是 Phase 05B 生产 UI 实施授权。"

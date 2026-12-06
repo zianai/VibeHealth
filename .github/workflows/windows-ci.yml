@@ -1,0 +1,71 @@
+name: Windows CI
+
+# 推送到 main、提 PR，或手动触发时：装依赖、跑全部测试、构建 NSIS x64 安装包、核对包内容、留一份安装包产物。
+# 这个工作流只验证和存档，不发布任何东西。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-package:
+    runs-on: windows-latest
+    steps:
+      # GitHub 的 Windows runner 上，Git 默认 core.autocrlf=true，签出时会把 LF 转成 CRLF。
+      # 有测试钉死了几份数据文件的 sha256（test/companion/policy-templates.test.cjs），转换之后对不上。
+      # 所以在签出之前固定为「按提交时的原样签出」，不依赖 runner 上的 Git 配置。
+      - name: Keep line endings exactly as committed
+        run: git config --global core.autocrlf false
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      # Electron 45 的 npm 包不再带 postinstall：二进制要用 install-electron 显式安装。
+      # 这里装的是官方发行包本身，给随后的供应链核对当参照（node_modules/electron/dist）。
+      - name: Install the official Electron distribution
+        run: npm run install:electron
+
+      - name: Run full test suite
+        run: npm test
+
+      - name: Build Windows x64 NSIS installer
+        run: npm run package:win
+
+      - name: Verify the packaged app against the runtime inventory
+        run: npm run verify:package
+
+      - name: Verify the Electron runtime against the official distribution
+        run: npm run verify:runtime
+
+      # 打包后的自检会真的开窗，在托管 runner 上还没有跑过：先只记结果，不拦构建。
+      # 在 runner 上证明稳定之后，把 continue-on-error 去掉，让它成为硬门禁。
+      - name: Packaged selftest (not blocking yet)
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $app = Start-Process -FilePath "dist\win-unpacked\VibeHealth.exe" -ArgumentList "--selftest" -Wait -PassThru
+          $result = Join-Path $env:TEMP "vibehealth-selftest\selftest-result.json"
+          if (Test-Path $result) { Get-Content $result }
+          if ($app.ExitCode -ne 0) { throw "packaged selftest exited with $($app.ExitCode)" }
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: VibeHealth-Windows-x64
+          path: dist/VibeHealth-Setup-*.exe
+          if-no-files-found: error
+          retention-days: 14

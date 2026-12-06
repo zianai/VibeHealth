@@ -1,0 +1,1 @@
+{ "settings": { "eyeIntervalMin": 60, "restSec": 30, "standEnabled": true, "bedtime": "22:30"

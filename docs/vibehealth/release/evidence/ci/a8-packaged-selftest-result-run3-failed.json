@@ -1,0 +1,19 @@
+{
+  "ok": false,
+  "notes": [
+    "steps:0,-225,-225,-450,-450,-675",
+    "idle",
+    "sheet:sheet8-loop",
+    "settings",
+    "eye-prompt",
+    "voice-font",
+    "skip",
+    "rest",
+    "bedtime",
+    "stand-static",
+    "quiet",
+    "still:sheet6-loop",
+    "panel eye row: —"
+  ],
+  "error": "Error: panel eye row: —\n    at fail (C:\\Users\\<user>\\AppData\\Local\\Temp\\vh-ci-sim-lf\\dist\\win-unpacked\\resources\\app.asar\\electron\\main.cjs:886:11)\n    at runSelftest (C:\\Users\\<user>\\AppData\\Local\\Temp\\vh-ci-sim-lf\\dist\\win-unpacked\\resources\\app.asar\\electron\\main.cjs:1189:52)\n    at async C:\\Users\\<user>\\AppData\\Local\\Temp\\vh-ci-sim-lf\\dist\\win-unpacked\\resources\\app.asar\\electron\\main.cjs:1440:19"
+}

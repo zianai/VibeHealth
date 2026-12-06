@@ -1,0 +1,18 @@
+{
+    "watched":  "Uninstall VibeHealth",
+    "seen":  true,
+    "samples":  [
+                    {
+                        "path":  "C:\\Users\\<user>\\AppData\\Local\\Programs\\VibeHealth\\Uninstall VibeHealth.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  41460,
+                        "at":  "10:34:34.830"
+                    },
+                    {
+                        "path":  "C:\\Users\\<user>\\AppData\\Local\\Programs\\VibeHealth\\Uninstall VibeHealth.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  41460,
+                        "at":  "10:34:35.064"
+                    }
+                ]
+}

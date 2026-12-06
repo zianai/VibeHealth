@@ -55,9 +55,10 @@ document.addEventListener('click', (event) => {
   const item = event.target.closest('[data-panel]')
   if (!item) return
   const name = item.dataset.panel
-  // rest / settings / hide / quit 由主进程收面板；quiet 留在原地翻面。
+  // rest / open / settings / hide / quit 由主进程收面板；quiet 留在原地翻面。
   if (name === 'rest') window.pet.startRest()
   else if (name === 'quiet' && state) window.pet.setQuiet(!state.runtime.quiet)
+  else if (name === 'open') window.pet.openMain()
   else if (name === 'settings') window.pet.openSettings()
   else if (name === 'hide') window.pet.setHidden(true)
   else if (name === 'quit') window.pet.quit()

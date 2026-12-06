@@ -1,0 +1,16 @@
+snapshot entries: 578
+real index staged entries after export: 0; HEAD: 51e3d35afd413d9fc8e2048f8820041d7bd6f66b
+--- A. as committed (autocrlf=false)
+exit=0  npm ci
+exit=0  npm test
+exit=0  npm run install:electron
+exit=0  npm run package:win
+exit=0  npm run verify:package
+exit=0  npm run verify:runtime
+exit=0  packaged --selftest (run-packaged.ps1)
+installer bytes: 112529086
+--- B. CRLF checkout (autocrlf=true): expected to fail at npm test
+exit=0  npm ci
+exit=1  npm test
+as expected: npm test failed on the CRLF checkout
+temp copies removed; real index staged entries: 0

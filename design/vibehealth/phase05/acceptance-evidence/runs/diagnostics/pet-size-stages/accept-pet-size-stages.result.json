@@ -1,0 +1,278 @@
+{
+  "run": "pet-size-stages",
+  "scenario": "main",
+  "status": "PASSED",
+  "appDir": "E:\\projects\\VibeHealth",
+  "appVersion": "0.1.0",
+  "electron": "45.6.1",
+  "chromium": "156.0.8078.129",
+  "startedAt": "2026-12-05T12:38:15.642Z",
+  "finishedAt": "2026-12-05T12:38:35.301Z",
+  "steps": [
+    {
+      "id": "D04",
+      "title": "诊断：桌宠窗口的尺寸在各阶段是多少",
+      "status": "PASS",
+      "ms": 18357,
+      "detail": {
+        "out": [
+          {
+            "label": "at start",
+            "bounds": {
+              "x": 2248,
+              "y": 1024,
+              "width": 300,
+              "height": 360
+            },
+            "size": [
+              300,
+              360
+            ],
+            "content": [
+              300,
+              360
+            ],
+            "resizable": false,
+            "scaleFactor": 1.5,
+            "physical": {
+              "left": 3372,
+              "right": 3822,
+              "bottom": 2076,
+              "top": 1536
+            },
+            "exStyle": "0x280028"
+          },
+          {
+            "label": "cursor reported on a transparent pixel",
+            "bounds": {
+              "x": 2248,
+              "y": 1024,
+              "width": 300,
+              "height": 360
+            },
+            "size": [
+              300,
+              360
+            ],
+            "content": [
+              300,
+              360
+            ],
+            "resizable": false,
+            "scaleFactor": 1.5,
+            "physical": {
+              "left": 3372,
+              "right": 3822,
+              "bottom": 2076,
+              "top": 1536
+            },
+            "exStyle": "0x280028"
+          },
+          {
+            "label": "cursor reported on the figure",
+            "bounds": {
+              "x": 2248,
+              "y": 1024,
+              "width": 300,
+              "height": 360
+            },
+            "size": [
+              300,
+              360
+            ],
+            "content": [
+              300,
+              360
+            ],
+            "resizable": false,
+            "scaleFactor": 1.5,
+            "physical": {
+              "left": 3372,
+              "right": 3822,
+              "bottom": 2076,
+              "top": 1536
+            },
+            "exStyle": "0x200008"
+          },
+          {
+            "label": "cursor probe restored",
+            "bounds": {
+              "x": 2248,
+              "y": 1024,
+              "width": 300,
+              "height": 360
+            },
+            "size": [
+              300,
+              360
+            ],
+            "content": [
+              300,
+              360
+            ],
+            "resizable": false,
+            "scaleFactor": 1.5,
+            "physical": {
+              "left": 3372,
+              "right": 3822,
+              "bottom": 2076,
+              "top": 1536
+            },
+            "exStyle": "0x280028"
+          },
+          {
+            "label": "after a 40x30 drag on the primary display",
+            "bounds": {
+              "x": 2208,
+              "y": 994,
+              "width": 308,
+              "height": 364
+            },
+            "size": [
+              308,
+              364
+            ],
+            "content": [
+              308,
+              364
+            ],
+            "resizable": false,
+            "scaleFactor": 1.5,
+            "physical": {
+              "left": 3312,
+              "right": 3773,
+              "bottom": 2037,
+              "top": 1491
+            },
+            "exStyle": "0x280028"
+          },
+          {
+            "label": "after dragging to the secondary display",
+            "bounds": {
+              "x": -918,
+              "y": 228,
+              "width": 320,
+              "height": 372
+            },
+            "size": [
+              320,
+              372
+            ],
+            "content": [
+              320,
+              372
+            ],
+            "resizable": false,
+            "scaleFactor": 1.25,
+            "physical": {
+              "left": -1148,
+              "right": -749,
+              "bottom": 750,
+              "top": 285
+            },
+            "exStyle": "0x280028"
+          },
+          {
+            "label": "after dragging back to the primary display",
+            "bounds": {
+              "x": 2248,
+              "y": 1024,
+              "width": 330,
+              "height": 384
+            },
+            "size": [
+              330,
+              384
+            ],
+            "content": [
+              330,
+              384
+            ],
+            "resizable": false,
+            "scaleFactor": 1.5,
+            "physical": {
+              "left": 3372,
+              "right": 3867,
+              "bottom": 2112,
+              "top": 1536
+            },
+            "exStyle": "0x280028"
+          }
+        ]
+      }
+    }
+  ],
+  "trayPaths": [],
+  "screenshots": [],
+  "observations": [],
+  "requestCount": 13,
+  "seed": {
+    "settings": {
+      "eyeEnabled": true,
+      "eyeIntervalMin": 45,
+      "restSec": 30,
+      "postponeMin": 10,
+      "standEnabled": true,
+      "standIntervalMin": 90,
+      "waterEnabled": true,
+      "waterIntervalMin": 90,
+      "bedtimeEnabled": true,
+      "bedtime": "22:15",
+      "sound": false,
+      "openAtLogin": false
+    },
+    "runtime": {
+      "quiet": false,
+      "hidden": false,
+      "phase": "idle",
+      "promptKind": null,
+      "preview": false,
+      "afterglow": null,
+      "afterglowMs": 0,
+      "restRemainingMs": 0,
+      "eyeRemainingMs": 1520000,
+      "standRemainingMs": 3620000,
+      "waterRemainingMs": 5360000,
+      "bedtimeDismissedKey": null,
+      "welcomed": true,
+      "position": null
+    }
+  },
+  "finalState": {
+    "settings": {
+      "eyeEnabled": true,
+      "eyeIntervalMin": 45,
+      "restSec": 30,
+      "postponeMin": 10,
+      "standEnabled": true,
+      "standIntervalMin": 90,
+      "waterEnabled": true,
+      "waterIntervalMin": 90,
+      "bedtimeEnabled": true,
+      "bedtime": "22:15",
+      "sound": false,
+      "openAtLogin": false
+    },
+    "runtime": {
+      "quiet": false,
+      "hidden": false,
+      "phase": "idle",
+      "promptKind": null,
+      "preview": false,
+      "afterglow": null,
+      "afterglowMs": 0,
+      "restRemainingMs": 0,
+      "eyeRemainingMs": 1502849,
+      "standRemainingMs": 3602849,
+      "waterRemainingMs": 5342849,
+      "bedtimeDismissedKey": null,
+      "welcomed": true,
+      "position": {
+        "x": 2248,
+        "y": 1024,
+        "width": 330,
+        "height": 384
+      }
+    }
+  }
+}

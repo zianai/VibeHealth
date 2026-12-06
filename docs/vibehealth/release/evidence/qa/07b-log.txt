@@ -1,0 +1,4 @@
+10:27:52 prompt detected ("prompt:eye"), answering with postpone
+10:27:55 after postpone: {"phase":"idle","eye":{"enabled":true,"remainingMs":300000,"intervalMin":5}}
+10:32:55 prompt detected ("prompt:eye"), answering with skip
+10:32:59 after skip: {"phase":"idle","eye":{"enabled":true,"remainingMs":300000,"intervalMin":5}}

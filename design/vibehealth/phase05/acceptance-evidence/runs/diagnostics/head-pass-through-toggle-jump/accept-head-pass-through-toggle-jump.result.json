@@ -1,0 +1,249 @@
+{
+  "run": "head-pass-through-toggle-jump",
+  "scenario": "main",
+  "status": "PASSED",
+  "appDir": "C:\\Users\\a\\AppData\\Local\\Temp\\vibehealth-accept\\head-app",
+  "appVersion": "0.1.0",
+  "electron": "45.6.1",
+  "chromium": "156.0.8078.129",
+  "startedAt": "2026-12-05T12:41:35.987Z",
+  "finishedAt": "2026-12-05T12:41:57.309Z",
+  "steps": [
+    {
+      "id": "D08",
+      "title": "诊断：副屏上切换穿透状态时桌宠窗口会不会跳位",
+      "status": "PASS",
+      "ms": 20009,
+      "detail": {
+        "displays": [
+          {
+            "id": 2189986786,
+            "bounds": {
+              "x": -1536,
+              "y": 0,
+              "width": 1536,
+              "height": 864
+            },
+            "workArea": {
+              "x": -1536,
+              "y": 0,
+              "width": 1536,
+              "height": 816
+            },
+            "scaleFactor": 1.25
+          },
+          {
+            "id": 825874121,
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "width": 2560,
+              "height": 1440
+            },
+            "workArea": {
+              "x": 0,
+              "y": 0,
+              "width": 2560,
+              "height": 1392
+            },
+            "scaleFactor": 1.5
+          }
+        ],
+        "out": [
+          {
+            "label": "after the drag to the secondary display",
+            "bounds": {
+              "x": -918,
+              "y": 228,
+              "width": 311,
+              "height": 370
+            },
+            "physicalRect": {
+              "left": -1148,
+              "right": -760,
+              "bottom": 747,
+              "top": 285
+            },
+            "pxPerDip": 1.248,
+            "wsExTransparent": true
+          },
+          {
+            "label": "round 1: cursor on the figure, the window should take clicks",
+            "bounds": {
+              "x": -918,
+              "y": 228,
+              "width": 311,
+              "height": 370
+            },
+            "physicalRect": {
+              "left": -1378,
+              "right": -912,
+              "bottom": 896,
+              "top": 342
+            },
+            "pxPerDip": 1.498,
+            "wsExTransparent": false
+          },
+          {
+            "label": "round 1: cursor on a transparent pixel, the window should pass clicks through",
+            "bounds": {
+              "x": -918,
+              "y": 228,
+              "width": 311,
+              "height": 370
+            },
+            "physicalRect": {
+              "left": -1148,
+              "right": -760,
+              "bottom": 747,
+              "top": 285
+            },
+            "pxPerDip": 1.248,
+            "wsExTransparent": true
+          },
+          {
+            "label": "round 2: cursor on the figure, the window should take clicks",
+            "bounds": {
+              "x": -918,
+              "y": 228,
+              "width": 311,
+              "height": 370
+            },
+            "physicalRect": {
+              "left": -1378,
+              "right": -912,
+              "bottom": 896,
+              "top": 342
+            },
+            "pxPerDip": 1.498,
+            "wsExTransparent": false
+          },
+          {
+            "label": "round 2: cursor on a transparent pixel, the window should pass clicks through",
+            "bounds": {
+              "x": -918,
+              "y": 228,
+              "width": 311,
+              "height": 370
+            },
+            "physicalRect": {
+              "left": -1148,
+              "right": -760,
+              "bottom": 747,
+              "top": 285
+            },
+            "pxPerDip": 1.248,
+            "wsExTransparent": true
+          },
+          {
+            "label": "the real cursor position is being used again",
+            "bounds": {
+              "x": -918,
+              "y": 228,
+              "width": 311,
+              "height": 370
+            },
+            "physicalRect": {
+              "left": -1148,
+              "right": -760,
+              "bottom": 747,
+              "top": 285
+            },
+            "pxPerDip": 1.248,
+            "wsExTransparent": true
+          },
+          {
+            "label": "after dragging back to the primary display",
+            "bounds": {
+              "x": 2248,
+              "y": 1024,
+              "width": 322,
+              "height": 380
+            },
+            "physicalRect": {
+              "left": 3372,
+              "right": 3855,
+              "bottom": 2106,
+              "top": 1536
+            },
+            "pxPerDip": 1.5,
+            "wsExTransparent": true
+          }
+        ]
+      }
+    }
+  ],
+  "trayPaths": [],
+  "screenshots": [],
+  "observations": [],
+  "requestCount": 13,
+  "seed": {
+    "settings": {
+      "eyeEnabled": true,
+      "eyeIntervalMin": 45,
+      "restSec": 30,
+      "postponeMin": 10,
+      "standEnabled": true,
+      "standIntervalMin": 90,
+      "waterEnabled": true,
+      "waterIntervalMin": 90,
+      "bedtimeEnabled": true,
+      "bedtime": "22:15",
+      "sound": false,
+      "openAtLogin": false
+    },
+    "runtime": {
+      "quiet": false,
+      "hidden": false,
+      "phase": "idle",
+      "promptKind": null,
+      "preview": false,
+      "afterglow": null,
+      "afterglowMs": 0,
+      "restRemainingMs": 0,
+      "eyeRemainingMs": 1520000,
+      "standRemainingMs": 3620000,
+      "waterRemainingMs": 5360000,
+      "bedtimeDismissedKey": null,
+      "welcomed": true,
+      "position": null
+    }
+  },
+  "finalState": {
+    "settings": {
+      "eyeEnabled": true,
+      "eyeIntervalMin": 45,
+      "restSec": 30,
+      "postponeMin": 10,
+      "standEnabled": true,
+      "standIntervalMin": 90,
+      "waterEnabled": true,
+      "waterIntervalMin": 90,
+      "bedtimeEnabled": true,
+      "bedtime": "22:15",
+      "sound": false,
+      "openAtLogin": false
+    },
+    "runtime": {
+      "quiet": false,
+      "hidden": false,
+      "phase": "idle",
+      "promptKind": null,
+      "preview": false,
+      "afterglow": null,
+      "afterglowMs": 0,
+      "restRemainingMs": 0,
+      "eyeRemainingMs": 1501862,
+      "standRemainingMs": 3601862,
+      "waterRemainingMs": 5341862,
+      "bedtimeDismissedKey": null,
+      "welcomed": true,
+      "position": {
+        "x": 2248,
+        "y": 1024,
+        "width": 322,
+        "height": 380
+      }
+    }
+  }
+}

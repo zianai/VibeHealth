@@ -1,0 +1,99 @@
+{
+    "sampledAt":  "2026-12-06T09:17:34",
+    "os":  {
+               "caption":  "Microsoft Windows 11 专业版",
+               "architecture":  "64-bit",
+               "build":  "26200",
+               "version":  "10.0.26200"
+           },
+    "session":  {
+                    "inspectorElevated":  true,
+                    "user":  "<machine>\\<user>",
+                    "memberOfAdministrators":  true
+                },
+    "monitors":  [
+                     {
+                         "scale":  1.5,
+                         "primary":  false,
+                         "bounds":  {
+                                        "left":  -2304,
+                                        "right":  0,
+                                        "bottom":  1296,
+                                        "top":  0
+                                    },
+                         "workArea":  {
+                                          "left":  -2304,
+                                          "right":  0,
+                                          "bottom":  1224,
+                                          "top":  0
+                                      },
+                         "effectiveDpi":  144
+                     },
+                     {
+                         "scale":  1.5,
+                         "primary":  true,
+                         "bounds":  {
+                                        "left":  0,
+                                        "right":  3840,
+                                        "bottom":  2160,
+                                        "top":  0
+                                    },
+                         "workArea":  {
+                                          "left":  0,
+                                          "right":  3840,
+                                          "bottom":  2088,
+                                          "top":  0
+                                      },
+                         "effectiveDpi":  144
+                     }
+                 ],
+    "processes":  [
+
+                  ],
+    "windows":  [
+
+                ],
+    "uninstall":  [
+
+                  ],
+    "runKey":  [
+
+               ],
+    "shortcuts":  [
+                      {
+                          "exists":  false,
+                          "path":  "C:\\Users\\<user>\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\VibeHealth.lnk"
+                      },
+                      {
+                          "exists":  false,
+                          "path":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\VibeHealth.lnk"
+                      },
+                      {
+                          "exists":  false,
+                          "path":  "C:\\Users\\<user>\\Desktop\\VibeHealth.lnk"
+                      },
+                      {
+                          "exists":  false,
+                          "path":  "C:\\Users\\Public\\Desktop\\VibeHealth.lnk"
+                      }
+                  ],
+    "installDir":  {
+                       "path":  "C:\\Users\\<user>\\AppData\\Local\\Programs\\VibeHealth",
+                       "files":  [
+
+                                 ],
+                       "executable":  null,
+                       "exists":  false
+                   },
+    "userData":  {
+                     "path":  "C:\\Users\\<user>\\AppData\\Roaming\\VibeHealth",
+                     "listing":  null,
+                     "state":  null
+                 },
+    "legacyData":  {
+                       "path":  "C:\\Users\\<user>\\AppData\\Roaming\\护眼精灵",
+                       "listing":  null,
+                       "state":  null
+                   },
+    "network":  null
+}

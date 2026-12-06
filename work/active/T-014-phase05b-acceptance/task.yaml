@@ -1,0 +1,98 @@
+schema_version: 3
+protocol_version: "3.0"
+id: T-014-phase05b-acceptance
+status: awaiting-human-review
+goal: "VibeHealth Phase 05B — Production UI Acceptance & Closure：以当前本地工作区为准，对 T-013 已实施的生产 UI 做验收收尾。重新运行并保存原始测试结果；逐项核验 UI01–UI42 与 G51–G58，每项标 PASS / PARTIAL / BLOCKED / NOT_RUN 并给出证据；用真实 Electron 运行补足功能实测，不用原型截图替代实际截图，不用源码存在替代功能实测；更新实施报告、验收矩阵与交接，写明未解决问题与回滚方案；给出是否具备正式签收条件的判断。不新增功能、不改医学规则、不改实现、不提交、不推送、不发布。"
+scope:
+  - "work/active/T-014-phase05b-acceptance/：本任务记录与决策记录"
+  - "work/active/T-013-phase05b-production-ui/：task.yaml 的备注与 review_ref；新增 review.md（复核记录）"
+  - "docs/vibehealth/phase05/：PHASE05B-ACCEPTANCE.md、PHASE05B-IMPLEMENTATION-REPORT.md、PHASE05B-IMPLEMENTATION-HANDOFF.md、PHASE05B-TEST-LOG.md 与 README.md 的状态"
+  - "design/vibehealth/phase05/acceptance-evidence/：本轮的原始测试结果、验收夹具及其输出、验收截图"
+  - "project/state.yaml：恢复焦点指向本任务"
+non_goals:
+  - "不修改实现：app/、electron/、src/、test/、package.json、package-lock.json 一个字节都不改——改了会让实现渲染证据与 T-013 的交接 subject 失效；发现缺陷只记录，不在本轮修"
+  - "不新增功能；不修改医学规则、src/health、src/context、src/companion、src/scheduler.cjs"
+  - "不运行 scripts/context-probe.cjs --opt-in；Phase 03 的 G35 仍是 BLOCKED"
+  - "不改本机 T-010-companion-agent 及其他任务的记录：指令里的「T-010」是交付包对公开仓库的编号，在本机指 T-013"
+  - "不替产品负责人做视觉一致性结论，不签收；T-012 与 T-013 的 conformance_status 保持 pending"
+  - "不移动用户的真实鼠标，不点击用户的桌面；不改系统的开机启动项；不读写真实用户的 state.json"
+  - "不提交、不推送、不发布"
+acceptance:
+  - "npm test 的原始输出已保存，退出码与条数如实记录"
+  - "Electron selftest 的副作用先列明再执行；执行前后，真实用户数据、开机启动项与其他任务的文件没有变化"
+  - "UI01–UI42 与 G51–G58 每项都有 PASS / PARTIAL / BLOCKED / NOT_RUN 与具体证据"
+  - "实施报告、验收矩阵与交接已更新；未解决问题与回滚方案写明"
+  - "T-013 的实现文件与实现渲染证据在验收前后逐字节相同"
+  - "给出明确判断：是否具备正式签收条件；是否允许进入 Phase 04 Companion Agent 实际开发"
+risk: low
+risk_reasons:
+  - "local-reversible"
+protected_paths:
+  - app
+  - electron
+  - src
+  - test
+  - package.json
+  - package-lock.json
+  - assets
+  - tools
+  - scripts
+  - design/vibehealth/phase05/implementation-evidence
+  - design/vibehealth/phase05/prototype
+  - design/vibehealth/phase05/visual-evidence
+  - design/vibehealth/phase05/tools
+  - docs/vibehealth/phase00
+  - docs/vibehealth/phase01
+  - docs/vibehealth/phase02
+  - docs/vibehealth/phase03
+  - docs/vibehealth/phase04
+  - docs/vibehealth/phase05/package
+  - docs/vibehealth/phase05/phase05b-package
+  - AGENTS.md
+  - README.md
+  - .gitignore
+  - work/active/T-001-initial
+  - work/active/T-002-pose-anim
+  - work/active/T-003-ui-theme
+  - work/active/T-004-interaction
+  - work/active/T-005-bubble-theme
+  - work/active/T-006-vibehealth-phase01
+  - work/active/T-007-health-engine
+  - work/active/T-008-context-engine
+  - work/active/T-009-intervention-scheduler
+  - work/active/T-010-companion-agent
+  - work/active/T-011-phase04-closeout
+  - work/active/T-012-desktop-experience
+context_refs:
+  - docs/vibehealth/phase05/phase05b-package/docs/06-ACCEPTANCE.md
+  - docs/vibehealth/phase05/phase05b-package/docs/07-CODEX-PROMPT.md
+  - docs/vibehealth/phase05/phase05b-package/docs/03-SCREEN-DATA-CONTRACTS.md
+  - docs/vibehealth/phase05/phase05b-package/docs/02-PHASE05B-IMPLEMENTATION-SPEC.md
+  - work/active/T-013-phase05b-production-ui/task.yaml
+  - work/active/T-013-phase05b-production-ui/decisions.md
+  - docs/vibehealth/phase05/PHASE05B-IMPLEMENTATION-REPORT.md
+  - docs/vibehealth/phase05/PHASE05B-ACCEPTANCE.md
+  - docs/vibehealth/phase05/IMPLEMENTATION-GATES.md
+  - docs/vibehealth/phase05/OPEN-DECISIONS.md
+  - docs/vibehealth/phase04/PHASE05-HANDOFF.md
+  - work/active/T-010-companion-agent/task.yaml
+decision_refs:
+  - work/active/T-014-phase05b-acceptance/decisions.md
+evidence_refs:
+  - docs/vibehealth/phase05/PHASE05B-ACCEPTANCE.md
+  - design/vibehealth/phase05/acceptance-evidence/npm-test.raw.txt
+  - design/vibehealth/phase05/acceptance-evidence/selftest-result-raw.json
+  - design/vibehealth/phase05/acceptance-evidence/runs/main/accept-main.result.json
+  - design/vibehealth/phase05/acceptance-evidence/runs/diagnostics/pass-through-toggle-jump/accept-pass-through-toggle-jump.result.json
+  - design/vibehealth/phase05/acceptance-evidence/runs/diagnostics/head-pass-through-toggle-jump/accept-head-pass-through-toggle-jump.result.json
+external_effects: none
+authorization_basis: direct-human-instruction
+updated: "2026-12-05"
+notes:
+  - "2026-12-05 人下达指令：「现在进入 VibeHealth Phase 05B — Production UI Acceptance & Closure 验收收尾专项」，要求以当前本地工作区为准做独立验收，逐项核验 UI01–UI42 与 G51–G58、运行并保存 npm test 的原始结果、检查 Electron selftest 的副作用后在安全条件下执行、核对真实数据来源与兼容性、安全与可访问性、实际截图与平台项、引擎未接入状态的诚实展示；更新实施报告、验收矩阵与交接，写明未解决问题与回滚方案，保护其他任务的 Git 修改；最后判断是否具备签收条件、是否允许进入 Phase 04 Companion Agent 实际开发。本轮不新增功能、不改医学规则、不提交、不推送、不发布。"
+  - "动工前保全：HEAD 51e3d35（main，与 origin/main 一致），暂存区为空，没有 stash，工作树带着 Phase 04 与 T-009～T-013 的未提交改动。304 个受跟踪与未忽略文件的哈希快照在 .baseline/phase05b-acceptance-2026-12-05/（被 .git/info/exclude 排除，只在本机）。"
+  - "2026-12-05 selftest 的副作用先查后跑：它用系统临时目录下的独立 userData、不读磁盘上的 state.json、不建托盘、不碰登录项；会在仓库根目录写 preview-*.png 与 selftest-result.json（都被 .gitignore 忽略）。执行前后真实用户数据目录里没有 state.json，开机启动项没有变化，没有残留进程。npm test 退出码 0（316 通过，0 失败，0 跳过）；selftest ok:true 47 条；selftest:legacy ok:true 25 条。原始输出在 design/vibehealth/phase05/acceptance-evidence/。"
+  - "2026-12-05 实际运行验收：夹具 design/vibehealth/phase05/acceptance-evidence/tools/accept.cjs 按正常启动路径跑了主场景（29 步，26 步成立）、回退模式、旧形状存档、新旧版本互读、带丢失位置重启，另有五个诊断（两个在 HEAD 旧版上重跑）。UI01–UI42：PASS 39、PARTIAL 2（UI09、UI35）、NOT_RUN 1（UI42）；G51–G58：PASS 6、PARTIAL 2（G55、G57）。"
+  - "2026-12-05 实测发现五处此前没有记录的问题，都没有修：D-1 缩放不同的副屏上鼠标划过桌宠时窗口跳位（存量，旧版实测相同，影响多屏用户）；D-2 桌宠能被拖到看不见的地方、托盘找不回（存量）；D-3 拖动后桌宠窗口尺寸漂移并落盘（存量，旧版实测相同）；D-4 主窗口在两块缩放不同的屏幕间往返后尺寸不保持（待真实鼠标确认）；D-5 默认窗口高度在 1080p @125% 的屏幕上放不下工作区。逐条见 docs/vibehealth/phase05/PHASE05B-ACCEPTANCE.md 第 6 节。"
+  - "2026-12-05 判断：功能与兼容性层面可以进入人工签收；正式签收还差视觉一致性审查（UI42）、人工验收，以及产品负责人对 D-1 到 D-5 的裁决。不允许进入 Phase 04 Companion Agent 的实际接入：缺改启动路径的授权、接入真实候选的授权和 G35 的实机证据，且 T-010 仍在等人审。本轮是实施者自检（同一个执行者），不是独立复核。"
+  - "2026-12-05 收尾核对：实现文件与实现渲染证据相对动工前逐字节相同；改动只在 docs/vibehealth/phase05/ 的五份文档、T-013 的 task.yaml 与新增的 review.md、project/state.yaml；新增 design/vibehealth/phase05/acceptance-evidence/ 与本任务目录。没有暂存、stash、提交、推送、发布；HEAD 仍是 51e3d35。"

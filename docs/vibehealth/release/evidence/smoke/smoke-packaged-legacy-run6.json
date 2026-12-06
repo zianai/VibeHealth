@@ -1,0 +1,1 @@
+{"exe":"E:\\projects\\VibeHealth\\dist\\win-unpacked\\VibeHealth.exe","arguments":"--selftest --legacy-ui","exitCode":0,"timedOut":false,"durationMs":14721,"stdout":"\r\nselftest ok: 25 checks; artifacts in C:\\Users\\<user>\\AppData\\Local\\Temp\\vibehealth-selftest\n","stderr":""}

@@ -1,0 +1,131 @@
+{
+  "run": "legacy",
+  "scenario": "legacy",
+  "status": "PASSED",
+  "appDir": "E:\\projects\\VibeHealth",
+  "appVersion": "0.1.0",
+  "electron": "45.6.1",
+  "chromium": "156.0.8078.129",
+  "startedAt": "2026-12-05T12:45:40.254Z",
+  "finishedAt": "2026-12-05T12:45:43.942Z",
+  "steps": [
+    {
+      "id": "L01",
+      "title": "回退模式（VIBEHEALTH_LEGACY_UI=1）：托盘里没有「打开 VibeHealth」",
+      "status": "PASS",
+      "ms": 0,
+      "detail": {
+        "labels": [
+          "先躲起来",
+          "安静一会儿",
+          "设置",
+          "退出"
+        ],
+        "legacyUi": "1"
+      }
+    },
+    {
+      "id": "L02",
+      "title": "托盘「设置」→ 打开的是旧设置窗口，没有主窗口",
+      "status": "PASS",
+      "ms": 1742,
+      "detail": {
+        "how": {
+          "path": "tray popup menu, UI Automation Invoke",
+          "uia": {
+            "invokedWith": "InvokePattern",
+            "ok": true,
+            "matchedAs": "MenuItem",
+            "item": "设置",
+            "menuWindow": 3214814
+          }
+        },
+        "page": "settings.html",
+        "switches": 6
+      }
+    },
+    {
+      "id": "L03",
+      "title": "回退模式下右键面板的「打开 VibeHealth」也落到旧设置窗口",
+      "status": "PASS",
+      "ms": 630,
+      "detail": {
+        "settingsWindows": 1,
+        "mainWindows": 0
+      }
+    }
+  ],
+  "trayPaths": [
+    {
+      "label": "设置",
+      "path": "tray popup menu, UI Automation Invoke"
+    }
+  ],
+  "screenshots": [],
+  "observations": [],
+  "requestCount": 29,
+  "seed": {
+    "settings": {
+      "eyeEnabled": true,
+      "eyeIntervalMin": 45,
+      "restSec": 30,
+      "postponeMin": 10,
+      "standEnabled": true,
+      "standIntervalMin": 90,
+      "waterEnabled": true,
+      "waterIntervalMin": 90,
+      "bedtimeEnabled": true,
+      "bedtime": "22:15",
+      "sound": false,
+      "openAtLogin": false
+    },
+    "runtime": {
+      "quiet": false,
+      "hidden": false,
+      "phase": "idle",
+      "promptKind": null,
+      "preview": false,
+      "afterglow": null,
+      "afterglowMs": 0,
+      "restRemainingMs": 0,
+      "eyeRemainingMs": 1520000,
+      "standRemainingMs": 3620000,
+      "waterRemainingMs": 5360000,
+      "bedtimeDismissedKey": null,
+      "welcomed": true,
+      "position": null
+    }
+  },
+  "finalState": {
+    "settings": {
+      "eyeEnabled": true,
+      "eyeIntervalMin": 45,
+      "restSec": 30,
+      "postponeMin": 10,
+      "standEnabled": true,
+      "standIntervalMin": 90,
+      "waterEnabled": true,
+      "waterIntervalMin": 90,
+      "bedtimeEnabled": true,
+      "bedtime": "22:15",
+      "sound": false,
+      "openAtLogin": false
+    },
+    "runtime": {
+      "quiet": false,
+      "hidden": false,
+      "phase": "idle",
+      "promptKind": null,
+      "preview": false,
+      "afterglow": null,
+      "afterglowMs": 0,
+      "restRemainingMs": 0,
+      "eyeRemainingMs": 1520000,
+      "standRemainingMs": 3620000,
+      "waterRemainingMs": 5360000,
+      "bedtimeDismissedKey": null,
+      "welcomed": true,
+      "position": null
+    }
+  }
+}

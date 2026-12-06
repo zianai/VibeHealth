@@ -1,0 +1,109 @@
+schema_version: 3
+protocol_version: "3.0"
+id: T-010-companion-agent
+status: awaiting-human-review
+goal: "VibeHealth Phase 04 — Companion Agent V1.0 智能干预调度与陪伴智能体：按交付包 VibeHealth-Phase04-Companion-Agent.zip 的 07-CODEX-PROMPT.md，在 src/companion 实现机会规划、准入、合并、预算、状态机、控制器、安全模板、会话偏好、可选的合成模型建议端口与共享事件写入器；完成 CA01–CA44 的可执行验收与 G41–G47 工程门禁的实测记录；写 Phase 05 交接。"
+scope:
+  - "src/companion/：核心纯模块、data/（策略与模板种子）、adapters/（仅合成：fake-presenter、fake-model、memory-preferences）"
+  - "test/companion/：AS01–AS44 场景、边界与性质、模型隔离、与真实 Health / Context 引擎的联调；fixtures/scenarios.json"
+  - "scripts/companion-sim.cjs：合成仿真脚本（依赖 test/companion/helpers.cjs）"
+  - "package.json 的 scripts：新增 test:companion 与 sim:companion；test 在原有四套之后追加 test:companion"
+  - "docs/vibehealth/phase04/：AGENT-SPEC、ADR-INTERFACE-DIFFERENCES、ACCEPTANCE、TEST-LOG、PHASE05-HANDOFF、package/（交付包原样副本）、first-increment/（已归档的首个增量文档）"
+  - "docs/vibehealth/phase01/DECISIONS.md：登记 PC-13，并更新 PD-04、PD-10、PD-11 的实现状态"
+  - "work/active/T-010-companion-agent/：本任务记录与决策记录"
+  - "work/active/T-009-intervention-scheduler/：补记被取代与文档归档"
+  - "project/state.yaml：恢复焦点指向本任务"
+  - "README.md：只改模块清单、文档链接、测试命令与条数"
+non_goals:
+  - "不进行桌宠视觉重构，不修改正常应用启动入口（electron/、src/scheduler.cjs），不启动第二套真实调度器"
+  - "不接入真实 Coding Agent、摄像头、云端服务、账号、真实大模型或生产发布"
+  - "不替换 Health Engine / Context Engine，不修改 src/health 与 src/context"
+  - "不读取工作内容、键盘内容、截图或未授权的个人数据；不把无输入、休眠、任务执行、倒计时、跳过或 dismiss 当作行为完成"
+  - "不做偏好或历史的持久化（各自需要单独授权），不做长期记忆或聊天"
+  - "不新增依赖，不改 package-lock.json"
+  - "不删除或改写 src/intervention 与 test/intervention（首个增量原地保留，是否退役由产品负责人决定）"
+  - "不擅自 git commit、push 或 release"
+  - "不伪造真实平台、真实界面、可用性或医学审核结果"
+acceptance:
+  - "npm test 退出码 0：旧桌宠 31、Health 107、Context 53、Intervention 48 原样通过；Companion 新增测试无失败无跳过"
+  - "05-SCENARIO-FIXTURES.json 的 AS01–AS44 每个场景都有可执行断言（正例与反例），由测试自行核对覆盖"
+  - "调度回执经共享写入器与 Context 信号排在同一条序号链上，无缺口、无重复、无被回绝的回执"
+  - "docs/vibehealth/phase04 的五份文档齐备：设计、接口差异、验收矩阵（PASS / FAIL / BLOCKED / NOT_RUN / N/A + 证据）、实测日志、Phase 05 交接"
+  - "真实操作系统、真实界面、真实模型与正式发布如实标为 BLOCKED / NOT_RUN"
+  - "不擅自提交或推送"
+risk: low
+risk_reasons: [local-reversible]
+protected_paths:
+  - electron
+  - src/scheduler.cjs
+  - src/pet.js
+  - src/pet.html
+  - src/pet.css
+  - src/panel.js
+  - src/panel.html
+  - src/panel.css
+  - src/settings.js
+  - src/settings.html
+  - src/settings.css
+  - src/sprite.js
+  - src/preview.js
+  - src/preview.html
+  - src/preview.css
+  - src/fonts
+  - src/poses
+  - src/health
+  - src/context
+  - src/intervention
+  - assets
+  - tools/build-font.cjs
+  - tools/compare-stand.ps1
+  - tools/zoom-stand.ps1
+  - tools/make-sheets.js
+  - test/scheduler.test.cjs
+  - test/figure.test.cjs
+  - test/bubble-font.test.cjs
+  - test/health
+  - test/context
+  - test/intervention
+  - package-lock.json
+  - docs/vibehealth/phase00
+  - docs/vibehealth/phase02
+  - docs/vibehealth/phase03
+  - work/active/T-001-initial
+  - work/active/T-002-pose-anim
+  - work/active/T-003-ui-theme
+  - work/active/T-004-interaction
+  - work/active/T-005-bubble-theme
+  - work/active/T-006-vibehealth-phase01
+  - work/active/T-007-health-engine
+  - work/active/T-008-context-engine
+context_refs:
+  - docs/vibehealth/phase04/package/07-CODEX-PROMPT.md
+  - docs/vibehealth/phase04/package/01-AGENT-SPEC.md
+  - docs/vibehealth/phase04/package/02-INTERFACE-CONTRACT.md
+  - docs/vibehealth/phase04/package/06-ACCEPTANCE.md
+  - docs/vibehealth/phase04/AGENT-SPEC.md
+  - docs/vibehealth/phase04/ADR-INTERFACE-DIFFERENCES.md
+  - docs/vibehealth/phase03/PHASE04-HANDOFF.md
+  - docs/vibehealth/phase02/EVENT-CONTRACT.md
+  - docs/vibehealth/phase01/DECISIONS.md
+decision_refs:
+  - work/active/T-010-companion-agent/decisions.md
+evidence_refs:
+  - docs/vibehealth/phase04/ACCEPTANCE.md
+  - docs/vibehealth/phase04/TEST-LOG.md
+external_effects: none
+handoff_ref: docs/vibehealth/phase04/PHASE05-HANDOFF.md
+handoff_current: true
+updated: "2026-12-05"
+notes:
+  - "2026-12-04 人下达 Phase 04 正式专项指令：按交付包 VibeHealth-Phase04-Companion-Agent.zip（sha256 10942ef7be2f41435d5b1224276305650be4937b5139bdd2813e3f247965aa55）的 07-CODEX-PROMPT.md 执行，授权 Companion Agent 实际代码开发；医学规则、安全门禁、授权与健康数据真实性必须由确定性程序控制，大模型不得绕过；上游不兼容时允许独立模块加合成测试但必须明确阻塞真实联调；不重构桌宠视觉、不改启动入口、不接真实 Agent / 云 / 真实模型、不擅自提交推送发布。交付包 8 个文件原样留在 docs/vibehealth/phase04/package/。"
+  - "基线：main 跟踪 origin/main，HEAD 51e3d35。改动前的工作树已有上一个任务（T-009）未提交的修改，已先存快照 .baseline/phase04-start-2026-12-04/ 再动工；没有覆盖、暂存或提交任何既有修改。"
+  - "前测（改动前）：npm test 退出码 0，legacy 31、Health 107、Context 53、Intervention 48。改动后：退出码 0，legacy 31、Health 107、Context 53、Intervention 48、Companion 75，合计 314，0 失败 0 跳过。环境 Windows 10、Node v24.11.1、npm 11.6.2。日志见 docs/vibehealth/phase04/TEST-LOG.md。"
+  - "证据分层：纯逻辑 + 假端口（合成）；真实 Health Engine + 真实 Context 控制器 + 假 OS 适配器 + 共享写入器（引擎级联调）。真实操作系统、真实界面、真实模型、可用性与医学审核都没有做，标为 BLOCKED / NOT_RUN。G47 按交付包规定为 BLOCKED。"
+  - "交付包与上一个任务的首个增量（src/intervention）设计冲突，以交付包为准：没有删除或改写首个增量，文档移到 docs/vibehealth/phase04/first-increment/，是否退役由产品负责人决定。"
+  - "Phase 03 的 G31–G37 仍然没有被签收，其中 G35 实机证据 BLOCKED；本任务的联调也只到引擎级。"
+  - "所有改动只在工作树里，未提交、未推送。npm audit 报 2 个高危（锁定的 Electron 37.10.3），是仓库原有状态，未处理。"
+  - "2026-12-04 稍后（T-011，PC-14）：人指示「按照你的建议推进，并完成未闭环的事项，完成 Phase 05 进入条件」。保护路径的裁定：本任务 protected_paths 里的 src/intervention、test/intervention，以及 non_goals 里「不删除它们」，是按当时的指令设的；它们已被更新的、权威更高的指令解除，两处已删除（字节归档在本机，见 T-011）。本任务自己的产出没有因此改动，只有 test/companion/integration.test.cjs 的 AS44 断言随 npm 脚本清单的变化改写：现在钉住 test:intervention 不存在、两处目录不存在、开发依赖仍然只有 electron 一个。"
+  - "同次收尾：Electron 从 37.10.3 升到 45.6.1，npm audit 为 0；npm test 现为 31 + 107 + 53 + 75 = 266。ACCEPTANCE、TEST-LOG、PHASE05-HANDOFF 已同步到收尾后的状态。Phase 05 进入条件还缺三样，都要产品负责人或真人操作：改启动路径的授权、G35 的锁屏 / 休眠证据、接入真实候选的授权。"
+  - "decisions.md 里留下的两条 Not decided 不需要再定：交付包已经写了（封锁只由显式 resync 解除；饮水只挂到起身活动 / 离屏休息上）。见 T-011 的 decisions.md。"

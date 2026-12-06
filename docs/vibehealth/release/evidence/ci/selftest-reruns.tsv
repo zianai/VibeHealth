@@ -1,0 +1,16 @@
+condition	run	exitCode	timedOut	durationMs	ok	notes	error
+no extra load	1	0	false	23993	true	54	
+no extra load	2	0	false	22495	true	54	
+no extra load	3	0	false	22157	true	54	
+no extra load	4	0	false	24243	true	54	
+no extra load	5	0	false	22454	true	54	
+no extra load	6	0	false	22212	true	54	
+no extra load	7	0	false	22820	true	54	
+no extra load	8	0	false	22244	true	54	
+8 busy loops on 16 logical processors	1	0	false	23657	true	54	
+8 busy loops on 16 logical processors	2	0	false	23707	true	54	
+8 busy loops on 16 logical processors	3	0	false	23459	true	54	
+8 busy loops on 16 logical processors	4	0	false	23848	true	54	
+8 busy loops on 16 logical processors	5	0	false	23871	true	54	
+8 busy loops on 16 logical processors	6	0	false	23864	true	54	
+total 14; passed 14; failed 0

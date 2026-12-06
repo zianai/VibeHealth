@@ -1,0 +1,341 @@
+
+> vibehealth@0.1.0 test
+> npm run test:legacy && npm run test:health && npm run test:context && npm run test:companion && npm run test:app && npm run test:release
+
+
+> vibehealth@0.1.0 test:legacy
+> node --test test/scheduler.test.cjs test/figure.test.cjs test/bubble-font.test.cjs
+
+✔ every character the UI can show is listed for the embedded font (504.4914ms)
+✔ the shipped font subset was cut from the current character list (8.1577ms)
+✔ the font ships with its license and with every file the stylesheet asks for (8.8411ms)
+✔ mask unions every frame, keeps a tight visible box, and the halo stops at the frame edge (3.5906ms)
+✔ faint anti-aliased fringe does not count as visible, lift carries the outline upward (2.3923ms)
+✔ a sheet that does not split into equal frames is rejected (0.8987ms)
+✔ clicks land on visible pixels, the halo around them, and the bubble — not on blank window (9.237ms)
+✔ a pose without outline data still takes clicks on its whole frame (0.2677ms)
+✔ the figure box follows the pose outline inside the pet window (3.9604ms)
+✔ panel sits a fixed gap left of the figure, as low as the work area allows (0.5154ms)
+✔ panel bottom edge lines up with the feet when there is room below (0.1537ms)
+✔ panel never leaves the work area, even when the feet sit below its bottom (0.182ms)
+✔ no room on the left: the panel goes right above the figure (pet parked at the screen edge) (0.2513ms)
+✔ an open speech bubble is kept clear in every direction (0.2366ms)
+✔ right side is the third choice, clamped left placement the last resort (0.2034ms)
+✔ halo and panel gap stay small: the invisible part is a thin rim, not a box (0.0874ms)
+✔ eye reminder appears after the active interval and says the agreed line (3.5836ms)
+✔ a long sleep gap does not count as screen time (1.2389ms)
+✔ quiet and hide pause the eye timer (1.2275ms)
+✔ skip and postpone restart without any compliance record (1.0609ms)
+✔ rest counts down, can end early, and does not shorten the next interval (0.9302ms)
+✔ quiet pauses an open prompt instead of keeping the bubble up (0.3968ms)
+✔ an explicit preview still shows while quiet, and does not start the timers (0.3285ms)
+✔ stand and water stay off until enabled, and dismiss is not a check-in (0.7063ms)
+✔ bedtime fires only inside its window and once per night, including after midnight (0.8969ms)
+✔ bedtime does not fire when it is turned off, and a due eye reminder waits one grace period (0.7663ms)
+✔ while a prompt is up, other reminders wait (0.4526ms)
+✔ turning a reminder off clears it without a scolding line (0.2558ms)
+✔ welcome is a single quiet hello (0.337ms)
+✔ no spoken line blames the person (1.2492ms)
+✔ migrate keeps known settings and drops corrupt timers (0.4342ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 662.8328
+
+> vibehealth@0.1.0 test:health
+> node --test test/health/time.test.cjs test/health/modes.test.cjs test/health/rules.test.cjs test/health/lifecycle.test.cjs test/health/calendar.test.cjs test/health/registry.test.cjs test/health/contract.test.cjs test/health/migration.test.cjs test/health/explain.test.cjs
+
+✔ HE28: the prompt opens thirty minutes before the planned sleep time, only if enabled and only inside the window (19.1471ms)
+✔ HE28: a plan whose zone or time cannot be resolved never fires (3.0885ms)
+✔ S13 / HE29: a plan just after midnight is anchored to the next sleep date and is not repeated after a restart (6.9661ms)
+✔ HE29: "not tonight" ends the occurrence; changing the plan does not reopen it; a new plan is a new occurrence (4.6679ms)
+✔ HE29: disabling the rule closes the open occurrence and re-enabling does not re-prompt the old window (4.352ms)
+✔ HE29: a user-requested snooze may invite again inside the window (6.5428ms)
+✔ HE30: the synthetic resolver has no daylight saving, and the contract is explicit about it (1.0677ms)
+✔ HE30: a local time skipped by daylight saving resolves to the first valid instant after it (3.1784ms)
+✔ HE30: a local time repeated by daylight saving resolves to the earlier instant (0.8128ms)
+✔ HE30: a plan inside the daylight saving gap prompts exactly once, during the shifted window (8.8149ms)
+✔ HE30: a plan in the repeated hour is not prompted a second time when the clock falls back (3.6547ms)
+✔ HE30: changing time zone right after a prompt does not cause a duplicate inside the guard window (5.1264ms)
+✔ HE30: after the wall clock went backwards the calendar rule stops prompting automatically (5.0104ms)
+✔ HE30: the Intl resolver reports what it is and refuses unknown zones (2.4545ms)
+✔ HE02: src/health is pure logic: no Electron, DOM, network, LLM, clock, randomness or environment (10.3062ms)
+✔ HE02: string literals under src/health stay ASCII so the desk pet font subset test is unaffected (5.748ms)
+✔ HE03: the desk pet runtime entry, the old scheduler and the old tests are untouched (63.707ms)
+✔ HE09: malformed events are rejected and never change the state (21.4434ms)
+✔ HE09: an os_signal can never confirm drinking, looking away or walking (2.8813ms)
+✔ HE09: in release mode a synthetic event is refused, in prototype mode it is stamped as such (4.7415ms)
+✔ HE09: reduce does not mutate its input and returns a new state object on success (2.9746ms)
+✔ HE39: an explanation traces back to rule version, registry version, reason code, parameters and evidence (49.6786ms)
+✔ HE39: an explanation in release mode without approval carries no medical claim text (12.6965ms)
+✔ HE39: explain does not invent evidence for a rule whose evidence was marked rejected (6.0173ms)
+✔ HE40: the same synthetic event script always produces the same candidates (reproducible, no real waiting) (36.8499ms)
+✔ HE40: every delivery package scenario (S01–S16) is turned into executable assertions somewhere (27.977ms)
+✔ HE40: the reference view is part of evaluate output and never carries a deficit (2.0356ms)
+✔ HE31: evaluate has no side effects and never invents ids (33.5983ms)
+✔ HE31: disabling a rule cancels its candidate; re-enabling starts from zero (15.5486ms)
+✔ HE32: receipts must follow the legal transitions and never complete anything on their own (19.2133ms)
+✔ HE32: an action receipt linked to an intervention confirms it; an unknown intervention is rejected (10.2319ms)
+✔ S10 / HE33: snooze only moves the next display time; skip re-arranges without erasing the known exposure (27.8641ms)
+✔ HE33: "not today" holds re-invitations until the observation segment ends (30.7421ms)
+✔ HE32: an expired offer is closed as unknown and leaves no queue behind (10.5511ms)
+✔ HE34: several rules can be due together and are tagged with merge families; merging itself is left to Phase 04 (10.3429ms)
+✔ HE34: the same episode cannot be offered twice under another intervention id (3.3595ms)
+✔ HE32 / HE34: one intervention may carry several candidates; each rule episode is tracked separately (4.7668ms)
+✔ HE35: one action with several confirmed attributes updates each matching rule once and infers nothing else (7.6386ms)
+✔ S16 / HE38: the old user's choices are kept and nothing new is switched on behind their back (3.6293ms)
+✔ HE38: old runtime timers and the pending prompt are not backfilled (0.5614ms)
+✔ HE38: every old interval, rest duration and carried field survives for a user who had everything on (0.7279ms)
+✔ HE38: bad data degrades safely and valid items are kept (0.9295ms)
+✔ HE38: missing or garbage input never throws and yields defaults with nothing enabled (1.7712ms)
+✔ HE38: unknown keys are reported by name only; the output is directly usable by the engine (39.2933ms)
+✔ S09 / HE15: focus keeps the authorised estimate running but suppresses automatic display (24.8598ms)
+✔ HE15: pause stops collection, ends the segment and starts a fresh one on resume (18.9769ms)
+✔ HE15: quiet behaves like focus for display (5.5537ms)
+✔ HE16: hidden is not pause; it only needs the user to allow notifications (13.1783ms)
+✔ HE36: without work proxy consent nothing is collected (3.1671ms)
+✔ HE36: withdrawing consent ends the observation segment and cancels pending candidates (11.2685ms)
+✔ HE37: behaviour history is not persisted by default (3.0433ms)
+✔ HE37: with opt-in only minimal fields leave the engine, and deleted history is not rebuilt (3.846ms)
+✔ HE37: deleting everything also clears settings and the ledger and enters pause (5.2925ms)
+✔ HE15: revoking history opt-in stops new storage effects but keeps what the user can still see and delete (4.5248ms)
+✔ HE04: the ten evidence records and seven rules parse with unique ids and valid references and versions (9.5934ms)
+✔ HE05: every evidence record states its source, claim, population, limitations and check scope (1.4114ms)
+✔ HE06: a rule cannot promote itself to approved while its evidence is still pending (3.7375ms)
+✔ HE06: approved evidence without a review date is not recognised as approved (2.0719ms)
+✔ HE06: evidence marked clinically rejected cannot back any rule (2.083ms)
+✔ S15 / HE07: a broken rule is disabled on its own with a diagnostic; the rest still load (24.4316ms)
+✔ HE07: malformed data is rejected rule by rule, never silently repaired (52.875ms)
+✔ HE07 / S15: prototype mode requires an explicit synthetic harness and is never the default (2.0289ms)
+✔ S15 / HE07: in release mode without a valid manifest no medical number is shown (6.1675ms)
+✔ HE07: in release mode a purely user-defined reminder may run, labelled as a preference and without medical claims (3.6665ms)
+✔ HE07: synthetic events are refused in release mode (1.499ms)
+✔ HE06 / HE07: a matching manifest approves exactly the rule and content it was issued for (5.5738ms)
+✔ HE06: an approval is void the moment the rule content changes (1.63ms)
+✔ HE06: a manifest cannot approve a rule whose data layer is still pending (1.8485ms)
+✔ HE08: guideline, research-informed and UX policy parameters are kept apart (1.0397ms)
+✔ HE08: in prototype mode numbers are visible but the candidate is stamped as synthetic (2.9848ms)
+✔ the seed data on disk is exactly the reviewed delivery package (sha256) (2.3522ms)
+✔ HE18: the interval is configurable and a custom value is a user preference (33.5164ms)
+✔ HE18 / HE19: a custom value outside the product bounds is ignored, never clamped silently (13.51ms)
+✔ S02 / HE19 / HE32: a finished timer is not a look-away and skip is not a completion (15.3165ms)
+✔ HE19: a look-away below the goal or without a duration never claims the goal was met (20.257ms)
+✔ S03: a confirmed look-away satisfies R01 only; R02 stays due and no walking is recorded (8.548ms)
+✔ HE20: 29:59.999 is not due and 30:00 is due for the movement break (6.1366ms)
+✔ S04 / HE20: one minute of walking re-arranges the invitation but does not meet the five minute goal (9.2776ms)
+✔ HE20 / HE21: standing or stretching is recorded as what it is; it is not walking (5.3176ms)
+✔ HE21: when standing or walking is not appropriate the engine never pushes it (5.2592ms)
+✔ HE21: an unknown appropriateness is treated as not confirmed (6.5804ms)
+✔ S05 / HE22: a confirmed five minute off-screen break satisfies the short break, re-segments the long one, and confirms neither a look-away nor a walk (23.1959ms)
+✔ HE22: the 60 and 120 minute conditions are independent; leaving the keyboard alone is not off-screen (13.8538ms)
+✔ S06 / HE23 / HE35: an extended eye rest with the off-screen attribute covers the short break, confirms nothing else, and is counted once (12.8494ms)
+✔ HE23: fifteen minutes of eye rest without the off-screen attribute does not satisfy the short off-screen break (11.9618ms)
+✔ HE22: fifteen minutes off-screen without a confirmed eye rest re-segments but does not claim the long rest goal (11.3873ms)
+✔ S11 / HE24 / HE25: the hydration check is a rhythm check inside the work window, never a dehydration judgement (11.8256ms)
+✔ HE25: dismissing the hydration prompt produces no drink and no volume (11.6062ms)
+✔ HE24: the hydration check needs an explicit opt-in and a confirmed fluid restriction status (20.1058ms)
+✔ HE24: a reported volume is the user's own number and is counted once per action (1.222ms)
+✔ HE26 / HE27 / S12: the drinking reference is optional information, never a prompt, and disappears under a fluid restriction (5.54ms)
+✔ HE26: in release mode without approval the reference shows no numbers (1.0913ms)
+✔ R06: reporting wind-down preparation only disposes of tonight's occurrence and infers no sleep (1.4242ms)
+✔ S01 / HE10 / HE18: 19:59.999 is not due, 20:00 is due, and repeated evaluate keeps the same candidate id (32.9352ms)
+✔ HE10: a 59.999 s interval and a 60 s interval both count in full (2.6205ms)
+✔ HE10: a 60.001 s interval is recorded as unknown time and never counted (4.829ms)
+✔ S14 / HE11: a replayed event id is idempotent; the same id with other content is a conflict (3.4578ms)
+✔ HE11: a repeated or lower sequence number and an overlapping interval are rejected without state change (3.4427ms)
+✔ HE11: a sequence gap is accepted but marks uncertainty instead of backfilling (1.9715ms)
+✔ HE12: a new session starts from zero; a long silent gap is unknown, never backfilled (13.6789ms)
+✔ HE12: a wall clock that goes backwards or jumps only produces a diagnostic (2.327ms)
+✔ S07 / HE13: uncertain time is not counted and not recorded as a break; resuming keeps the earlier budget (7.6603ms)
+✔ S08 / HE14: lock or suspend ends the segment, cancels the candidate and a restarted session starts from zero (4.9276ms)
+✔ HE14: an active candidate is cancelled when the device locks and cannot be offered afterwards (8.6141ms)
+✔ HE17: the engine never reports measured sitting, gaze or sleep (7.1702ms)
+✔ HE13: an unknown device state pauses accumulation but keeps the budget (5.1204ms)
+✔ HE12 / S14: monotonic time may not go backwards inside a session (1.8101ms)
+ℹ tests 107
+ℹ suites 0
+ℹ pass 107
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 542.2008
+
+> vibehealth@0.1.0 test:context
+> node --test test/context/purity.test.cjs test/context/policy.test.cjs test/context/fixtures.test.cjs test/context/adapter.test.cjs test/context/bridge.test.cjs
+
+✔ CE06: OS adapter starts only after explicit consent (12.1227ms)
+✔ CE15: a single non-reentrant poll timer is used (3.3444ms)
+✔ CE30: pause physically stops subscriptions and timers (5.294ms)
+✔ CE31: revoke fences late adapter callbacks (2.1217ms)
+✔ CE45: repeated start/stop returns listeners and timers to baseline (7.9758ms)
+✔ CE07: electron adapter maps idle states through an injected powerMonitor (1.0084ms)
+✔ CE06: electron adapter refuses to start before app.ready (0.5761ms)
+✔ CE24: macOS login-session listeners are attached only on darwin (0.3967ms)
+✔ CE40: task hint port rejects extra keys (0.3081ms)
+✔ inspectPowerMonitor never claims unverified events as supported (0.2961ms)
+✔ CE35: self-reported WORK_INTERVAL is withheld from Health (1.6325ms)
+✔ CE36: SESSION_BEGIN / WORK_INTERVAL / SESSION_END sequence is valid for Health (13.9188ms)
+✔ CE37: controls without an observation stream do not open a fake stream (1.9339ms)
+✔ CE38: downstream reject invalidates the stream and retry starts fresh (2.2877ms)
+✔ CE39: live source cannot attach to prototype; synthetic cannot attach to release (1.5577ms)
+✔ G34: release Health Engine accepts live os_signal intervals and keeps the clinical gate closed (2.3193ms)
+✔ CE28: focus/quiet USER_MODE_CHANGED is forwarded while work continues (3.7848ms)
+✔ delivery fixtures file still lists CTX-F01 through CTX-F28 (2.6189ms)
+✔ CTX-F01: no consent samples nothing (8.3185ms)
+✔ CTX-F02: first sample anchors, second active delta counts inferred work (7.1404ms)
+✔ CTX-F03: exact 15s interval is allowed (2.9344ms)
+✔ CTX-F04: oversize interval opens a fresh session (5.0206ms)
+✔ CTX-F05: idle return boundary is not backfilled as work (3.9132ms)
+✔ CTX-F06: unsupported unknown does not count work (3.5148ms)
+✔ CTX-F07: conflicting idle fields fail closed (2.6964ms)
+✔ CTX-F08: duplicate and stale samples do not double-count (2.4749ms)
+✔ CTX-F09: monotonic rollback ends the segment (1.8654ms)
+✔ CTX-F10: wall rollback ends the segment and marks calendar revalidation (1.6162ms)
+✔ CTX-F11: wall jump despite short mono is a gap (1.591ms)
+✔ CTX-F12: lock then unlock starts a fresh session (2.255ms)
+✔ CTX-F13: suspend/resume starts a new session (2.7023ms)
+✔ CTX-F14: overlapping blockers stay locked after resume (1.9364ms)
+✔ CTX-F15: mac login-session inactive is an independent blocker (1.9759ms)
+✔ CTX-F16: outside explicit work window no active interval is eligible (1.1635ms)
+✔ CTX-F17: zone change ends the old session (2.1054ms)
+✔ CTX-F18: calendar resolver failure disables calendar path (1.6499ms)
+✔ CTX-F19: focus and quiet keep proxy running and suppress presentation (2.1053ms)
+✔ CTX-F20: legacy hidden does not silently resume monitoring (2.2131ms)
+✔ CTX-F21: pause fences late callbacks (3.0649ms)
+✔ CTX-F22: revoke while locked closes the candidate gate (1.9571ms)
+✔ CTX-F23: still-working declaration is forward-only and not fed to Health (1.2349ms)
+✔ CTX-F24: declaration TTL expires and lock rejects a new declaration (1.2575ms)
+✔ CTX-F25: downstream WORK_INTERVAL reject closes the stream (1.6205ms)
+✔ CTX-F26: task hints are synthetic, whitelist-only, and expire (1.5728ms)
+✔ CTX-F27: prototype/release boundary is enforced (2.7255ms)
+✔ CTX-F28: repeated start/stop releases adapter resources (4.1796ms)
+✔ CE05: defaults are centralized and positive (2.6342ms)
+✔ CE05: rejects NaN, negative, unknown keys and inconsistent thresholds (0.5028ms)
+✔ CE03: context core imports no Electron/FS/network and no global clock/randomness (5.7741ms)
+✔ CE03: string literals under src/context stay ASCII (6.2665ms)
+✔ CE04: existing npm test coverage and normal app startup are preserved (1.2976ms)
+✔ CE41: Context never emits ACTION_REPORTED or medical receipts (50.299ms)
+✔ CE43: no raw input, titles, paths, screenshots or network in core (18.2959ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 284.1419
+
+> vibehealth@0.1.0 test:companion
+> node --test test/companion/purity.test.cjs test/companion/policy-templates.test.cjs test/companion/scenario-core.test.cjs test/companion/scenario-lifecycle.test.cjs test/companion/scenario-model.test.cjs test/companion/boundary.test.cjs test/companion/integration.test.cjs
+
+✔ budget boundaries: startup cooldown, flow cooldown and the rolling window flip exactly at their limits (2.9326ms)
+✔ response window: 44999ms idle is still visible, 45000ms expires; accepting restarts the window (25.6581ms)
+✔ ack timeout: the reservation lives 1999ms and is retracted at 2000ms (7.1521ms)
+✔ snooze bounds: 60000 and 3600000 are accepted, one millisecond beyond either is not (18.66ms)
+✔ merge window: 300000ms merges, 300001ms does not; a missing due time never merges (3.4241ms)
+✔ aging threshold: promotion happens exactly at aging_ms (1.2794ms)
+✔ ranking is a total order: every permutation of the same candidates gives the same sequence (19.9516ms)
+✔ property: arbitrary user operation sequences keep every scheduler invariant (285.4736ms)
+✔ property: an offer is only ever visible after a real display, in every mode of the fake presenter (89.5454ms)
+✔ [AS24] Context signals and scheduler receipts share one serialized sequence with no gaps or duplicates (131.7131ms)
+✔ [AS24] the Context door still refuses receipts; only the submit door takes them (5.3711ms)
+✔ [AS43] without Health nothing is constructed; without Context the scheduler fails closed (4.7881ms)
+✔ [AS43] a rejected contract on the real upstream retracts and blocks until an explicit resync (60.793ms)
+✔ [AS43] valid real path (prototype): offer, visible ack, accept, timer and an explicit report all land in the real engine (35.6387ms)
+✔ [AS27] on the real upstream a snooze only moves the next offer; exposure and episode are untouched (40.9832ms)
+✔ [AS43] valid real path (release + live labels): unapproved rules never render; a user-set trigger makes them offerable (64.057ms)
+✔ [AS43] the real upstream closes an offer by itself on pause: the companion hides it and sends no doomed receipt (24.3292ms)
+✔ [AS13] valid real path: the wind-down reminder comes from the real calendar rule and stands alone (31.237ms)
+✔ [AS44] regression and handoff: the normal pet entry is untouched and nothing in it reaches the companion (2.5613ms)
+✖ the policy seed and the scenario fixtures are byte-identical to the delivery package (4.3396ms)
+✔ every default in the policy seed is a UX or engineering candidate with the documented value (4.3315ms)
+✔ a relaxed policy seed is rejected whole (fail closed) (2.2239ms)
+✔ overrides may tune UX values inside their bounds but never touch safety constraints (1.4741ms)
+✔ templates: the 14 approved IDs carry exactly the dictionary copy (1.4165ms)
+✔ templates: blaming, claiming or numeric copy is refused at load time (3.1018ms)
+✔ the template registry never renders a synthetic-only template in release (3.276ms)
+✔ G46 scenario coverage: every fixture AS01-AS44 is executed by at least one test (6.5988ms)
+✔ the scenario fixture file itself still declares the 44 design vectors (16.6226ms)
+✔ [AS06] reference-only rules never enter a plan, and conflicting episodes block the rule (2.8761ms)
+✔ [AS01] core modules import nothing that touches the machine or the network (15.5094ms)
+✔ [AS01] core modules never read the wall clock or roll dice (8.2987ms)
+✔ [AS01] string literals stay ASCII so the pet font subset is untouched (14.5041ms)
+✔ [AS01] the JSON seeds load only at the entry file (9.3391ms)
+✔ [AS01] reduceScheduler is pure: inputs stay untouched and the same events give the same result (22.9261ms)
+✔ [AS01] a dropped event returns the same state reference and no effects (1.7049ms)
+✔ [AS01] a full flow runs with no network, no real timers and no external calls (11.4968ms)
+✔ [AS02] only upstream candidates are consumed; the planner never makes its own (12.2861ms)
+✔ [AS03] release review gate: unapproved rules never render and there is no prototype fallback (8.9395ms)
+✔ [AS04] mode isolation: release rejects synthetic candidates and synthetic task hints (4.961ms)
+✔ [AS05] candidate freshness: a candidate withdrawn after reserve cancels before display; no OFFERED (3.5231ms)
+✔ [AS07] pause and quit: the gate closes first, timers and late callbacks are cancelled (13.3983ms)
+✔ [AS08] consent revoked between reserve and ack: immediate retraction, no stale receipt (6.2752ms)
+✔ [AS09] locked, suspended, unknown and inactivity-uncertain states never show work reminders (10.8966ms)
+✔ [AS10] quiet + focus stay suppressive until both are off; an active offer is retracted and not replayed (3.5348ms)
+✔ [AS11] legacy hidden keeps pause semantics until the user accepts the new semantics (1.5878ms)
+✔ [AS12] one channel: hidden with tray consent uses only the tray; without consent nothing shows (4.6594ms)
+✔ [AS13] the wind-down calendar reminder stands alone and needs synchronized controls (6.8624ms)
+✔ [AS14] deterministic ranking: priority, then first-seen, then IDs, independent of input order (2.4429ms)
+✔ [AS15] waiting fairness: a starved non-calendar candidate is promoted; blocking reasons are not bypassed (19.5795ms)
+✔ [AS16] compatible merge: movement + eye with a 300000ms due gap become one reminder naming both goals (2.5871ms)
+✔ [AS17] merge boundary: a 300001ms gap does not merge, and a future due is never predicted or awaited (2.8321ms)
+✔ [AS18] merge cap and conflicts: at most three candidates, and nothing is attached to a reserved offer (5.3295ms)
+✔ [AS19] hydration merge needs an explicit opt-in and never produces a dose (6.8106ms)
+✔ [AS20] single slot: concurrent reconciles yield one reservation, one timer and one channel (1.0238ms)
+✔ [AS21] only a real display produces OFFERED: declined, mismatched or missing acks retract with no receipt (4.2609ms)
+✔ [AS22] a repeated visible ack is idempotent: one OFFERED and one budget count (1.7605ms)
+✔ [AS23] a downstream rejection of OFFERED retracts the offer and blocks automation until an explicit resync (2.1931ms)
+✔ [AS25] rolling budget: three automatic offers per 60 minutes; a session change in the same process does not reset it (27.6436ms)
+✔ [AS26] cooldown after a closed offer: suppressed at 399999, evaluable at 400000; a restart gets a 5-minute cooldown and no replay (8.7649ms)
+✔ [AS27] limited snooze: nothing before it expires, at most one automatic retry, exposure is never reset (15.6563ms)
+✔ [AS28] skipped or expired episodes are never surfaced again and never count as completion (8.8143ms)
+✔ [AS29] sleep gaps, clock rollback and session changes cancel a running timer; a time jump never produces completion (13.2498ms)
+✔ [AS30] a user-initiated manual open with no candidate shows a generic invite: no OFFERED, no fabricated candidate, no budget use (8.8943ms)
+✔ [AS31] accepting and finishing a timer is not an action: zero ACTION_REPORTED, zero automatic completion (4.1641ms)
+✔ [AS32] a report carries only the attributes the user confirmed; an unknown duration stays null (6.9829ms)
+✔ [AS33] report idempotency and errors: repeated action_id, invalid values, upstream rejection (6.478ms)
+✔ [AS34] after revocation: collection and stale receipts are refused and no observation is reopened (3.7468ms)
+✔ [AS35] safe templates and explanations: no invented numbers, facts or sources (3.9333ms)
+✔ [AS36] copy stays neutral: skipping, not responding and an incomplete timer never blame or score (5.6187ms)
+✔ [AS37] explicit settings win over defaults and confirmed preferences; skipping is never read as preference (3.4606ms)
+✔ [AS38] three explicit "too disruptive" replies yield one explainable suggestion; nothing changes until the user confirms (6.8667ms)
+✔ [AS39] privacy by default: no history or long-term preference persistence; deletion clears derived data (4.7396ms)
+✔ [AS40] model advice is constrained to whitelisted templates; anything else falls back deterministically (53.567ms)
+✔ [AS41] a model timeout falls back at 1500ms; a late reply after revocation or a session change never shows (7.0072ms)
+✔ [AS42] the model request carries minimal data and grants no write path (9.1594ms)
+ℹ tests 75
+ℹ suites 0
+ℹ pass 74
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 714.5497
+
+✖ failing tests:
+
+test at test\companion\policy-templates.test.cjs:37:1
+✖ the policy seed and the scenario fixtures are byte-identical to the delivery package (4.3396ms)
+  AssertionError [ERR_ASSERTION]: src/companion/data/scheduler-policy.json
+  + actual - expected
+  
+  + '0a0d94c611829b129b3d92be4c166a0c8782e847d4b63ca6c7a39d0a3409167f'
+  - '6d78c0644819393e71c32e1ed1ad56a0efdd911155842ad5bf7b91457bba1d0d'
+  
+      at TestContext.<anonymous> (C:\Users\<user>\AppData\Local\Temp\vh-ci-sim-crlf\test\companion\policy-templates.test.cjs:39:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '0a0d94c611829b129b3d92be4c166a0c8782e847d4b63ca6c7a39d0a3409167f',
+    expected: '6d78c0644819393e71c32e1ed1ad56a0efdd911155842ad5bf7b91457bba1d0d',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

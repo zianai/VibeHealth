@@ -13,6 +13,7 @@ contextBridge.exposeInMainWorld('pet', {
   setQuiet: (value) => ipcRenderer.invoke('quiet:set', !!value),
   setHidden: (value) => ipcRenderer.invoke('pet:hidden', !!value),
   openSettings: () => ipcRenderer.invoke('settings:open'),
+  openMain: (route) => ipcRenderer.invoke('main-window:open', route),
   openPanel: () => ipcRenderer.invoke('panel:open'),
   hidePanel: () => ipcRenderer.invoke('panel:hide'),
   quit: () => ipcRenderer.invoke('app:quit'),

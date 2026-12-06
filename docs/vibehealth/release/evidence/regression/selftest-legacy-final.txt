@@ -1,0 +1,6 @@
+
+> vibehealth@0.1.0 selftest:legacy
+> electron . --selftest --legacy-ui
+
+
+selftest ok: 25 checks; artifacts in E:\projects\VibeHealth

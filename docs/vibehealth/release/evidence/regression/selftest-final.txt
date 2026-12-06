@@ -1,0 +1,47 @@
+
+> vibehealth@0.1.0 selftest
+> electron . --selftest
+
+
+Error occurred in handler for 'rest:start': Error: rest:start 不接受来自 pet 的调用
+    at guard (E:\projects\VibeHealth\electron\main.cjs:657:24)
+    at rest:start (E:\projects\VibeHealth\electron\main.cjs:705:5)
+Error occurred in handler for 'settings:open': Error: settings:open 不接受来自 pet 的调用
+    at guard (E:\projects\VibeHealth\electron\main.cjs:657:24)
+    at settings:open (E:\projects\VibeHealth\electron\main.cjs:733:5)
+Error occurred in handler for 'settings:update': Error: settings:update 不接受来自 pet 的调用
+    at guard (E:\projects\VibeHealth\electron\main.cjs:657:24)
+    at settings:update (E:\projects\VibeHealth\electron\main.cjs:737:20)
+Error occurred in handler for 'pet:status': Error: pet:status 不接受来自 pet 的调用
+    at guard (E:\projects\VibeHealth\electron\main.cjs:657:24)
+    at pet:status (E:\projects\VibeHealth\electron\main.cjs:693:5)
+Error occurred in handler for 'app:quit': Error: app:quit 不接受来自 pet 的调用
+    at guard (E:\projects\VibeHealth\electron\main.cjs:657:24)
+    at app:quit (E:\projects\VibeHealth\electron\main.cjs:741:5)
+Error occurred in handler for 'settings:update': Error: settings:update 不接受来自 panel 的调用
+    at guard (E:\projects\VibeHealth\electron\main.cjs:657:24)
+    at settings:update (E:\projects\VibeHealth\electron\main.cjs:737:20)
+Error occurred in handler for 'window:savePos': Error: window:savePos 不接受来自 panel 的调用
+    at guard (E:\projects\VibeHealth\electron\main.cjs:657:24)
+    at window:savePos (E:\projects\VibeHealth\electron\main.cjs:758:5)
+Error occurred in handler for 'panel:open': Error: panel:open 不接受来自 panel 的调用
+    at guard (E:\projects\VibeHealth\electron\main.cjs:657:24)
+    at panel:open (E:\projects\VibeHealth\electron\main.cjs:716:5)
+Error occurred in handler for 'app:settings:update': Error: eyeIntervalMin 应为 5–120 的整数
+    at guard (E:\projects\VibeHealth\electron\main.cjs:657:24)
+    at app:settings:update (E:\projects\VibeHealth\electron\main.cjs:667:20)
+Error occurred in handler for 'app:settings:update': Error: 不支持设置的键：position
+    at guard (E:\projects\VibeHealth\electron\main.cjs:657:24)
+    at app:settings:update (E:\projects\VibeHealth\electron\main.cjs:667:20)
+Error occurred in handler for 'app:settings:update': Error: 设置必须是对象
+    at guard (E:\projects\VibeHealth\electron\main.cjs:657:24)
+    at app:settings:update (E:\projects\VibeHealth\electron\main.cjs:667:20)
+Error occurred in handler for 'app:settings:update': Error: eyeEnabled 应为开关
+    at guard (E:\projects\VibeHealth\electron\main.cjs:657:24)
+    at app:settings:update (E:\projects\VibeHealth\electron\main.cjs:667:20)
+main window failed to load: -6 ERR_FILE_NOT_FOUND
+(node:44012) electron: Failed to load URL: file:///E:/projects/VibeHealth/app/no-such-page.html with error: ERR_FILE_NOT_FOUND
+(Use `electron --trace-warnings ...` to show where the warning was created)
+main window failed, falling back to the legacy settings window: ERR_FILE_NOT_FOUND (-6) loading 'file:///E:/projects/VibeHealth/app/no-such-page.html'
+main window renderer is gone (crashed); it is rebuilt the next time it is opened
+selftest ok: 54 checks; artifacts in E:\projects\VibeHealth

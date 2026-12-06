@@ -1,0 +1,34 @@
+{
+  "presentation": {
+    "pose": "idle",
+    "bubble": null,
+    "allowAmbient": true,
+    "quiet": false
+  },
+  "settings": {
+    "eyeEnabled": true,
+    "eyeIntervalMin": 20,
+    "restSec": 20,
+    "postponeMin": 5,
+    "standEnabled": false,
+    "standIntervalMin": 60,
+    "waterEnabled": false,
+    "waterIntervalMin": 45,
+    "bedtimeEnabled": true,
+    "bedtime": "23:00",
+    "sound": false,
+    "openAtLogin": false
+  },
+  "runtime": {
+    "quiet": false,
+    "hidden": false,
+    "phase": "idle",
+    "promptKind": null
+  },
+  "clickLines": [
+    "我在。",
+    "你先忙就好。",
+    "眼睛酸了再叫我。",
+    "我看着这边的光。"
+  ]
+}

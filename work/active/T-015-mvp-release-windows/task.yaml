@@ -1,0 +1,151 @@
+schema_version: 3
+protocol_version: "3.0"
+id: T-015-mvp-release-windows
+status: awaiting-human-review
+goal: "VibeHealth MVP 0.1.0 — Windows Public Release Engineering：以当前本地工作区为基线，冻结 0.1.0 功能范围；核实并回归受支持的 Electron 稳定版，完成 Preload、IPC、导航、CSP 与权限的安全加固；用 electron-builder v26 建立 NSIS x64 安装包；完成桌宠、提醒、设置、托盘、旧数据迁移与卸载保护；建立 Windows CI 与 Draft Release 工作流；在本机做真实安装测试并如实记录 QA 矩阵；产出安装包、SHA256、Release Notes 与 GO/NO-GO 判断，并创建 GitHub Draft Pre-release。保留现行 Legacy Scheduler 作为运行核心，不重写引擎。"
+scope:
+  - "electron/main.cjs：导航与新窗口限制、旧通道的 sender 校验、权限请求处理、state.json 的原子写入与损坏保留、重启时的界面状态收口、打包后的自检入口；主窗口的导航守卫保持原样（T-013 的契约测试逐字断言）"
+  - "electron/ipc-policy.cjs、electron/state-store.cjs：新增的纯逻辑模块，旧通道的 sender / 参数白名单与存档读写、旧数据迁移"
+  - "app/app.html：只在设置页补一段「关于这些提醒」"
+  - "src/pet.html、src/panel.html、src/settings.html：各加一行 CSP meta（注释只用 ASCII，不扰动字体子集测试）"
+  - "electron/selftest-app.cjs：自检产物在打包后的输出位置，以及新增的发布加固断言"
+  - "test/companion/integration.test.cjs：只改 AS44 里开发依赖那一处断言（T-015 决策 6）；同目录其余文件不动"
+  - "tools/make-sheets.js：2026-12-06 人直接指示「帮我解决 tools/make-sheets.js 上那 5 条高危」。为通过代码安全防护的提交门禁所做的最小改动：fileUrl 限项目目录内、savePng 限纯文件名、选姿态名改为从常量表里选、一处同名循环变量改名；合法输入上的行为不变，保留 T-009 留下的 NORM_FILE 校验（T-015 决策 23）；tools 下其余文件仍受保护"
+  - "package.json、package-lock.json：固定版本的 electron-builder 开发依赖、build 配置、package:win / verify:package / verify:runtime / install:electron / test:release 脚本、author；不改运行时依赖"
+  - "release/、test/release/、.github/workflows/windows-ci.yml、.github/workflows/draft-release.yml：新增"
+  - "README.md：追加打包与发布说明"
+  - "LICENSE-DECISION.md、THIRD-PARTY-NOTICES.md、PRIVACY.md：新增；不替产品负责人选许可证"
+  - "docs/vibehealth/release/：任务包原样副本（package/）、基线审计、Electron 安全审查、打包说明、QA 矩阵、Release Notes、原始证据"
+  - "work/active/T-015-mvp-release-windows/：本任务的记录、决策与对外动作记录"
+  - "project/state.yaml：恢复焦点指向本任务"
+non_goals:
+  - "不重写、不替换 src/scheduler.cjs 与 electron/figure.cjs、electron/icon.cjs；不改提醒默认值、医学规则与 quiet / hidden 语义"
+  - "不把 Health / Context / Companion 接入启动路径；不把它们的源码打进安装包；不运行 scripts/context-probe.cjs --opt-in"
+  - "不开发 LLM、自动更新、云端、账号、遥测、摄像头、可穿戴、Coding Agent 集成；不做 MSI、MSIX、portable、ARM64、macOS、Linux"
+  - "不新增健康分数、连续天数、排行榜或任何愧疚式设计"
+  - "不修改 src/health、src/context、src/companion、src/poses、src/fonts、assets、tools、scripts 与其他任务的测试、证据和记录"
+  - "不 reset、clean、stash、覆盖、暂存、提交、推送；不切换分支；提交与推送的方式要先取得产品负责人的确认"
+  - "不发布正式 Release；不选择许可证；不购买或配置签名证书；不教用户关闭安全软件"
+  - "不在未备份的情况下改动真实用户数据目录"
+  - "不移动用户的真实鼠标，不替用户做视觉一致性、人工验收或签收"
+acceptance:
+  - "基线审计有记录：入口、真正接入的界面、引擎状态、运行时文件清单、动工前哈希快照、精确的改动文件计划"
+  - "Electron 版本是执行时受支持稳定线的最新 patch，有官方来源佐证；37 到 45 的破坏性变更逐条对照过本工程，结论有记录"
+  - "所有窗口都是 contextIsolation、sandbox、nodeIntegration=false，页面有 CSP，导航与新窗口被拒，IPC 通道有 sender 与参数校验，权限请求默认拒绝；每一条有测试或自检证据"
+  - "npm test 退出码 0，原有 316 条不回退；npm run selftest 与 selftest:legacy 原始结果已保存；npm audit 结果已保存"
+  - "npm run package:win 在本机构建出 dist/VibeHealth-Setup-0.1.0-x64.exe；asar 内容与运行时清单逐一核对；打包后的自检通过"
+  - "安装包在本机真实安装、启动、重启、升级安装、卸载、重装的数据行为有实测证据；旧 state.json 迁移不删除原件；损坏的存档不会让原始副本被覆盖"
+  - "Windows CI 与 Draft Release 两个工作流按本地工程调整过，语法有效；draft 工作流只建草稿预发布，不自动发布"
+  - "QA 矩阵 WIN01–WIN42 每项有 PASS / FAIL / BLOCKED / NOT_RUN 与证据或原因；没有实测的不写成通过"
+  - "Release Notes、隐私说明、第三方声明只写已验证的事实；Health / Context / Companion 如实标为未接入；未经医学审核的数字不作为医学建议"
+  - "安装包 SHA256 已记录；Draft Pre-release 的创建结果如实汇报；给出 GO / NO-GO 判断与未解决阻塞项"
+risk: medium
+risk_reasons:
+  - "local-reversible"
+  - "modifies-security-boundaries"
+  - "external-effect: 在本机安装与卸载应用（测试后清理）；在 GitHub 仓库创建 draft release（须先取得提交与推送方式的确认）"
+protected_paths:
+  - AGENTS.md
+  - src/health
+  - src/context
+  - src/companion
+  - src/scheduler.cjs
+  - src/pet.js
+  - src/pet.css
+  - src/sprite.js
+  - src/panel.js
+  - src/panel.css
+  - src/settings.js
+  - src/settings.css
+  - src/preview.js
+  - src/preview.html
+  - src/preview.css
+  - src/poses
+  - src/fonts
+  - assets
+  - electron/figure.cjs
+  - electron/icon.cjs
+  - electron/preload.cjs
+  - electron/app-preload.cjs
+  - app/app.js
+  - app/app.css
+  - app/views.js
+  - app/routes.cjs
+  - app/settings-policy.cjs
+  - app/snapshot.cjs
+  - app/evidence-index.cjs
+  - app/assets
+  - tools
+  - scripts
+  - test/health
+  - test/context
+  - test/companion/boundary.test.cjs
+  - test/companion/fixtures
+  - test/companion/helpers.cjs
+  - test/companion/policy-templates.test.cjs
+  - test/companion/purity.test.cjs
+  - test/companion/scenario-core.test.cjs
+  - test/companion/scenario-lifecycle.test.cjs
+  - test/companion/scenario-model.test.cjs
+  - test/app
+  - design/vibehealth/phase05/implementation-evidence
+  - design/vibehealth/phase05/acceptance-evidence
+  - design/vibehealth/phase05/prototype
+  - design/vibehealth/phase05/visual-evidence
+  - design/vibehealth/phase05/tools
+  - docs/vibehealth/phase00
+  - docs/vibehealth/phase01
+  - docs/vibehealth/phase02
+  - docs/vibehealth/phase03
+  - docs/vibehealth/phase04
+  - docs/vibehealth/phase05
+  - work/active/T-001-initial
+  - work/active/T-002-pose-anim
+  - work/active/T-003-ui-theme
+  - work/active/T-004-interaction
+  - work/active/T-005-bubble-theme
+  - work/active/T-006-vibehealth-phase01
+  - work/active/T-007-health-engine
+  - work/active/T-008-context-engine
+  - work/active/T-009-intervention-scheduler
+  - work/active/T-010-companion-agent
+  - work/active/T-011-phase04-closeout
+  - work/active/T-012-desktop-experience
+  - work/active/T-013-phase05b-production-ui
+  - work/active/T-014-phase05b-acceptance
+context_refs:
+  - docs/vibehealth/release/package/README.md
+  - docs/vibehealth/release/package/docs/02-TASK-BREAKDOWN.md
+  - docs/vibehealth/release/package/docs/03-WINDOWS-PACKAGING.md
+  - docs/vibehealth/release/package/docs/05-WINDOWS-QA.md
+  - docs/vibehealth/release/package/docs/06-LEGAL-PRIVACY-AND-RELEASE-GATES.md
+  - docs/vibehealth/phase05/PHASE05B-ACCEPTANCE.md
+  - work/active/T-014-phase05b-acceptance/task.yaml
+  - work/active/T-011-phase04-closeout/task.yaml
+decision_refs:
+  - work/active/T-015-mvp-release-windows/decisions.md
+  - docs/vibehealth/phase01/DECISIONS.md
+evidence_refs:
+  - docs/vibehealth/release/BASELINE-AUDIT.md
+  - docs/vibehealth/release/ELECTRON-SECURITY-REVIEW.md
+  - docs/vibehealth/release/WINDOWS-PACKAGING.md
+  - docs/vibehealth/release/WINDOWS-QA.md
+  - docs/vibehealth/release/RELEASE-NOTES-v0.1.0.md
+  - PRIVACY.md
+  - docs/vibehealth/release/evidence/baseline-compare.txt
+handoff_ref: work/active/T-015-mvp-release-windows/handoff.md
+handoff_current: true
+external_effects: none
+authorization_basis: direct-human-instruction
+updated: "2026-12-06"
+notes:
+  - "2026-12-05 人下达指令：「正式进入 VibeHealth MVP 0.1.0 — Windows Public Release Engineering 专项」，并给出已确认的产品决定：首发平台 Windows 10 / 11、架构 x64、渠道 GitHub Public Releases、版本 0.1.0 Beta。要求按 REL-00 到 REL-05 的顺序连续执行，严格遵守附件的工程规范与验收矩阵；保留现有 Legacy Scheduler 作为首版运行核心；Health、Context 尚未接入的能力如实标注，未经医学审核的参数不得作为正式医学建议宣传；首发不开发 LLM、自动更新、云端服务、摄像头、可穿戴设备、Coding Agent 集成、MSI 或 macOS；保护所有本地数据和其他 Agent 的工程修改，不擅自 reset、覆盖、删除、提交或推送；允许连续完成各开发任务，完成后创建 GitHub Draft Pre-release 并上传 Windows 安装包、SHA256 与 Release Notes；正式 Publish 必须等待产品负责人确认许可证、第三方资产权益、签名状态及实机测试结果；最终输出完整工程变更、真实测试结果、安装包路径、SHA256、Draft Release 地址及 GO/NO-GO 判断。"
+  - "附件：F:\\VibeHealth-MVP-Release-Windows.zip，sha256 1814d092c6aee98a8825c292282576de8d4031836f33d6bd3d40f0df441ebbb8，12 个文件，MANIFEST 逐个核对通过；原样副本在 docs/vibehealth/release/package/。"
+  - "动工前：分支 main，HEAD 51e3d35afd413d9fc8e2048f8820041d7bd6f66b（与 origin/main 一致），暂存区为空，没有 stash，没有其他 worktree；工作树带着 Phase 04 与 T-009 到 T-014 的未提交改动（14 个已跟踪文件被改、261 个未跟踪文件）；其他任务都是 done 或 awaiting-human-review。390 个文件的哈希快照与改动前的测试输出在 .baseline/mvp-release-2026-12-05/（被 .git/info/exclude 排除，只在本机）。"
+  - "改动前基线：npm test 退出码 0（316 通过，0 失败）；selftest ok 47 条；selftest:legacy ok 25 条；npm audit 0 个漏洞。"
+  - "2026-12-06 执行结果（详见 handoff.md 与各发布文档）：npm test 351 通过；开发态与打包版自检都是 54 条与 25 条；本地构建出 dist/VibeHealth-Setup-0.1.0-x64.exe，SHA256 793cc3b3780b7bf407e70c10c38640abc908f2d65ae2a28edd1cebe2c092dee2，verify:package 与 verify:runtime 通过；篡改 app.asar 文件头后程序拒绝启动；Windows 11 实机验收 42 项里 31 项通过（12 项有保留）、0 失败、11 项没有执行；测试机已还原到安装前的状态。与入口基线对照（docs/vibehealth/release/evidence/baseline-compare.txt）：390 个文件里 378 个未变、12 个改动、0 个丢失，新增 195 个都在声明的范围里；受保护路径（68 项、374 个文件）里经人直接指示改动 1 个（tools/make-sheets.js，T-015 决策 23），未经指示的改动 0 个。"
+  - "2026-12-06 收尾时发现并处理的事（T-015 决策 19、20、21）：一是证据里 7 份原始日志用的是 .log 后缀，被 .gitignore 的 *.log 挡在仓库之外，已改成 .txt 并同步引用；二是把工作区导出成全新签出的副本、按工作流的顺序在本地跑，发现按 CRLF 签出时 npm test 会失败一条（GitHub 的 Windows runner 默认就是这样签出；test/companion/policy-templates.test.cjs 钉死了两份数据文件的 sha256），两个工作流原本第一次运行就会停在跑测试——已在签出之前加 git config --global core.autocrlf false，并加了测试 REL-PKG-14 防回退；三是草稿工作流写出的 SHA256SUMS.txt 原来是 CRLF，sha256sum -c 会校验失败——已改为 LF，并加了测试 REL-PKG-15。另外把两个工作流里全部 18 个 PowerShell 步骤做了解析（0 个错误），其中生成校验和与核对 tag 两步在本地执行过（docs/vibehealth/release/evidence/ci/README.txt）。"
+  - "2026-12-06 发现但没有修的（T-015 决策 22）：打包版自检有一处偶发失败。刚构建、第一次运行的程序跑 --selftest，4 次里 1 次失败在 panel eye row: —（自检读快速面板的状态行时读到了占位符）；已经在磁盘上放了一阵的构建上重跑 14 次（含 6 次带负载）全部通过。失败那次的状态里护眼剩余时间是 20 分钟，主进程日志里没有 IPC 报错；原因没有稳定复现，最可能是时序。那段断言是 T-012 的逻辑，本任务没有改；证据原样保留，失败的那一次没有被后来的通过覆盖。"
+  - "2026-12-06 没有做完的：GitHub Draft Pre-release 还没有建。工作区里的东西一行都没有提交，提交与推送的方式要产品负责人先定——收尾时请示过一次（独立分支加标签、更新 main、暂不推送三种做法），没有收到答复，所以什么都没有提交和推送；本机的 gh 没有登录，也没有存着 GitHub 的 Git 凭据。两个工作流没有在 GitHub 上实际运行过，只在本地按全新签出的副本模拟过。Windows 10、开着 UAC 的普通账号、托盘的真实点击、其他缩放比例、睡眠与锁屏、第二个 Windows 用户都没有测。"
+  - "2026-12-06 等产品负责人定的事（LICENSE-DECISION.md 与 T-015 决策 6、8、14、20、22）：源代码许可证；第三方资产能不能再分发；应用图标用哪一个；是否签名；Windows 10 未实测的说法；发布者名称是否就用 GitHub 账号名 zianai；test/companion/integration.test.cjs 里 AS44 那处断言的修改是否保留；仓库里那两份被测试钉死 sha256 的 LF 文件怎么根治（在 Windows 上用默认设置的 Git 克隆后 npm test 会失败一条）——加 .gitattributes，还是改那条测试；打包版自检那处偶发失败怎么修；提交与推送用哪种做法。另：这台机器上的提交前安全扫描对 tools/make-sheets.js（别的任务的受保护文件）报 5 个高危，提交之前要先处理。"
+  - "2026-12-06 人在对话里继续下达的指示（按时间顺序）：「你有帮我做好 github 仓库同步和版本管理和发布吗」——汇报三项都没有到达 GitHub，并给出两种做法；「1」——按第一种理解（人在自己的终端提交和推送），给出了命令；「我已完成登录，剩下的你帮我完成」——授权由本任务完成：提交到独立分支 release/v0.1.0、打标签 v0.1.0、推送分支与标签、建草稿预发布并上传安装包、SHA256SUMS 与 Release Notes、核对附件、回填记录。范围以此前给出的命令为准：不更新 main，不正式发布。核对后发现 gh 仍没有登录，且代码安全防护的 Git 门禁在拦截提交与推送；「那你帮我解决 tools/make-sheets.js 上那 5 条高危」——授权为此目的修改这个受保护文件（T-015 决策 23）。"

@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "status": "rendered_candidate_pending_human_approval",
+  "generated_utc": "2026-12-04T17:50:52.245Z",
+  "renderer": {
+    "engine": "Electron offscreen BrowserWindow, loadFile (file://), capturePage",
+    "electron": "45.6.1",
+    "chrome": "156.0.8078.129",
+    "node": "24.23.0",
+    "platform": "win32",
+    "os": "Windows_NT 10.0.26200",
+    "arch": "x64",
+    "hardware_acceleration": false
+  },
+  "viewport": {
+    "width": 1600,
+    "height": 1000,
+    "device_scale_factor": 1
+  },
+  "fonts": [
+    {
+      "family": "Noto Sans CJK SC",
+      "installed": false
+    },
+    {
+      "family": "Microsoft YaHei",
+      "installed": true
+    },
+    {
+      "family": "Segoe UI",
+      "installed": true
+    },
+    {
+      "family": "DengXian",
+      "installed": true
+    },
+    {
+      "family": "LXGW WenKai",
+      "installed": false
+    },
+    {
+      "family": "KaiTi",
+      "installed": true
+    }
+  ],
+  "command": "node node_modules/electron/cli.js design/vibehealth/phase05/tools/render-evidence.cjs --prototype design/vibehealth/phase05/prototype --out design/vibehealth/phase05/visual-evidence --compare docs/vibehealth/phase05/package/design/vibehealth/phase05/visual-evidence",
+  "prototype": {
+    "dir": "design/vibehealth/phase05/prototype",
+    "files": [
+      {
+        "path": "design/vibehealth/phase05/prototype/index.html",
+        "bytes": 15937,
+        "sha256": "d03ce1cf94dffb897eda4ef6f9dd5d1017edd77f80aefccee8fcc21a50c4dd8c"
+      },
+      {
+        "path": "design/vibehealth/phase05/prototype/styles.css",
+        "bytes": 19005,
+        "sha256": "f30b85323f9b2fce80e252c333a88ad7350f9425497ce7ac3f3c7845c51cd0b2"
+      },
+      {
+        "path": "design/vibehealth/phase05/prototype/app.js",
+        "bytes": 1053,
+        "sha256": "b53da064e4aabc88262bd65f61b2e551816e905a897c01ca6ea3eab8732b3aef"
+      },
+      {
+        "path": "design/vibehealth/phase05/prototype/assets/whale-tail.svg",
+        "bytes": 367,
+        "sha256": "a109fc9ca2a42a5ef27c20713ba61e6ead560a0da9d8ec1aefc507e198585f08"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "view": "today",
+      "path": "design/vibehealth/phase05/visual-evidence/today.png",
+      "bytes": 257603,
+      "sha256": "ebbf8b2930ac8eb4ba571db3b810eaecd633850ce19cec2e6a7c095d2cd65e57",
+      "image_size": [
+        1600,
+        1000
+      ]
+    },
+    {
+      "view": "rhythm",
+      "path": "design/vibehealth/phase05/visual-evidence/rhythm.png",
+      "bytes": 159334,
+      "sha256": "979f3392964dc5855500ac76dd8ff0f613303e158ada606761d195cd86e54a21",
+      "image_size": [
+        1600,
+        1000
+      ]
+    },
+    {
+      "view": "evidence",
+      "path": "design/vibehealth/phase05/visual-evidence/evidence.png",
+      "bytes": 156982,
+      "sha256": "86537b55bd252eabdb6f59ea10c524f9eef5431fde73ba20497c0d957d0e3931",
+      "image_size": [
+        1600,
+        1000
+      ]
+    },
+    {
+      "view": "settings",
+      "path": "design/vibehealth/phase05/visual-evidence/settings.png",
+      "bytes": 123733,
+      "sha256": "a71cda8d148e75e2cf695e32cdefeddf974cb93fb2594272959d3b4e3facbd67",
+      "image_size": [
+        1600,
+        1000
+      ]
+    },
+    {
+      "view": "quick",
+      "path": "design/vibehealth/phase05/visual-evidence/quick.png",
+      "bytes": 348350,
+      "sha256": "a225cb014a53e0f7b00862589029d39d4ee1495cb46cc778635ea4588f8e5560",
+      "image_size": [
+        1600,
+        1000
+      ]
+    },
+    {
+      "view": "desktop",
+      "path": "design/vibehealth/phase05/visual-evidence/desktop.png",
+      "bytes": 344771,
+      "sha256": "7a0b50e8d84e1799a7cd8fd59b3c94f3942390cb8d90db681b15430118ab8517",
+      "image_size": [
+        1600,
+        1000
+      ]
+    },
+    {
+      "view": "overview",
+      "path": "design/vibehealth/phase05/visual-evidence/overview.png",
+      "bytes": 269587,
+      "sha256": "d0b69cac16f3fc291f6f62212474c2e55e5ff2af9ebf11b62bcf43f6686c4568",
+      "image_size": [
+        1320,
+        1455
+      ],
+      "derived_from": [
+        "today",
+        "rhythm",
+        "evidence",
+        "settings",
+        "quick",
+        "desktop"
+      ]
+    }
+  ],
+  "measurements": {
+    "path": "design/vibehealth/phase05/visual-evidence/measurements.json",
+    "bytes": 121697,
+    "sha256": "1ebedc6623635fec31758703840caabae5296c4baad9d6657fee4cc0b9b2116b"
+  },
+  "comparison_with_package": {
+    "package_dir": "docs/vibehealth/phase05/package/design/vibehealth/phase05/visual-evidence",
+    "a": "package screenshot",
+    "b": "this render",
+    "results": {
+      "today": {
+        "a_size": [
+          1600,
+          1000
+        ],
+        "b_size": [
+          1600,
+          1000
+        ],
+        "changed_pixels_delta_ge_8": 176264,
+        "changed_pct_delta_ge_8": 11.017,
+        "mean_abs_channel_delta": 5.5839,
+        "changed_bbox_delta_ge_8": [
+          240,
+          47,
+          1581,
+          985
+        ]
+      },
+      "rhythm": {
+        "a_size": [
+          1600,
+          1000
+        ],
+        "b_size": [
+          1600,
+          1000
+        ],
+        "changed_pixels_delta_ge_8": 123266,
+        "changed_pct_delta_ge_8": 7.704,
+        "mean_abs_channel_delta": 3.1357,
+        "changed_bbox_delta_ge_8": [
+          257,
+          47,
+          1581,
+          985
+        ]
+      },
+      "evidence": {
+        "a_size": [
+          1600,
+          1000
+        ],
+        "b_size": [
+          1600,
+          1000
+        ],
+        "changed_pixels_delta_ge_8": 74171,
+        "changed_pct_delta_ge_8": 4.636,
+        "mean_abs_channel_delta": 3.1111,
+        "changed_bbox_delta_ge_8": [
+          257,
+          47,
+          1581,
+          985
+        ]
+      },
+      "settings": {
+        "a_size": [
+          1600,
+          1000
+        ],
+        "b_size": [
+          1600,
+          1000
+        ],
+        "changed_pixels_delta_ge_8": 86490,
+        "changed_pct_delta_ge_8": 5.406,
+        "mean_abs_channel_delta": 2.6002,
+        "changed_bbox_delta_ge_8": [
+          257,
+          47,
+          1581,
+          985
+        ]
+      },
+      "quick": {
+        "a_size": [
+          1600,
+          1000
+        ],
+        "b_size": [
+          1600,
+          1000
+        ],
+        "changed_pixels_delta_ge_8": 39369,
+        "changed_pct_delta_ge_8": 2.461,
+        "mean_abs_channel_delta": 2.004,
+        "changed_bbox_delta_ge_8": [
+          30,
+          148,
+          1439,
+          973
+        ]
+      },
+      "desktop": {
+        "a_size": [
+          1600,
+          1000
+        ],
+        "b_size": [
+          1600,
+          1000
+        ],
+        "changed_pixels_delta_ge_8": 22060,
+        "changed_pct_delta_ge_8": 1.379,
+        "mean_abs_channel_delta": 1.1192,
+        "changed_bbox_delta_ge_8": [
+          30,
+          119,
+          1484,
+          972
+        ]
+      },
+      "overview": {
+        "a_size": [
+          1320,
+          1468
+        ],
+        "b_size": [
+          1320,
+          1455
+        ],
+        "error": "SIZE_MISMATCH"
+      }
+    }
+  },
+  "human_approval": "pending"
+}

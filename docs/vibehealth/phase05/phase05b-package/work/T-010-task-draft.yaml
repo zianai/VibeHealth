@@ -1,0 +1,100 @@
+schema_version: 3
+protocol_version: "3.0"
+id: T-010-phase05b-production-ui
+status: active
+goal: "VibeHealth Phase 05B：将已批准的 Quiet Atelier 视觉基线落实为 Electron 生产桌面 UI，新增主窗口与 Today/Plan/Evidence/Settings，保留桌宠和 Quick Panel，并仅接入当前真实 legacy scheduler 数据。"
+scope:
+  - "docs/vibehealth/phase05：批准记录、生产实施规格、页面数据契约、引擎边界、迁移回滚、验收、实现报告与 Phase 06/后续集成交接"
+  - "work/active/T-009-desktop-experience：记录精确视觉批准并更新 visual_alignment；保留原始候选 manifest"
+  - "work/active/T-010-phase05b-production-ui：任务、决策、验收、实现报告与 handoff"
+  - "project/state.yaml：验证后将 recovery focus 指向 T-010"
+  - "src/app.html、src/app.css、src/app.js、src/app/：主窗口与纯 view-model/adapters"
+  - "electron/app-preload.cjs：主窗口最小权限 preload"
+  - "electron/main.cjs：主窗口生命周期、托盘/Quick Panel 导航与新 IPC"
+  - "src/panel.html、src/panel.css、src/panel.js：Quick Panel 视觉与打开工作台入口"
+  - "package.json：仅必要的测试 scripts"
+  - "test/app/：纯逻辑、数据契约与 IPC 测试"
+  - "Electron 实际截图、implementation manifest 与视觉审查输入"
+non_goals:
+  - "不修改 src/health、src/context、src/scheduler.cjs 领域逻辑"
+  - "不把 Health/Context 接入正常启动路径；G35 未通过前不显示真实候选干预"
+  - "不实现或伪称 Phase 04 Companion Agent / LLM 已存在"
+  - "不修改 src/pet.js/html/css、src/sprite.js、src/poses、src/fonts、assets、electron/figure.cjs、electron/icon.cjs"
+  - "不改变任何旧提醒默认值、quiet/hidden 语义、state.json schema 或旧用户设置"
+  - "不新增行为历史、数据库、云服务、账号、摄像头、麦克风或屏幕截图采集"
+  - "不安装/升级/移除依赖，不改 package-lock.json"
+  - "不提交、不推送、不建 PR、不发布"
+protected_paths:
+  - src/health
+  - src/context
+  - src/scheduler.cjs
+  - src/pet.js
+  - src/pet.html
+  - src/pet.css
+  - src/sprite.js
+  - src/poses
+  - src/fonts
+  - assets
+  - tools
+  - electron/figure.cjs
+  - electron/icon.cjs
+  - src/settings.js
+  - src/settings.html
+  - src/settings.css
+  - package-lock.json
+  - README.md
+  - work/active/T-008-context-engine
+  - work/active/T-002-pose-anim
+  - work/active/T-003-ui-theme
+  - work/active/T-004-interaction
+  - work/active/T-005-bubble-theme
+risk: low
+risk_reasons: [local-reversible]
+acceptance:
+  - "产品批准 subject 精确绑定 sha256:f611af097dbe6ae83b6b71d1b3b8d20203ab0476556604f0de4377207f16b7f0"
+  - "Today/Plan/Evidence/Settings 主窗口可用，托盘与 Quick Panel 可打开"
+  - "Quick Panel 继续贴人物可见轮廓，桌宠点击穿透/拖动/动画无回归"
+  - "旧 scheduler 默认值、旧 state.json 与 quiet/hidden 语义保持"
+  - "没有假造久坐、视线、饮水、睡眠或行为历史"
+  - "Health/Context/Companion 未接入状态诚实展示"
+  - "Evidence 页清楚展示临床审核 pending，不展示未审核数值"
+  - "IPC sender/route/action/settings 白名单、CSP、sandbox、contextIsolation 通过"
+  - "键盘、ARIA、focus-visible、reduced motion、对比度和最小窗口检查完成"
+  - "npm test 退出码 0；Electron selftest 有原始证据，缺 Electron 时如实 BLOCKED"
+  - "Electron 实际截图与 SHA-256 manifest 齐备；视觉 conformance 等人工复核"
+  - "T-010 handoff 与 UI01–UI42 / G51–G58 验收矩阵齐备"
+external_effects: none
+visual_alignment:
+  approved_baseline_subject: "sha256:f611af097dbe6ae83b6b71d1b3b8d20203ab0476556604f0de4377207f16b7f0"
+  candidate_baseline_subject: "sha256:f611af097dbe6ae83b6b71d1b3b8d20203ab0476556604f0de4377207f16b7f0"
+  implementation_render_subject: "not-created"
+  baseline_decision_ref: "docs/vibehealth/phase05/BASELINE-DECISION.md"
+  conformance_status: "approved_baseline_pending_implementation"
+context_refs:
+  - docs/vibehealth/phase01/PRD.md
+  - docs/vibehealth/phase01/DECISIONS.md
+  - docs/vibehealth/phase01/BASELINE-AUDIT.md
+  - docs/vibehealth/phase02/ENGINE-SPEC.md
+  - docs/vibehealth/phase02/EVENT-CONTRACT.md
+  - docs/vibehealth/phase03/CONTEXT-SPEC.md
+  - docs/vibehealth/phase03/PHASE04-HANDOFF.md
+  - docs/vibehealth/phase05/DESIGN-SPEC.md
+  - docs/vibehealth/phase05/IA-AND-FLOWS.md
+  - docs/vibehealth/phase05/IMPLEMENTATION-GATES.md
+  - docs/vibehealth/phase05/BASELINE-DECISION.md
+  - work/active/T-008-context-engine/task.yaml
+  - work/active/T-009-desktop-experience/task.yaml
+  - work/active/T-009-desktop-experience/decisions.md
+decision_refs:
+  - work/active/T-010-phase05b-production-ui/decisions.md
+evidence_refs:
+  - design/vibehealth/phase05/visual-evidence/manifest.json
+  - design/vibehealth/phase05/implementation-evidence/manifest.json
+handoff_ref: "docs/vibehealth/phase05/PHASE05B-HANDOFF.md"
+handoff_current: false
+updated: "2026-12-05"
+notes:
+  - "产品负责人 2026-12-05 明确批准 Quiet Atelier 精确基线 subject sha256:f611af097dbe6ae83b6b71d1b3b8d20203ab0476556604f0de4377207f16b7f0。"
+  - "本任务授权生产 UI 本地实施，不授权 commit/push/release。"
+  - "本任务对 T-008/T-009 临时 UI 路径保护的有界覆盖必须写入 decisions.md；若协议校验不允许则停止并报告。"
+  - "Health/Context 不接入生产启动路径；G35 BLOCKED；Phase 04 Companion Agent 未实现。"

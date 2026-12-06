@@ -1,0 +1,238 @@
+{
+  "run": "head-pet-size-trigger",
+  "scenario": "main",
+  "status": "PASSED",
+  "appDir": "C:\\Users\\a\\AppData\\Local\\Temp\\vibehealth-accept\\head-app",
+  "appVersion": "0.1.0",
+  "electron": "45.6.1",
+  "chromium": "156.0.8078.129",
+  "startedAt": "2026-12-05T12:41:11.950Z",
+  "finishedAt": "2026-12-05T12:41:27.869Z",
+  "steps": [
+    {
+      "id": "D05",
+      "title": "诊断：桌宠窗口尺寸变化的触发点",
+      "status": "PASS",
+      "ms": 14605,
+      "detail": {
+        "out": [
+          {
+            "label": "at start",
+            "bounds": {
+              "x": 2248,
+              "y": 1024,
+              "width": 300,
+              "height": 360
+            },
+            "size": [
+              300,
+              360
+            ],
+            "content": [
+              300,
+              360
+            ],
+            "physical": [
+              450,
+              540
+            ],
+            "saved": null
+          },
+          {
+            "label": "after five setPosition() calls from the harness (no page events)",
+            "bounds": {
+              "x": 2198,
+              "y": 1024,
+              "width": 300,
+              "height": 360
+            },
+            "size": [
+              300,
+              360
+            ],
+            "content": [
+              300,
+              360
+            ],
+            "physical": [
+              450,
+              540
+            ],
+            "saved": null
+          },
+          {
+            "label": "after a sendInputEvent left click (a tap)",
+            "bounds": {
+              "x": 2198,
+              "y": 1024,
+              "width": 300,
+              "height": 360
+            },
+            "size": [
+              300,
+              360
+            ],
+            "content": [
+              300,
+              360
+            ],
+            "physical": [
+              450,
+              540
+            ],
+            "saved": null
+          },
+          {
+            "label": "after a page mousedown + mouseup without moving",
+            "bounds": {
+              "x": 2198,
+              "y": 1024,
+              "width": 300,
+              "height": 360
+            },
+            "size": [
+              300,
+              360
+            ],
+            "content": [
+              300,
+              360
+            ],
+            "physical": [
+              450,
+              540
+            ],
+            "saved": null
+          },
+          {
+            "label": "after a page drag of 10px to the left",
+            "bounds": {
+              "x": 2188,
+              "y": 1024,
+              "width": 300,
+              "height": 360
+            },
+            "size": [
+              300,
+              360
+            ],
+            "content": [
+              300,
+              360
+            ],
+            "physical": [
+              450,
+              540
+            ],
+            "saved": {
+              "x": 2188,
+              "y": 1024,
+              "width": 300,
+              "height": 360
+            }
+          },
+          {
+            "label": "after an 80px drag back to the right",
+            "bounds": {
+              "x": 2258,
+              "y": 1024,
+              "width": 306,
+              "height": 360
+            },
+            "size": [
+              306,
+              360
+            ],
+            "content": [
+              306,
+              360
+            ],
+            "physical": [
+              459,
+              540
+            ],
+            "saved": {
+              "x": 2258,
+              "y": 1024,
+              "width": 306,
+              "height": 360
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "trayPaths": [],
+  "screenshots": [],
+  "observations": [],
+  "requestCount": 13,
+  "seed": {
+    "settings": {
+      "eyeEnabled": true,
+      "eyeIntervalMin": 45,
+      "restSec": 30,
+      "postponeMin": 10,
+      "standEnabled": true,
+      "standIntervalMin": 90,
+      "waterEnabled": true,
+      "waterIntervalMin": 90,
+      "bedtimeEnabled": true,
+      "bedtime": "22:15",
+      "sound": false,
+      "openAtLogin": false
+    },
+    "runtime": {
+      "quiet": false,
+      "hidden": false,
+      "phase": "idle",
+      "promptKind": null,
+      "preview": false,
+      "afterglow": null,
+      "afterglowMs": 0,
+      "restRemainingMs": 0,
+      "eyeRemainingMs": 1520000,
+      "standRemainingMs": 3620000,
+      "waterRemainingMs": 5360000,
+      "bedtimeDismissedKey": null,
+      "welcomed": true,
+      "position": null
+    }
+  },
+  "finalState": {
+    "settings": {
+      "eyeEnabled": true,
+      "eyeIntervalMin": 45,
+      "restSec": 30,
+      "postponeMin": 10,
+      "standEnabled": true,
+      "standIntervalMin": 90,
+      "waterEnabled": true,
+      "waterIntervalMin": 90,
+      "bedtimeEnabled": true,
+      "bedtime": "22:15",
+      "sound": false,
+      "openAtLogin": false
+    },
+    "runtime": {
+      "quiet": false,
+      "hidden": false,
+      "phase": "idle",
+      "promptKind": null,
+      "preview": false,
+      "afterglow": null,
+      "afterglowMs": 0,
+      "restRemainingMs": 0,
+      "eyeRemainingMs": 1506895,
+      "standRemainingMs": 3606895,
+      "waterRemainingMs": 5346895,
+      "bedtimeDismissedKey": null,
+      "welcomed": true,
+      "position": {
+        "x": 2258,
+        "y": 1024,
+        "width": 306,
+        "height": 360
+      }
+    }
+  }
+}

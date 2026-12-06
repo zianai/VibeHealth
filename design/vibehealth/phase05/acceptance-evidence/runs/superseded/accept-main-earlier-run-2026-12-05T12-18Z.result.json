@@ -1,0 +1,1169 @@
+{
+  "run": "main",
+  "scenario": "main",
+  "status": "FAILED",
+  "appDir": "E:\\projects\\VibeHealth",
+  "appVersion": "0.1.0",
+  "electron": "45.6.1",
+  "chromium": "156.0.8078.129",
+  "startedAt": "2026-12-05T12:18:21.856Z",
+  "finishedAt": "2026-12-05T12:19:40.490Z",
+  "steps": [
+    {
+      "id": "S01",
+      "title": "正常启动路径建了真实的托盘，菜单内容正确",
+      "status": "PASS",
+      "ms": 0,
+      "detail": {
+        "labels": [
+          "先躲起来",
+          "安静一会儿",
+          "打开 VibeHealth",
+          "设置",
+          "退出"
+        ]
+      }
+    },
+    {
+      "id": "S02",
+      "title": "托盘图标的宿主窗口在（Electron_NotifyIconHostWindow）；任务栏/溢出区按名称查图标的结果另记为观察",
+      "status": "PASS",
+      "ms": 4665,
+      "detail": {
+        "hostWindows": [
+          "visible 15142226 | Chrome_WidgetWin_1 | 'VibeHealth' | 300x360 at 2248,1024",
+          "hidden  19204752 | Base_PowerMessageWindow | '' | 0x0 at 0,0",
+          "hidden  14945512 | Chrome_WidgetWin_0 | '' | 1920x1025 at 127,127",
+          "hidden  12126730 | Electron_NotifyIconHostWindow | '' | 0x0 at 0,0",
+          "hidden  2624616 | IME | 'Default IME' | 0x0 at 0,0"
+        ],
+        "uiaLookup": {
+          "exit": 0,
+          "result": {
+            "name": "VibeHealth",
+            "found": []
+          },
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "title": "托盘原生菜单「打开 VibeHealth」→ 主窗口出现在今日页",
+      "status": "PASS",
+      "ms": 2165,
+      "detail": {
+        "how": {
+          "path": "tray popup menu, UI Automation Invoke",
+          "uia": {
+            "invokedWith": "InvokePattern",
+            "ok": true,
+            "matchedAs": "MenuItem",
+            "item": "打开 VibeHealth",
+            "menuWindow": 13830726
+          }
+        },
+        "view": "today",
+        "title": "今天的节奏 · VibeHealth"
+      }
+    },
+    {
+      "id": "S04",
+      "title": "主窗口几何：在工作区内、默认内容区 1120×780、最小 920×640、可调整大小、不置顶",
+      "status": "PASS",
+      "ms": 1036,
+      "detail": {
+        "bounds": {
+          "x": 713,
+          "y": 287,
+          "width": 1135,
+          "height": 819
+        },
+        "content": [
+          1120,
+          782
+        ],
+        "minimumSize": [
+          934,
+          677
+        ],
+        "shrunk": [
+          921,
+          642
+        ],
+        "restored": [
+          1120,
+          780
+        ],
+        "workArea": {
+          "x": 0,
+          "y": 0,
+          "width": 2560,
+          "height": 1392
+        },
+        "scaleFactor": 1.5,
+        "frameHeight": 37
+      }
+    },
+    {
+      "id": "S05",
+      "title": "今日页显示的是磁盘上那份 state.json 里的值，不是默认值",
+      "status": "PASS",
+      "ms": 780,
+      "detail": {
+        "loadedSettings": {
+          "eyeEnabled": true,
+          "eyeIntervalMin": 45,
+          "restSec": 30,
+          "postponeMin": 10,
+          "standEnabled": true,
+          "standIntervalMin": 90,
+          "waterEnabled": true,
+          "waterIntervalMin": 90,
+          "bedtimeEnabled": true,
+          "bedtime": "22:15",
+          "sound": false,
+          "openAtLogin": false
+        },
+        "firstCountdown": "约 25 分钟后（提醒计时）",
+        "lines": [
+          "每 45 分钟",
+          "下一次 · 约 25 分钟后（提醒计时）",
+          "每 90 分钟",
+          "下一次 · 约 1 小时后（提醒计时）",
+          "每 90 分钟",
+          "下一次 · 约 1 小时 29 分钟后（提醒计时）"
+        ]
+      }
+    },
+    {
+      "id": "S06",
+      "title": "主窗口快照里的设置与加载的文件逐项相同；actual_* 全为 null；三个引擎都是未接入",
+      "status": "PASS",
+      "ms": 3,
+      "detail": {
+        "settings": {
+          "eyeEnabled": true,
+          "eyeIntervalMin": 45,
+          "restSec": 30,
+          "postponeMin": 10,
+          "standEnabled": true,
+          "standIntervalMin": 90,
+          "waterEnabled": true,
+          "waterIntervalMin": 90,
+          "bedtimeEnabled": true,
+          "bedtime": "22:15",
+          "sound": false,
+          "openAtLogin": false
+        },
+        "actual": {
+          "sitting": null,
+          "gaze": null,
+          "drink": null,
+          "sleep": null
+        },
+        "engines": {
+          "health": {
+            "status": "NOT_INTEGRATED",
+            "clinicalReview": "clinical_review_pending"
+          },
+          "context": {
+            "status": "NOT_CONNECTED",
+            "deviceState": "UNKNOWN"
+          },
+          "companion": {
+            "status": "NOT_IMPLEMENTED"
+          }
+        },
+        "timers": {
+          "eye": {
+            "enabled": true,
+            "remainingMs": 1510920,
+            "intervalMin": 45
+          },
+          "stand": {
+            "enabled": true,
+            "remainingMs": 3610920,
+            "intervalMin": 90
+          },
+          "water": {
+            "enabled": true,
+            "remainingMs": 5350920,
+            "intervalMin": 90
+          }
+        },
+        "runtime": {
+          "quiet": false,
+          "hidden": false,
+          "phase": "idle",
+          "promptKind": null
+        },
+        "app": {
+          "version": "0.1.0"
+        },
+        "evidenceKeys": [
+          "reviewStatus",
+          "registryVersion",
+          "records"
+        ]
+      }
+    },
+    {
+      "id": "S07",
+      "title": "节奏页读到的也是同一份设置（选项、开关、时间）",
+      "status": "PASS",
+      "ms": 806,
+      "detail": {
+        "chips": "eyeIntervalMin=45 分钟 | restSec=30 秒 | postponeMin=10 分钟 | standIntervalMin=90 分钟 | waterIntervalMin=90 分钟",
+        "switches": "eyeEnabled=true,standEnabled=true,waterEnabled=true,bedtimeEnabled=true",
+        "bedtime": "22:15"
+      }
+    },
+    {
+      "id": "S08",
+      "title": "四个页面都能用鼠标点进去，并留下实际截图",
+      "status": "PASS",
+      "ms": 3507,
+      "detail": {
+        "plan": {
+          "file": "screens/accept-plan.png",
+          "width": 1680,
+          "height": 1170,
+          "bytes": 257522,
+          "sha256": "b4319528f1bc341a6eb1bcd2761b90256838d0bd513bbbee5f5c655823f4c1dc"
+        },
+        "evidence": {
+          "file": "screens/accept-evidence.png",
+          "width": 1680,
+          "height": 1170,
+          "bytes": 291661,
+          "sha256": "c3f80260657e9de54b3f6a53f38e7a414c66b85dc74fe628598618bad0c21ff8"
+        },
+        "settings": {
+          "file": "screens/accept-settings.png",
+          "width": 1680,
+          "height": 1170,
+          "bytes": 122806,
+          "sha256": "848638d2eb179741b05b54fd9535718652c9082a41410990a944103e0297c47a"
+        },
+        "today": {
+          "file": "screens/accept-today.png",
+          "width": 1680,
+          "height": 1170,
+          "bytes": 311575,
+          "sha256": "eae13e96bd3866e141a26faec09931f3c9d8fc644a605b3bfe7f227daff40308"
+        }
+      }
+    },
+    {
+      "id": "S09",
+      "title": "节奏页用鼠标点「30 分钟」→ 磁盘上的 state.json 立刻变，其余设置与文件形状不变",
+      "status": "PASS",
+      "ms": 1006,
+      "detail": {
+        "before": 45,
+        "after": 30,
+        "fileKeys": [
+          "settings",
+          "runtime"
+        ],
+        "snapshot": 30,
+        "pressed": [
+          "30 分钟"
+        ]
+      }
+    },
+    {
+      "id": "S10",
+      "title": "设置页的开关反映同一份设置；拨「提示音」→ 落盘；再拨回去",
+      "status": "PASS",
+      "ms": 1585,
+      "detail": {
+        "before": {
+          "openAtLogin": "false",
+          "sound": "false",
+          "eyeEnabled": "true",
+          "standEnabled": "true",
+          "waterEnabled": "true",
+          "bedtimeEnabled": "true",
+          "quiet": "false",
+          "bedtime": "22:15"
+        },
+        "whileOn": {
+          "openAtLogin": "false",
+          "sound": "true",
+          "eyeEnabled": "true",
+          "standEnabled": "true",
+          "waterEnabled": "true",
+          "bedtimeEnabled": "true",
+          "quiet": "false",
+          "bedtime": "22:15"
+        },
+        "after": {
+          "openAtLogin": "false",
+          "sound": "false",
+          "eyeEnabled": "true",
+          "standEnabled": "true",
+          "waterEnabled": "true",
+          "bedtimeEnabled": "true",
+          "quiet": "false",
+          "bedtime": "22:15"
+        }
+      }
+    },
+    {
+      "id": "S11",
+      "title": "只用键盘：空格拨开关；键入时间",
+      "status": "PASS",
+      "ms": 3223,
+      "detail": {
+        "waterOff": false,
+        "waterBackOn": true,
+        "typed": "10:30",
+        "bedtime": "10:30"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "减少动画：模拟 prefers-reduced-motion 后过渡与动画都关掉；撤销后恢复",
+      "status": "PASS",
+      "ms": 777,
+      "detail": {
+        "element": ".switch-thumb",
+        "normal": {
+          "matches": false,
+          "transitionProperty": "transform",
+          "transitionDuration": "0.18s",
+          "animationName": "none"
+        },
+        "reduced": {
+          "matches": true,
+          "transitionProperty": "none",
+          "transitionDuration": "0s",
+          "animationName": "none"
+        },
+        "back": {
+          "matches": false,
+          "transitionProperty": "transform",
+          "transitionDuration": "0.18s",
+          "animationName": "none"
+        },
+        "method": "CDP Emulation.setEmulatedMedia (Chromium 的媒体特性模拟，不是改系统设置)"
+      }
+    },
+    {
+      "id": "S13",
+      "title": "Chromium 的无障碍树：开关都有名称、没有无名控件、main / navigation 地标各一、有且只有一个一级标题",
+      "status": "PASS",
+      "ms": 1662,
+      "detail": {
+        "plan": {
+          "nodes": 245,
+          "switches": 4,
+          "switchesNamed": 4,
+          "unnamedControls": [],
+          "landmarks": {
+            "navigation": true,
+            "main": true
+          },
+          "h1": 1,
+          "liveRegions": 2
+        },
+        "settings": {
+          "nodes": 230,
+          "switches": 4,
+          "switchesNamed": 4,
+          "unnamedControls": [],
+          "landmarks": {
+            "navigation": true,
+            "main": true
+          },
+          "h1": 1,
+          "liveRegions": 2
+        }
+      }
+    },
+    {
+      "id": "S14",
+      "title": "整个过程里没有网络请求：脚本、样式、图片都来自应用目录",
+      "status": "PASS",
+      "ms": 0,
+      "detail": {
+        "total": 18,
+        "byType": {
+          "mainFrame": 2,
+          "stylesheet": 2,
+          "script": 4,
+          "font": 1,
+          "image": 9
+        },
+        "urls": [
+          "/app/app.css",
+          "/app/app.html",
+          "/app/app.js",
+          "/app/assets/whale-tail.svg",
+          "/app/views.js",
+          "/src/fonts/lxgw-wenkai-medium.woff2",
+          "/src/pet.css",
+          "/src/pet.html",
+          "/src/pet.js",
+          "/src/poses/sheets/idle.png",
+          "/src/poses/sheets/look.png",
+          "/src/poses/sheets/rub.png",
+          "/src/poses/sheets/sleep.png",
+          "/src/poses/sheets/still.png",
+          "/src/poses/sip.png",
+          "/src/poses/stand.png",
+          "/src/poses/stretch.png",
+          "/src/sprite.js"
+        ]
+      }
+    },
+    {
+      "id": "S15",
+      "title": "关闭主窗口只是隐藏；桌宠还在；计时照走",
+      "status": "PASS",
+      "ms": 3799,
+      "detail": {
+        "eyeBefore": 1496827,
+        "eyeAfter": 1493810,
+        "elapsedMs": 3032,
+        "dropped": 3017,
+        "hiddenInFile": false
+      }
+    },
+    {
+      "id": "S16",
+      "title": "托盘原生菜单「设置」→ 隐藏的主窗口回到设置页",
+      "status": "PASS",
+      "ms": 2541,
+      "detail": {
+        "how": {
+          "path": "tray popup menu, UI Automation Invoke",
+          "uia": {
+            "invokedWith": "InvokePattern",
+            "ok": true,
+            "matchedAs": "MenuItem",
+            "item": "设置",
+            "menuWindow": 4066618
+          }
+        },
+        "view": "settings",
+        "visible": true
+      }
+    },
+    {
+      "id": "S17",
+      "title": "右键点人物 → 快速面板贴着人物可见轮廓（留 PANEL_GAP），不遮人物；气泡开着时让开的是「人物 ∪ 气泡」；三行计时与主窗口快照同源",
+      "status": "PASS",
+      "ms": 2445,
+      "detail": {
+        "path": "right button sent into the pet window (sendInputEvent) → contextmenu → panel:open",
+        "panelGap": 8,
+        "withoutBubble": {
+          "figure": {
+            "x": 2373,
+            "y": 1214,
+            "width": 117,
+            "height": 166
+          },
+          "bubbleRect": null,
+          "keep": {
+            "x": 2373,
+            "y": 1214,
+            "width": 117,
+            "height": 166
+          },
+          "cardRect": {
+            "x": 2129,
+            "y": 1070,
+            "width": 236,
+            "height": 285.28125
+          },
+          "cardFits": true,
+          "panelBounds": {
+            "x": 2117,
+            "y": 1058,
+            "width": 261,
+            "height": 334
+          },
+          "gap": 8,
+          "gapToFigure": 8,
+          "side": "left of it"
+        },
+        "withBubble": {
+          "figure": {
+            "x": 2373,
+            "y": 1214,
+            "width": 118,
+            "height": 166
+          },
+          "bubbleRect": {
+            "x": 2256,
+            "y": 1137.1666717529297,
+            "width": 284,
+            "height": 68.83333587646484
+          },
+          "keep": {
+            "x": 2256,
+            "y": 1137.1666717529297,
+            "width": 284,
+            "height": 242.8333282470703
+          },
+          "cardRect": {
+            "x": 2012,
+            "y": 1070,
+            "width": 236,
+            "height": 285.28125
+          },
+          "cardFits": true,
+          "panelBounds": {
+            "x": 2000,
+            "y": 1058,
+            "width": 260,
+            "height": 334
+          },
+          "gap": 8,
+          "gapToFigure": 125,
+          "side": "left of it"
+        },
+        "actions": [
+          "hide:先躲起来",
+          "open:打开 VibeHealth",
+          "quiet:安静一会儿",
+          "quit:退出",
+          "rest:现在就休息一下",
+          "settings:设置"
+        ],
+        "rows": {
+          "rows": [
+            "25 分钟后",
+            "60 分钟后",
+            "90 分钟后"
+          ],
+          "snapshotTimers": {
+            "eye": {
+              "enabled": true,
+              "remainingMs": 1490797,
+              "intervalMin": 30
+            },
+            "stand": {
+              "enabled": true,
+              "remainingMs": 3590797,
+              "intervalMin": 90
+            },
+            "water": {
+              "enabled": true,
+              "remainingMs": 5388934,
+              "intervalMin": 90
+            }
+          }
+        },
+        "shot": {
+          "file": "screens/accept-quick-panel-bubble.png",
+          "width": 894,
+          "height": 624,
+          "bytes": 199635,
+          "sha256": "4093eacf1dcd92d09802359dd3f08428df29ec5ea21a8827ea2594b3482f6b3f"
+        },
+        "panelSize": [
+          260,
+          334
+        ]
+      }
+    },
+    {
+      "id": "S18",
+      "title": "面板上的「打开 VibeHealth」（鼠标点击）→ 主窗口在今日页，面板收起",
+      "status": "PASS",
+      "ms": 421,
+      "detail": {
+        "view": "today",
+        "panelVisible": false
+      }
+    },
+    {
+      "id": "S19",
+      "title": "面板「安静一会儿」（鼠标点击）→ 桌宠定住、落盘、托盘菜单换成「结束安静」",
+      "status": "PASS",
+      "ms": 631,
+      "detail": {
+        "persisted": true,
+        "pose": "sprite-host pose-still is-quiet",
+        "tray": [
+          "先躲起来",
+          "结束安静",
+          "打开 VibeHealth",
+          "设置",
+          "退出"
+        ],
+        "snapshotQuiet": true
+      }
+    },
+    {
+      "id": "S20",
+      "title": "托盘原生菜单「结束安静」→ 安静解除，落盘",
+      "status": "PASS",
+      "ms": 1710,
+      "detail": {
+        "how": {
+          "path": "tray popup menu, UI Automation Invoke",
+          "uia": {
+            "invokedWith": "InvokePattern",
+            "ok": true,
+            "matchedAs": "MenuItem",
+            "item": "结束安静",
+            "menuWindow": 5377108
+          }
+        },
+        "quiet": false,
+        "tray": [
+          "先躲起来",
+          "安静一会儿",
+          "打开 VibeHealth",
+          "设置",
+          "退出"
+        ]
+      }
+    },
+    {
+      "id": "S21",
+      "title": "面板「先躲起来」（鼠标点击）→ 桌宠隐藏、落盘、托盘变成「出来一下」；托盘点它 → 回来",
+      "status": "PASS",
+      "ms": 2262,
+      "detail": {
+        "whileHidden": {
+          "petVisible": false,
+          "panelVisible": false,
+          "hiddenInFile": true,
+          "tray": [
+            "出来一下",
+            "安静一会儿",
+            "打开 VibeHealth",
+            "设置",
+            "退出"
+          ]
+        },
+        "how": {
+          "path": "tray popup menu, UI Automation Invoke",
+          "uia": {
+            "invokedWith": "InvokePattern",
+            "ok": true,
+            "matchedAs": "MenuItem",
+            "item": "出来一下",
+            "menuWindow": 265704
+          }
+        },
+        "hiddenAfter": false,
+        "petVisibleAfter": true,
+        "trayAfter": [
+          "先躲起来",
+          "安静一会儿",
+          "打开 VibeHealth",
+          "设置",
+          "退出"
+        ]
+      }
+    },
+    {
+      "id": "S22",
+      "title": "鼠标穿透（主屏）：光标在透明处时窗口对系统透明（WS_EX_TRANSPARENT，WindowFromPoint 不命中）；在人物身上时接得住",
+      "status": "PASS",
+      "ms": 4448,
+      "detail": {
+        "hwnd": "15142226",
+        "scale": 1.5,
+        "windowPhysical": {
+          "left": 3372,
+          "right": 3822,
+          "bottom": 2076,
+          "top": 1536
+        },
+        "topmost": true,
+        "cursorOnTransparentPixel": {
+          "wsExToolWindow": false,
+          "wsExTopmost": true,
+          "visible": true,
+          "exStyle": "0x280028",
+          "wsExTransparent": true,
+          "rect": {
+            "left": 3372,
+            "right": 3822,
+            "bottom": 2076,
+            "top": 1536
+          },
+          "wsExLayered": true,
+          "wsStyleDisabled": false,
+          "hwnd": 15142226,
+          "wsExNoActivate": false,
+          "hits": [
+            {
+              "y": 1541,
+              "hitIsTarget": false,
+              "x": 3377
+            },
+            {
+              "y": 1946,
+              "hitIsTarget": false,
+              "x": 3647
+            }
+          ]
+        },
+        "cursorOnFigure": {
+          "wsExToolWindow": false,
+          "wsExTopmost": true,
+          "visible": true,
+          "exStyle": "0x200008",
+          "wsExTransparent": false,
+          "rect": {
+            "left": 3372,
+            "right": 3822,
+            "bottom": 2076,
+            "top": 1536
+          },
+          "wsExLayered": false,
+          "wsStyleDisabled": false,
+          "hwnd": 15142226,
+          "wsExNoActivate": false,
+          "hits": [
+            {
+              "y": 1946,
+              "hitIsTarget": true,
+              "x": 3647
+            },
+            {
+              "y": 1541,
+              "hitIsTarget": true,
+              "x": 3377
+            }
+          ]
+        },
+        "note": "穿透是整扇窗口一起切换的：光标在人物身上时，窗口矩形里的透明像素同样会接住点击（产品的既有设计）"
+      }
+    },
+    {
+      "id": "S23",
+      "title": "拖动：在人物身上按住左键拖 80×60 → 窗口跟着走，新位置落盘；拖动前后窗口尺寸的变化如实记下",
+      "status": "PASS",
+      "ms": 1867,
+      "detail": {
+        "before": {
+          "x": 2248,
+          "y": 1024,
+          "width": 300,
+          "height": 360
+        },
+        "after": {
+          "x": 2168,
+          "y": 964,
+          "width": 308,
+          "height": 372
+        },
+        "moved": {
+          "x": -80,
+          "y": -60
+        },
+        "steps": 12,
+        "path": "mouse events dispatched in the pet page with real screen coordinates; the system mouse itself is not moved",
+        "saved": {
+          "x": 2168,
+          "y": 964,
+          "width": 308,
+          "height": 372
+        },
+        "drift": {
+          "before": [
+            300,
+            360
+          ],
+          "after": [
+            308,
+            372
+          ]
+        }
+      }
+    },
+    {
+      "id": "S24",
+      "title": "拖动之后再开面板：仍然贴着人物可见轮廓、不遮挡；留一张合成截图",
+      "status": "PASS",
+      "ms": 1227,
+      "detail": {
+        "panelGap": 8,
+        "geometry": {
+          "figure": {
+            "x": 2301,
+            "y": 1166,
+            "width": 117,
+            "height": 166
+          },
+          "bubbleRect": null,
+          "keep": {
+            "x": 2301,
+            "y": 1166,
+            "width": 117,
+            "height": 166
+          },
+          "cardRect": {
+            "x": 2057,
+            "y": 1047,
+            "width": 236,
+            "height": 285.28125
+          },
+          "cardFits": true,
+          "panelBounds": {
+            "x": 2045,
+            "y": 1035,
+            "width": 261,
+            "height": 335
+          },
+          "gap": 8,
+          "gapToFigure": 8,
+          "side": "left of it"
+        },
+        "shot": {
+          "file": "screens/accept-quick-panel.png",
+          "width": 718,
+          "height": 680,
+          "bytes": 163740,
+          "sha256": "945e199eb6bf0cffb4cf2cfa1e7ba6bc6a63d5f326018ed27451483a9f3ec4b6"
+        },
+        "rows": {
+          "rows": [
+            "25 分钟后",
+            "60 分钟后",
+            "90 分钟后"
+          ],
+          "snapshotTimers": {
+            "eye": {
+              "enabled": true,
+              "remainingMs": 1478716,
+              "intervalMin": 30
+            },
+            "stand": {
+              "enabled": true,
+              "remainingMs": 3578716,
+              "intervalMin": 90
+            },
+            "water": {
+              "enabled": true,
+              "remainingMs": 5376853,
+              "intervalMin": 90
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "S25",
+      "title": "面板「设置」（鼠标点击）→ 主窗口回到设置页",
+      "status": "PASS",
+      "ms": 108,
+      "detail": {
+        "view": "settings"
+      }
+    },
+    {
+      "id": "S26",
+      "title": "多屏、混合缩放：像用户那样把主窗口一步步拖到副屏 → 落在副屏上、标题栏在屏幕内、按副屏的缩放重新渲染；再拖回来，前后尺寸如实记下",
+      "status": "PASS",
+      "ms": 9234,
+      "detail": {
+        "displays": [
+          {
+            "id": 2189986786,
+            "bounds": {
+              "x": -1536,
+              "y": 0,
+              "width": 1536,
+              "height": 864
+            },
+            "workArea": {
+              "x": -1536,
+              "y": 0,
+              "width": 1536,
+              "height": 816
+            },
+            "scaleFactor": 1.25
+          },
+          {
+            "id": 825874121,
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "width": 2560,
+              "height": 1440
+            },
+            "workArea": {
+              "x": 0,
+              "y": 0,
+              "width": 2560,
+              "height": 1392
+            },
+            "scaleFactor": 1.5
+          }
+        ],
+        "secondaryWorkArea": {
+          "x": -1536,
+          "y": 0,
+          "width": 1536,
+          "height": 816
+        },
+        "start": {
+          "x": 713,
+          "y": 276,
+          "width": 1135,
+          "height": 818
+        },
+        "mainBoundsThere": {
+          "x": -1335,
+          "y": 12,
+          "width": 972,
+          "height": 704
+        },
+        "contentSize": {
+          "onPrimary": [
+            1120,
+            780
+          ],
+          "onSecondary": [
+            957,
+            667
+          ],
+          "backOnPrimary": [
+            1186,
+            841
+          ]
+        },
+        "belowWorkAreaOnSecondary": 0,
+        "captureWidth": 1197,
+        "scaleFactorThere": 1.25,
+        "shot": {
+          "file": "screens/accept-today-secondary-display.png",
+          "width": 1197,
+          "height": 834,
+          "bytes": 284222,
+          "sha256": "1817221128c70f75059b2fa2ecaf571b79524bf01d045fc001739a4cad4be76b"
+        },
+        "backOn": {
+          "id": 825874121,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 2560,
+            "height": 1440
+          },
+          "workArea": {
+            "x": 0,
+            "y": 0,
+            "width": 2560,
+            "height": 1392
+          },
+          "scaleFactor": 1.5
+        }
+      }
+    },
+    {
+      "id": "S27",
+      "title": "多屏、混合缩放：把桌宠拖到副屏 → 人物尺寸不变、穿透照常、面板贴着人物且不出副屏工作区",
+      "status": "FAIL",
+      "ms": 6882,
+      "error": "Error: WindowFromPoint on the figure did not return the pet window: {\"wsExToolWindow\":false,\"wsExTopmost\":true,\"visible\":true,\"exStyle\":\"0x200008\",\"wsExTransparent\":false,\"rect\":{\"left\":-1378,\"right\":-902,\"bottom\":912,\"top\":342},\"wsExLayered\":false,\"wsStyleDisabled\":false,\"hwnd\":15142226,\"wsExNoActivate\":false,\"hits\":[{\"y\":651,\"hitIsTarget\":false,\"x\":-896},{\"y\":289,\"hitIsTarget\":false,\"x\":-1144}]}\n    at assert (E:\\projects\\VibeHealth\\design\\vibehealth\\phase05\\acceptance-evidence\\tools\\accept.cjs:107:61)\n    at passThroughCheck (E:\\projects\\VibeHealth\\design\\vibehealth\\phase05\\acceptance-evidence\\tools\\accept.cjs:452:5)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async E:\\projects\\VibeHealth\\design\\vibehealth\\phase05\\acceptance-evidence\\tools\\accept.cjs:1186:25\n    at async step (E:\\projects\\VibeHealth\\design\\vibehealth\\phase05\\acceptance-evidence\\tools\\accept.cjs:473:20)\n    at async scenarioMain (E:\\projects\\VibeHealth\\design\\vibehealth\\phase05\\acceptance-evidence\\tools\\accept.cjs:1167:3)\n    at async run (E:\\projects\\VibeHealth\\design\\vibehealth\\phase05\\acceptance-evidence\\tools\\accept.cjs:1454:3)"
+    },
+    {
+      "id": "S28",
+      "title": "多屏「看不见的角落」探测（两处都是真实鼠标能到的地方）：先从主屏一侧、再从副屏自己的右下角，把人物拖到副屏底边以下——看人物还剩多少看得见、松手后存在哪里、托盘能不能找回来",
+      "status": "FAIL",
+      "ms": 17377,
+      "error": "Error: the figure can be dragged to where only 27.5% of it is left unobstructed (cursor {\"x\":-4,\"y\":860}, figure {\"x\":-84.80000305175781,\"y\":836.2000122070312,\"width\":117,\"height\":166}); the tray does not bring it back — see O-dead-zone and runs/lost\n    at assert (E:\\projects\\VibeHealth\\design\\vibehealth\\phase05\\acceptance-evidence\\tools\\accept.cjs:107:61)\n    at E:\\projects\\VibeHealth\\design\\vibehealth\\phase05\\acceptance-evidence\\tools\\accept.cjs:1287:5\n    at async step (E:\\projects\\VibeHealth\\design\\vibehealth\\phase05\\acceptance-evidence\\tools\\accept.cjs:473:20)\n    at async scenarioMain (E:\\projects\\VibeHealth\\design\\vibehealth\\phase05\\acceptance-evidence\\tools\\accept.cjs:1217:3)\n    at async run (E:\\projects\\VibeHealth\\design\\vibehealth\\phase05\\acceptance-evidence\\tools\\accept.cjs:1454:3)"
+    },
+    {
+      "id": "S29",
+      "title": "托盘左键单击 → 躲起来的桌宠回到桌面并落盘；它已经在桌面上时再点一次不出错",
+      "status": "PASS",
+      "ms": 1147,
+      "detail": {
+        "path": "the tray object's own \"click\" event, i.e. the handler the product registered with tray.on(\"click\"); the system-level icon click itself is not emulated",
+        "trayBounds": {
+          "x": 2246,
+          "y": 1392,
+          "width": 32,
+          "height": 48
+        },
+        "hiddenBefore": false,
+        "hiddenAfter": false,
+        "petVisibleAfter": true,
+        "positionUnchanged": true
+      }
+    }
+  ],
+  "trayPaths": [
+    {
+      "label": "打开 VibeHealth",
+      "path": "tray popup menu, UI Automation Invoke"
+    },
+    {
+      "label": "设置",
+      "path": "tray popup menu, UI Automation Invoke"
+    },
+    {
+      "label": "结束安静",
+      "path": "tray popup menu, UI Automation Invoke"
+    },
+    {
+      "label": "出来一下",
+      "path": "tray popup menu, UI Automation Invoke"
+    },
+    {
+      "label": "先躲起来",
+      "path": "menu item click() (fallback)"
+    },
+    {
+      "label": "出来一下",
+      "path": "tray popup menu, UI Automation Invoke"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screens/accept-plan.png",
+      "width": 1680,
+      "height": 1170,
+      "bytes": 257522,
+      "sha256": "b4319528f1bc341a6eb1bcd2761b90256838d0bd513bbbee5f5c655823f4c1dc"
+    },
+    {
+      "file": "screens/accept-evidence.png",
+      "width": 1680,
+      "height": 1170,
+      "bytes": 291661,
+      "sha256": "c3f80260657e9de54b3f6a53f38e7a414c66b85dc74fe628598618bad0c21ff8"
+    },
+    {
+      "file": "screens/accept-settings.png",
+      "width": 1680,
+      "height": 1170,
+      "bytes": 122806,
+      "sha256": "848638d2eb179741b05b54fd9535718652c9082a41410990a944103e0297c47a"
+    },
+    {
+      "file": "screens/accept-today.png",
+      "width": 1680,
+      "height": 1170,
+      "bytes": 311575,
+      "sha256": "eae13e96bd3866e141a26faec09931f3c9d8fc644a605b3bfe7f227daff40308"
+    },
+    {
+      "file": "screens/accept-quick-panel-bubble.png",
+      "width": 894,
+      "height": 624,
+      "bytes": 199635,
+      "sha256": "4093eacf1dcd92d09802359dd3f08428df29ec5ea21a8827ea2594b3482f6b3f"
+    },
+    {
+      "file": "screens/accept-quick-panel.png",
+      "width": 718,
+      "height": 680,
+      "bytes": 163740,
+      "sha256": "945e199eb6bf0cffb4cf2cfa1e7ba6bc6a63d5f326018ed27451483a9f3ec4b6"
+    },
+    {
+      "file": "screens/accept-today-secondary-display.png",
+      "width": 1197,
+      "height": 834,
+      "bytes": 284222,
+      "sha256": "1817221128c70f75059b2fa2ecaf571b79524bf01d045fc001739a4cad4be76b"
+    },
+    {
+      "file": "screens/accept-multi-display-map.svg",
+      "kind": "geometric diagram drawn from measured rectangles in DIP; not a screenshot"
+    }
+  ],
+  "observations": [
+    {
+      "id": "O-tray-icon",
+      "text": "UI Automation 在任务栏与托盘溢出区按名称「VibeHealth」查找托盘图标：{\"name\":\"VibeHealth\",\"found\":[]}（Windows 通常把新图标收进溢出区，或不把它暴露给 UI Automation；找不到不等于托盘没建）。"
+    },
+    {
+      "id": "O-pet-size-drift",
+      "text": "拖动一次之后，桌宠窗口从 300×360 变成 308×372 DIP（它建成时是 resizable:false 的 300×360），这个尺寸随位置一起写进了 state.json。HEAD 上的旧版应用用同一个诊断（D05）跑出同样的结果，见 runs/diagnostics：存量行为，不是本阶段引入的。界面看不出来，多出来的是透明区域；下次启动时产品会因为「存档里的宽高和窗口对不上」把位置换算一下。"
+    },
+    {
+      "id": "O-main-window-size-drift",
+      "text": "主窗口的内容区尺寸在两块缩放不同的屏幕之间没有保持：主屏（1.5×）上 1120×780 → 拖到副屏（1.25×）后 957×667 → 再拖回主屏后 1186×841（DIP）。产品代码不处理 DPI 变化。需要用真实鼠标确认这是否只在夹具的逐步移动下出现（诊断 D06 里一步跳过去会缩成 932×648）。"
+    },
+    {
+      "id": "O-dead-zone",
+      "text": "探测一（从主屏一侧放手）：光标停在 {\"x\":6,\"y\":924}，人物落在屏幕范围里的部分占 63.1%，其中没被任务栏挡住的占 46.3%。探测二（从副屏右下角放手）：光标停在 {\"x\":-4,\"y\":860}，人物可见外框 {\"x\":-84.80000305175781,\"y\":836.2000122070312,\"width\":117,\"height\":166}，落在屏幕范围里的部分占 39.7%，没被任务栏挡住的占 27.5%——人物看不见了。松手后存进 state.json 的位置是 {\"x\":-297,\"y\":559,\"width\":387,\"height\":447}；托盘「先躲起来」再「出来一下」之后窗口还停在原处，没有被拉回屏幕。带着这个位置重启的结果见 runs/lost。"
+    }
+  ],
+  "requestCount": 21,
+  "seed": {
+    "settings": {
+      "eyeEnabled": true,
+      "eyeIntervalMin": 45,
+      "restSec": 30,
+      "postponeMin": 10,
+      "standEnabled": true,
+      "standIntervalMin": 90,
+      "waterEnabled": true,
+      "waterIntervalMin": 90,
+      "bedtimeEnabled": true,
+      "bedtime": "22:15",
+      "sound": false,
+      "openAtLogin": false
+    },
+    "runtime": {
+      "quiet": false,
+      "hidden": false,
+      "phase": "idle",
+      "promptKind": null,
+      "preview": false,
+      "afterglow": null,
+      "afterglowMs": 0,
+      "restRemainingMs": 0,
+      "eyeRemainingMs": 1520000,
+      "standRemainingMs": 3620000,
+      "waterRemainingMs": 5360000,
+      "bedtimeDismissedKey": null,
+      "welcomed": true,
+      "position": null
+    }
+  },
+  "finalState": {
+    "settings": {
+      "eyeEnabled": true,
+      "eyeIntervalMin": 30,
+      "restSec": 30,
+      "postponeMin": 10,
+      "standEnabled": true,
+      "standIntervalMin": 90,
+      "waterEnabled": true,
+      "waterIntervalMin": 90,
+      "bedtimeEnabled": true,
+      "bedtime": "10:30",
+      "sound": false,
+      "openAtLogin": false
+    },
+    "runtime": {
+      "quiet": false,
+      "hidden": false,
+      "phase": "idle",
+      "promptKind": null,
+      "preview": false,
+      "afterglow": null,
+      "afterglowMs": 0,
+      "restRemainingMs": 0,
+      "eyeRemainingMs": 1445457,
+      "standRemainingMs": 3545457,
+      "waterRemainingMs": 5343594,
+      "bedtimeDismissedKey": null,
+      "welcomed": true,
+      "position": {
+        "x": 2248,
+        "y": 1024,
+        "width": 402,
+        "height": 462
+      }
+    }
+  }
+}

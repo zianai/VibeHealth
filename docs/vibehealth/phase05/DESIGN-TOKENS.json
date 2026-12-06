@@ -1,0 +1,258 @@
+{
+  "schema_version": 2,
+  "revision": "0.2",
+  "status": "candidate_pending_human_approval",
+  "task_ref": "work/active/T-012-desktop-experience/task.yaml",
+  "origin": {
+    "path": "docs/vibehealth/phase05/package/docs/vibehealth/phase05/DESIGN-TOKENS.json",
+    "sha256": "4a8de07f100269238993a96356454217bdfaf74e83e51115e3a50427a921008b",
+    "note": "数值全部沿用交付包的 0.1 版，一处未改。本版新增的是审计结果（audit）和待定的修订建议（proposed_revisions）；后者一条都没有被采纳。"
+  },
+  "brand": {
+    "name": "VibeHealth",
+    "tagline_candidate": "Stay in flow. Stay well.",
+    "direction": "Quiet Atelier / 安静的工作室",
+    "mark": "existing geometric whale-tail mark",
+    "note": "口号和英文小标是否保留未定（OPEN-DECISIONS D14）；正式品牌检索与商标未定（DECISIONS PD-08）。"
+  },
+  "colors": {
+    "porcelain": {
+      "value": "#F4F2EE",
+      "role": "main window background",
+      "status": "proposed",
+      "css_var": "--porcelain",
+      "prototype_var": "--paper",
+      "use": "background"
+    },
+    "surface": {
+      "value": "#FFFEFB",
+      "role": "cards and dialogs",
+      "status": "proposed",
+      "css_var": "--surface",
+      "prototype_var": "--surface",
+      "use": "background"
+    },
+    "apron": {
+      "value": "#FDF8EF",
+      "role": "existing character-derived warm white",
+      "status": "existing",
+      "css_var": "--apron",
+      "prototype_var": "--apron",
+      "use": "background; text on dress_deep only",
+      "contrast": { "on_dress": 7.42, "on_dress_deep": 9.56 }
+    },
+    "apron_deep": {
+      "value": "#F4EDDE",
+      "role": "existing character-derived shade",
+      "status": "existing",
+      "css_var": "--apron-deep",
+      "prototype_var": "--apron-deep",
+      "use": "background"
+    },
+    "dress": {
+      "value": "#3D517E",
+      "role": "existing character navy",
+      "status": "existing",
+      "css_var": "--dress",
+      "prototype_var": "--navy",
+      "use": "text on light surfaces; background for apron or white text",
+      "contrast": { "on_surface": 7.78, "on_porcelain": 7.02, "on_apron": 7.42, "on_mist_blue": 6.69 }
+    },
+    "dress_deep": {
+      "value": "#31406B",
+      "role": "existing deep navy",
+      "status": "existing",
+      "css_var": "--dress-deep",
+      "prototype_var": "--navy-deep",
+      "use": "text on light surfaces; background for apron or white text",
+      "contrast": { "on_surface": 10.03, "on_porcelain": 9.05, "on_apron": 9.56, "on_mist_blue": 8.62 }
+    },
+    "ink": {
+      "value": "#2E3752",
+      "role": "existing primary text",
+      "status": "existing",
+      "css_var": "--ink",
+      "prototype_var": "--ink",
+      "use": "primary text",
+      "contrast": { "on_surface": 11.67, "on_porcelain": 10.53, "on_apron": 11.12, "on_mist_blue": 10.03 }
+    },
+    "gold": {
+      "value": "#B9903F",
+      "role": "existing accent; use sparingly",
+      "status": "existing",
+      "css_var": "--gold",
+      "prototype_var": "--gold",
+      "use": "decorative lines and small shapes only; never text",
+      "contrast": { "on_surface": 2.92, "on_porcelain": 2.64, "on_apron": 2.79, "on_mist_blue": 2.51, "on_dress": 2.66, "on_dress_deep": 3.43 }
+    },
+    "mist_blue": {
+      "value": "#E9EDF5",
+      "role": "quiet selected surface",
+      "status": "proposed",
+      "css_var": "--mist",
+      "prototype_var": "--mist",
+      "use": "background"
+    },
+    "sage": {
+      "value": "#81998F",
+      "role": "subtle positive/neutral accent; not a clinical status",
+      "status": "proposed",
+      "css_var": "--sage",
+      "prototype_var": "--sage",
+      "use": "decorative only; never text",
+      "contrast": { "on_surface": 3.02, "on_porcelain": 2.73, "on_apron": 2.88, "on_mist_blue": 2.60, "on_dress_deep": 3.32 }
+    },
+    "line": {
+      "value": "#E5E3DE",
+      "role": "borders and dividers",
+      "status": "proposed",
+      "css_var": "--line",
+      "prototype_var": "--line",
+      "use": "decorative dividers only; too faint to be the only boundary of a control",
+      "contrast": { "on_surface": 1.27, "on_porcelain": 1.15, "on_apron": 1.21, "on_mist_blue": 1.09 }
+    },
+    "muted": {
+      "value": "#7A8190",
+      "role": "secondary text",
+      "status": "proposed",
+      "css_var": "--muted",
+      "prototype_var": "--muted",
+      "use": "FAILS WCAG AA for text on every light surface",
+      "contrast": { "on_surface": 3.88, "on_porcelain": 3.50, "on_apron": 3.70, "on_mist_blue": 3.33, "on_dress_deep": 2.59 }
+    },
+    "warning": {
+      "value": "#B9813D",
+      "role": "attention without alarm",
+      "status": "proposed",
+      "css_var": "--warning",
+      "prototype_var": "--warning",
+      "use": "decorative only; never text",
+      "contrast": { "on_surface": 3.32, "on_porcelain": 3.00, "on_apron": 3.17, "on_mist_blue": 2.85, "on_dress_deep": 3.02 }
+    },
+    "danger": {
+      "value": "#A85E58",
+      "role": "destructive/error only",
+      "status": "proposed",
+      "css_var": "--danger",
+      "prototype_var": "--danger",
+      "use": "text on surface with margin (4.72); exactly at the threshold on apron (4.50); fails on porcelain (4.26) and mist_blue (4.06)",
+      "contrast": { "on_surface": 4.72, "on_porcelain": 4.26, "on_apron": 4.5, "on_mist_blue": 4.06, "on_dress_deep": 2.12 }
+    }
+  },
+  "typography": {
+    "ui": "system sans; Segoe UI / Microsoft YaHei / DengXian fallbacks on Windows; system UI / Noto Sans CJK elsewhere",
+    "companion_voice": "existing LXGW WenKai Medium subset only; verify glyph manifest before adding copy",
+    "numeric": "tabular numerals",
+    "minimum_body_px": 13,
+    "body_line_height": 1.55,
+    "audit": {
+      "prototype_ui_stack": "\"Noto Sans CJK SC\",\"Microsoft YaHei\",Segoe UI,sans-serif",
+      "prototype_companion_font": "sans-serif (LXGW WenKai is not used by the prototype bubble)",
+      "fonts_on_render_machine": {
+        "Noto Sans CJK SC": false,
+        "Microsoft YaHei": true,
+        "Segoe UI": true,
+        "DengXian": true,
+        "KaiTi": true,
+        "LXGW WenKai": "false on the system; shipped in the app as a web font subset"
+      },
+      "existing_pet_css_ui_stack": "\"DengXian\",\"等线\",\"Segoe UI\",\"Microsoft YaHei\",sans-serif",
+      "font_size_declarations_in_prototype": {
+        "7px": 1, "8px": 18, "9px": 21, "10px": 14, "11px": 6, "12px": 6,
+        "13px": 4, "14px": 2, "16px": 2, "17px": 2, "18px": 6, "20px": 1, "21px": 1, "22px": 3, "24px": 1, "42px": 1,
+        "total": 89, "below_13px": 66
+      },
+      "text_runs_measured": { "total": 270, "below_13px": 179, "below_wcag_aa": 153 }
+    }
+  },
+  "spacing_px": [4, 8, 12, 16, 20, 24, 32, 40, 48],
+  "radii_px": {
+    "small": 8,
+    "medium": 12,
+    "large": 18,
+    "window": 22,
+    "pill": 999,
+    "audit": "17 distinct values in the prototype: 50% (12x), 9px (4x), 999px (4x), 99px (4x), 17px (3x), 14/12/11/8px (2x each), 24/13/10/20/15/16px (1x each) and two asymmetric corner sets. Only 8px, 12px and 999px match token values; 18px appears only inside an asymmetric set; 22px is never used"
+  },
+  "shadows": {
+    "card": "0 6px 20px rgba(35,45,70,.06)",
+    "window": "0 24px 64px rgba(30,38,58,.16)",
+    "audit": "the prototype stylesheet has 12 shadow declarations (10 literal, 2 via variables); both variables differ from these values (window 0 24px 70px rgba(30,38,58,.18), card 0 10px 30px rgba(35,45,70,.07))"
+  },
+  "motion": {
+    "ui_transition_ms": [120, 180],
+    "pet_animation": "reuse existing sprite sheets",
+    "respect_prefers_reduced_motion": true,
+    "no_attention_grabbing_loop": true,
+    "audit": "the prototype stylesheet has no prefers-reduced-motion rule; the switch transition is 0.18s"
+  },
+  "layout": {
+    "main_window_candidate": { "width": 1120, "height": 780, "min_width": 920, "min_height": 640 },
+    "sidebar_width": 216,
+    "pet_window_existing": { "width": 300, "height": 360 },
+    "quick_panel_existing": { "width": 260, "height": 334 },
+    "audit": "the prototype main window is a fixed 1120px plus 28px side margins, so it overflows horizontally below a 1176px viewport; 920x640 was not tested"
+  },
+  "rules": [
+    "no_health_score",
+    "no_streaks_or_leaderboards",
+    "no_medical_numbers_before_review",
+    "never equate keyboard/mouse activity with sitting or gaze",
+    "unknown stays unknown"
+  ],
+  "audit": {
+    "method": "PROTOTYPE-TEST-REPORT.md sections 5 to 8; contrast by WCAG relative luminance against composited backgrounds",
+    "verdict": "the direction of the palette holds (character colours unchanged, ink and navy pass AA with wide margin) but four tokens cannot carry text, and the prototype does not implement the token file it ships with",
+    "colour_literals_in_prototype_css": { "distinct": 156, "equal_to_a_token_value": 14, "not_in_tokens": 142 }
+  },
+  "proposed_revisions": [
+    {
+      "id": "P1",
+      "decision": "D16",
+      "target": "typography type scale",
+      "current": "7px to 24px; 66 declarations below the 13px minimum the tokens themselves set",
+      "proposed": "13 / 14 / 16 / 20 / 24 (and 42 for the settings title); nothing below 13px",
+      "status": "pending_human_decision"
+    },
+    {
+      "id": "P2",
+      "decision": "D17",
+      "target": "colors.muted / warning / danger / sage used as text",
+      "current": "muted 3.33-3.88, warning <= 3.32, danger passes only on surface and exactly on apron, sage <= 3.32",
+      "proposed": "either restrict these four to non-text use, or add darker text variants. Illustrative values computed to pass AA on surface, porcelain, apron and mist_blue: muted #626A7A (4.63-5.39), warning #8A5E28 (4.82-5.61), danger #9A4F49 (4.99-5.80), sage #4F665C (5.28-6.15). None of these has been looked at on screen",
+      "status": "pending_human_decision"
+    },
+    {
+      "id": "P3",
+      "decision": "D04",
+      "target": "typography.ui",
+      "current": "prototype puts Noto Sans CJK SC first; the token text puts Segoe UI / Microsoft YaHei / DengXian first; the existing pet.css puts DengXian first",
+      "proposed": "one stack that starts with fonts shipped with Windows and matches between the token text and the CSS",
+      "status": "pending_human_decision"
+    },
+    {
+      "id": "P4",
+      "decision": "D23",
+      "target": "naming",
+      "current": "three sets of names: token keys (dress, porcelain), prototype variables (--navy, --paper), existing pet.css (--dress, --apron)",
+      "proposed": "keep the six pet.css names as the canonical CSS variables and add --porcelain, --surface, --mist, --sage, --line, --muted, --warning, --danger; every window reads the same token block",
+      "status": "pending_human_decision"
+    },
+    {
+      "id": "P5",
+      "decision": "D08",
+      "target": "radii and shadows",
+      "current": "a dozen radii and 12 literal shadows in the prototype",
+      "proposed": "converge on the token radii (8 / 12 / 18 / 22 / 999) and the two token shadows",
+      "status": "pending_human_decision"
+    },
+    {
+      "id": "P6",
+      "decision": "D06",
+      "target": "typography.companion_voice",
+      "current": "the token keeps LXGW WenKai for the companion voice, but the prototype bubble is sans-serif",
+      "proposed": "decide whether the bubble keeps the shipped WenKai subset (then the prototype is wrong) or moves to the UI font (then the token and the font subset are no longer needed for the bubble)",
+      "status": "pending_human_decision"
+    }
+  ]
+}

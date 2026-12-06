@@ -1,0 +1,1 @@
+"refused: Error invoking remote method 'app:quit': Error: app:quit 不接受来自 pet 的调用"

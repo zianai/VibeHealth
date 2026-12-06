@@ -1,0 +1,60 @@
+{
+  "package": "VibeHealth-MVP-Release-Windows",
+  "files": [
+    {
+      "path": ".github/workflows/draft-release.yml",
+      "bytes": 2458,
+      "sha256": "bd7e8ae71cd7343831b4df1d0607da8bf219e53c4f30998afc5f2cc32307fcc0"
+    },
+    {
+      "path": ".github/workflows/windows-ci.yml",
+      "bytes": 810,
+      "sha256": "87b5b0d40ce0ab8f31ae449c5ab78752457ad8b0953c21beceb6e260899000d1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2792,
+      "sha256": "c29f535d037641abcff5792cc5917f8b74169fc9e3cde7e66ffa35491a97ad4b"
+    },
+    {
+      "path": "docs/01-RELEASE-PLAN.md",
+      "bytes": 4182,
+      "sha256": "97d734e0fcb8c4bd1a487064b9478b7d775fdd8859ae52231f9159196a0cd614"
+    },
+    {
+      "path": "docs/02-TASK-BREAKDOWN.md",
+      "bytes": 4595,
+      "sha256": "f30b64c1fc946547ebd45d645c820b74457943367aadd0cc54dabd687856f96a"
+    },
+    {
+      "path": "docs/03-WINDOWS-PACKAGING.md",
+      "bytes": 4796,
+      "sha256": "0099aa1a1eb492fb1ac7579700db15cfecd88717d6784899da5076060419e7c7"
+    },
+    {
+      "path": "docs/04-GITHUB-ACTIONS.md",
+      "bytes": 2307,
+      "sha256": "645cdc6116e43e2e44366337ea325953e46d0c286b098aee1363051c83e2420b"
+    },
+    {
+      "path": "docs/05-WINDOWS-QA.md",
+      "bytes": 3831,
+      "sha256": "f5a265fd2db6e6336fa1a3a1ad6eed3408c3ef1216cf2bf3e4a096db4de4f284"
+    },
+    {
+      "path": "docs/06-LEGAL-PRIVACY-AND-RELEASE-GATES.md",
+      "bytes": 2913,
+      "sha256": "9a4f67b08a0ec003b5253e8b6261f1f5b9f8fab4c7665918829ca717cd7f2dcb"
+    },
+    {
+      "path": "docs/07-RELEASE-NOTES-TEMPLATE.md",
+      "bytes": 1561,
+      "sha256": "9965f2641ab1b61ede5f4e1dfd1f5ce91b38526b2c387e6b1633d3f9e60ee2cf"
+    },
+    {
+      "path": "docs/08-CODEX-PROMPT.md",
+      "bytes": 5404,
+      "sha256": "7f308cfe75f8187c870239503d8a2efcdad37d64db862ee5a193d6f966e1199d"
+    }
+  ]
+}

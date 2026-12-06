@@ -1,0 +1,27 @@
+{
+  "settings": {
+    "eyeEnabled": true,
+    "eyeIntervalMin": 999,
+    "restSec": 2,
+    "postponeMin": "7",
+    "standEnabled": false,
+    "standIntervalMin": 60,
+    "waterEnabled": false,
+    "waterIntervalMin": 45,
+    "bedtimeEnabled": true,
+    "bedtime": "9:30",
+    "sound": 1,
+    "openAtLogin": false,
+    "futureKey": true
+  },
+  "runtime": {
+    "quiet": 0,
+    "hidden": false,
+    "phase": "zzz",
+    "eyeRemainingMs": "abc",
+    "welcomed": 1,
+    "position": { "x": 400, "y": 300 },
+    "futureRuntime": "kept out"
+  },
+  "leftover": { "note": "a top-level key from some other version" }
+}

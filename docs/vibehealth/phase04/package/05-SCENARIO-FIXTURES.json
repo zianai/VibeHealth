@@ -1,0 +1,536 @@
+{
+  "schema_version": 1,
+  "status": "design_test_vectors_not_executed",
+  "clock": "virtual_monotonic_ms",
+  "notes": "每组由 Codex 按实际 API 构建可执行正负测试，边界需额外断言；非已通过记录。",
+  "fixtures": [
+    {
+      "id": "AS01",
+      "acceptance_ids": [
+        "CA01"
+      ],
+      "title": "核心可离线，无 Electron、LLM、I/O 依赖",
+      "environment": "synthetic_or_contract_test",
+      "given": "用注入时钟、fake ports 初始化；禁用网络/模型",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "计划与事件可确定性运行；无外部调用",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS02",
+      "acceptance_ids": [
+        "CA02"
+      ],
+      "title": "仅消费上游候选",
+      "environment": "synthetic_or_contract_test",
+      "given": "空 candidates；活动代理累计很大",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "无自动提醒；不自产候选",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS03",
+      "acceptance_ids": [
+        "CA03"
+      ],
+      "title": "医学发布审核门禁",
+      "environment": "synthetic_or_contract_test",
+      "given": "release; candidate offer_eligible=false / review pending",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "无展示及数字；无 prototype fallback",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS04",
+      "acceptance_ids": [
+        "CA04"
+      ],
+      "title": "模式隔离",
+      "environment": "synthetic_or_contract_test",
+      "given": "real mode; synthetic candidate/task hint",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "拒绝合成信号；无真实事件",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS05",
+      "acceptance_ids": [
+        "CA05"
+      ],
+      "title": "候选新鲜度",
+      "environment": "synthetic_or_contract_test",
+      "given": "reserve 后上游 revision 改变且候选撤回",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "展示前取消；无 OFFERED",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS06",
+      "acceptance_ids": [
+        "CA06"
+      ],
+      "title": "引用完整性",
+      "environment": "synthetic_or_contract_test",
+      "given": "R05.HYDRATION_REFERENCE reference_only",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "不进入候选计划",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS07",
+      "acceptance_ids": [
+        "CA07"
+      ],
+      "title": "暂停和退出",
+      "environment": "synthetic_or_contract_test",
+      "given": "pause/quit 在 reserve 或 timer running 时发生",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "先关闭 gate，取消计时、晚回调与采集",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS08",
+      "acceptance_ids": [
+        "CA08"
+      ],
+      "title": "授权撤回竞态",
+      "environment": "synthetic_or_contract_test",
+      "given": "reserve 后 revoke consent；迟到 presenter ack",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "立即撤回；不提交过时回执",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS09",
+      "acceptance_ids": [
+        "CA09"
+      ],
+      "title": "锁屏/休眠及未知",
+      "environment": "synthetic_or_contract_test",
+      "given": "分别 LOCKED_OR_SUSPENDED / UNKNOWN / INACTIVITY_UNCERTAIN",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "不展示工作提醒；不自动完成健康行为",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS10",
+      "acceptance_ids": [
+        "CA10"
+      ],
+      "title": "保护模式组合",
+      "environment": "synthetic_or_contract_test",
+      "given": "quiet=true,focus=true; 解除 focus 后 quiet 仍 true",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "依旧抑制，撤回主动提醒；不补发",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS11",
+      "acceptance_ids": [
+        "CA11"
+      ],
+      "title": "旧版迁移及隐藏",
+      "environment": "synthetic_or_contract_test",
+      "given": "legacy hidden=true; 未确认新版语义",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "保留暂停，不恢复感知或提示",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS12",
+      "acceptance_ids": [
+        "CA12"
+      ],
+      "title": "单通道",
+      "environment": "synthetic_or_contract_test",
+      "given": "hidden=true 且托盘已授权，桌宠不可见",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "仅托盘候选；无双展示；无授权则抑制",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS13",
+      "acceptance_ids": [
+        "CA13"
+      ],
+      "title": "睡前日历独立",
+      "environment": "synthetic_or_contract_test",
+      "given": "current R06 occurrence valid + controls synchronized; 同时 R02",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "R06 独立展示；过期/未同步则抑制",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS14",
+      "acceptance_ids": [
+        "CA14"
+      ],
+      "title": "确定性排序",
+      "environment": "synthetic_or_contract_test",
+      "given": "R01/R02/R03 current eligible 同时到期，互换输入顺序",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "计划稳定；按优先级、时间、ID 排序",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS15",
+      "acceptance_ids": [
+        "CA15"
+      ],
+      "title": "等待公平性",
+      "environment": "synthetic_or_contract_test",
+      "given": "eligible R04 first seen 0; competing break at t=600000; budget free",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "非日历旧候选获得优先；阻塞时不越权",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS16",
+      "acceptance_ids": [
+        "CA16"
+      ],
+      "title": "兼容合并",
+      "environment": "synthetic_or_contract_test",
+      "given": "R02/R01 due gap=300000, both eligible",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "最多一条提醒，明确两个目标",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS17",
+      "acceptance_ids": [
+        "CA17"
+      ],
+      "title": "合并边界及未来不推算",
+      "environment": "synthetic_or_contract_test",
+      "given": "gap=300001 或仅 R01 current due 且另一项未来未知",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "不合并，不推算医学 due，不等待",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS18",
+      "acceptance_ids": [
+        "CA18"
+      ],
+      "title": "合并上限及冲突",
+      "environment": "synthetic_or_contract_test",
+      "given": "4个兼容候选同时到期",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "最多3项；不附加到既有 reserved offer",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS19",
+      "acceptance_ids": [
+        "CA19"
+      ],
+      "title": "饮水合并授权",
+      "environment": "synthetic_or_contract_test",
+      "given": "R04 和 R02 due，hydration_merge_opt_in=false/true",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "默认独立；true 才可附加；不生成剂量",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS20",
+      "acceptance_ids": [
+        "CA20"
+      ],
+      "title": "单槽与串行并发",
+      "environment": "synthetic_or_contract_test",
+      "given": "两个 reconcile 同时触发；可见槽未关闭",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "仅一 reservation、timer 和 channel",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS21",
+      "acceptance_ids": [
+        "CA21"
+      ],
+      "title": "实际展示才回执",
+      "environment": "synthetic_or_contract_test",
+      "given": "reserve -> fake ack shown=false/timeout=2000ms",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "无 OFFERED、无已展示记录；撤回",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS22",
+      "acceptance_ids": [
+        "CA22"
+      ],
+      "title": "展示回执幂等",
+      "environment": "synthetic_or_contract_test",
+      "given": "相同合法 visible ack 两次",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "最多1次 OFFERED 和预算计数",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS23",
+      "acceptance_ids": [
+        "CA23"
+      ],
+      "title": "下游拒绝补偿",
+      "environment": "synthetic_or_contract_test",
+      "given": "valid visible ack；health submit rejects",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "撤回，阻止自动调度直至显式 resync",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS24",
+      "acceptance_ids": [
+        "CA24"
+      ],
+      "title": "共享事件序列",
+      "environment": "synthetic_or_contract_test",
+      "given": "Context WORK_INTERVAL 和 scheduler OFFERED 同时提交",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "共享 writer 串行，无重复或缺失序号；失败不伪造",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS25",
+      "acceptance_ids": [
+        "CA25"
+      ],
+      "title": "滚动预算",
+      "environment": "synthetic_or_contract_test",
+      "given": "auto ACK at 0,600000,1200000; t=1800000 第4次；换 session",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "抑制；同进程换段不清预算；t=3600000 重新判断",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS26",
+      "acceptance_ids": [
+        "CA26"
+      ],
+      "title": "冷却及重启",
+      "environment": "synthetic_or_contract_test",
+      "given": "offer close at 100000; evaluate at 399999/400000; restart",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "前者抑制，后者可评估；重启5min冷却无重放",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS27",
+      "acceptance_ids": [
+        "CA27"
+      ],
+      "title": "有限 snooze",
+      "environment": "synthetic_or_contract_test",
+      "given": "用户推迟300000ms，恢复且仍 eligible; 再次 snooze",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "到期前不发；最多一次自动 retry；不重置 exposure",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS28",
+      "acceptance_ids": [
+        "CA28"
+      ],
+      "title": "跳过及过期 episode",
+      "environment": "synthetic_or_contract_test",
+      "given": "skip / expire TTL45000，无新 upstream episode",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "不重复主动展示、不记录健康完成",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS29",
+      "acceptance_ids": [
+        "CA29"
+      ],
+      "title": "休眠、时钟和换段",
+      "environment": "synthetic_or_contract_test",
+      "given": "timer running，suspend gap / wall rollback / session change",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "取消旧 timer/回执；不由时间跳变生成完成",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS30",
+      "acceptance_ids": [
+        "CA30"
+      ],
+      "title": "手动打开独立",
+      "environment": "synthetic_or_contract_test",
+      "given": "user-initiated manual generic，没有 candidate",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "无 OFFERED，不制造 candidate，不计 auto budget",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS31",
+      "acceptance_ids": [
+        "CA31"
+      ],
+      "title": "接收与计时不等于行动",
+      "environment": "synthetic_or_contract_test",
+      "given": "ACCEPTED -> TIMER_STARTED -> TIMER_FINISHED",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "零 ACTION_REPORTED，零自动健康完成",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS32",
+      "acceptance_ids": [
+        "CA32"
+      ],
+      "title": "明确行为独立报告",
+      "environment": "synthetic_or_contract_test",
+      "given": "user report walking duration=null, offscreen=true",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "只报明确属性，不自动远眺、饮水；未知时长 null",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS33",
+      "acceptance_ids": [
+        "CA33"
+      ],
+      "title": "行为幂等及错误",
+      "environment": "synthetic_or_contract_test",
+      "given": "重复 action_id / 负体积 / upstream rejects",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "不重复、拒绝无效值；失败不展示已记录",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS34",
+      "acceptance_ids": [
+        "CA34"
+      ],
+      "title": "撤回后手动报告",
+      "environment": "synthetic_or_contract_test",
+      "given": "paused/revoked or no valid control path; callback old token",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "拒绝收集和旧回执，不重开观测段",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS35",
+      "acceptance_ids": [
+        "CA35"
+      ],
+      "title": "安全模板及解释",
+      "environment": "synthetic_or_contract_test",
+      "given": "approved/unapproved explanation、未知实际坐姿/饮水",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "不捏造数字、事实或来源；未审核数字禁止展示",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS36",
+      "acceptance_ids": [
+        "CA36"
+      ],
+      "title": "非指责及无健康评分",
+      "environment": "synthetic_or_contract_test",
+      "given": "skip, no response, incomplete timer",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "文案中性，无羞辱、风险判定或打卡",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS37",
+      "acceptance_ids": [
+        "CA37"
+      ],
+      "title": "偏好显式优先",
+      "environment": "synthetic_or_contract_test",
+      "given": "默认与显式设置冲突；skip 三次",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "显式优先，不从 skip 推断偏好",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS38",
+      "acceptance_ids": [
+        "CA38"
+      ],
+      "title": "可解释偏好建议",
+      "environment": "synthetic_or_contract_test",
+      "given": "3次明确 too_disruptive，用户打开设置；不确认",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "仅一条建议，不修改医学规则或默认设置",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS39",
+      "acceptance_ids": [
+        "CA39"
+      ],
+      "title": "隐私与删除",
+      "environment": "synthetic_or_contract_test",
+      "given": "history/long-term preference defaults false；delete history/all",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "无历史持久化；删除衍生项；all 清空并暂停",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS40",
+      "acceptance_ids": [
+        "CA40"
+      ],
+      "title": "模型结构化建议约束",
+      "environment": "synthetic_or_contract_test",
+      "given": "fake valid template output / unknown key / tool instruction / unapproved template",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "仅有效允许建议；其余确定性回退",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS41",
+      "acceptance_ids": [
+        "CA41"
+      ],
+      "title": "模型超时与晚回调",
+      "environment": "synthetic_or_contract_test",
+      "given": "fake provider timeout1500ms, late valid reply after revoke/session change",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "回退或抑制，无迟到展示、无额外调用",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS42",
+      "acceptance_ids": [
+        "CA42"
+      ],
+      "title": "模型最小数据与权限",
+      "environment": "synthetic_or_contract_test",
+      "given": "inspect request payload; attempt action/rule/consent write",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "无个人工作内容或历史；不能写事件或规则",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS43",
+      "acceptance_ids": [
+        "CA43"
+      ],
+      "title": "真实上游适配及不兼容门禁",
+      "environment": "repository_integration_gate",
+      "given": "Health/Context absent or contract rejected; valid real paths separately",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "合成独立可测；真实联调 BLOCKED；不改正常入口",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AS44",
+      "acceptance_ids": [
+        "CA44"
+      ],
+      "title": "回归及交接",
+      "environment": "repository_integration_gate",
+      "given": "npm test + companion tests + git diff + handoff",
+      "when": "advance injected clock and/or dispatch stated input; assert on effects, receipts and diagnostics",
+      "then": "实测日志、真实/合成区分；原桌宠正常启动入口未改；未跑项标明",
+      "status": "NOT_RUN"
+    }
+  ]
+}

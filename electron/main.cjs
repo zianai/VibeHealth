@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Tray, Menu, ipcMain, screen, nativeImage } = require('electron')
+const { app, BrowserWindow, Tray, Menu, ipcMain, screen, session, nativeImage } = require('electron')
 const fs = require('fs')
 const os = require('os')
 const path = require('path')
@@ -6,37 +6,64 @@ const scheduler = require('../src/scheduler.cjs')
 const { POSES } = require('../src/sprite.js')
 const figure = require('./figure.cjs')
 const { trayPng } = require('./icon.cjs')
+const { buildSnapshot } = require('../app/snapshot.cjs')
+const { evidenceIndex } = require('../app/evidence-index.cjs')
+const { CHANNELS: APP_CHANNELS, checkCall: checkAppCall, senderRole } = require('../app/ipc-policy.cjs')
+const { checkCall: checkPetCall } = require('./ipc-policy.cjs')
+const { adoptLegacyState, readState, writeState } = require('./state-store.cjs')
+const { parseRoute } = require('../app/routes.cjs')
 
 const PET_WIDTH = 300
 const PET_HEIGHT = 360
 const PANEL_WIDTH = 260
 const PANEL_HEIGHT = 334
+const APP_WIDTH = 1120
+const APP_HEIGHT = 780
+const APP_MIN_WIDTH = 920
+const APP_MIN_HEIGHT = 640
 
 const root = path.join(__dirname, '..')
+const packaged = app.isPackaged
 const selftest = process.argv.includes('--selftest')
 const shot = process.argv.includes('--shot')
+const shotApp = process.argv.includes('--shot-app')
+// 装好的应用里没有取证要用的设计稿，源码目录也是只读的：这两个模式只在开发目录下有意义
+if (packaged && (shot || shotApp)) {
+  console.error('--shot and --shot-app are development-only modes; they are not available in the installed app')
+  process.exit(2)
+}
+// 自检与截图的产物（preview-*.png、selftest-result.json）写在源码根目录；
+// 装好的应用里那个位置是只读的 app.asar，改写到临时目录
+const artifacts = packaged ? path.join(os.tmpdir(), 'vibehealth-selftest') : root
+// 回滚与诊断的退路：设了它，主窗口整个入口停用，「设置」直接开旧设置窗口
+const legacyUi = process.argv.includes('--legacy-ui') || process.env.VIBEHEALTH_LEGACY_UI === '1'
 const preload = path.join(__dirname, 'preload.cjs')
+const appPreload = path.join(__dirname, 'app-preload.cjs')
 
-if (selftest || shot) {
-  app.setPath('userData', path.join(os.tmpdir(), selftest ? 'vibehealth-selftest' : 'vibehealth-shot'))
+// 取证时可以强制设备缩放（--shot-app --scale=1 / 1.25 / 1.5），得在 app 就绪之前定下
+const scaleArg = (process.argv.find((arg) => arg.startsWith('--scale=')) || '').split('=')[1]
+const forcedScale = shotApp && /^\d+(\.\d+)?$/.test(scaleArg || '') ? scaleArg : null
+if (forcedScale) app.commandLine.appendSwitch('force-device-scale-factor', forcedScale)
+
+if (selftest || shot || shotApp) {
+  const mode = selftest ? 'selftest' : shotApp ? 'shot-app' : 'shot'
+  app.setPath('userData', path.join(os.tmpdir(), `vibehealth-${mode}`))
 } else {
   const appData = app.getPath('appData')
   const next = path.join(appData, 'VibeHealth')
   const legacy = path.join(appData, '护眼精灵')
-  const nextState = path.join(next, 'state.json')
-  const legacyState = path.join(legacy, 'state.json')
-  if (!fs.existsSync(nextState) && fs.existsSync(legacyState)) {
-    fs.mkdirSync(next, { recursive: true })
-    fs.copyFileSync(legacyState, nextState)
-  }
+  // 旧的「护眼精灵」只留下 state.json：新目录里还没有存档时复制一份过去，原件不动（electron/state-store.cjs）
+  adoptLegacyState(path.join(next, 'state.json'), path.join(legacy, 'state.json'))
   app.setPath('userData', next)
 }
 
+// 与 electron-builder 配置（package.json 的 build.appId）是同一个值（PD-08）：
+// 快捷方式与进程的身份要对得上；发布之后不要再改。
 app.setAppUserModelId('com.vibehealth.app')
 
 const gotLock = app.requestSingleInstanceLock()
 if (!gotLock) {
-  if (selftest || shot) app.exit(1)
+  if (selftest || shot || shotApp) app.exit(1)
   else app.quit()
 }
 
@@ -44,6 +71,10 @@ let state = null
 let petWin = null
 let panelWin = null
 let settingsWin = null
+let mainWin = null
+let mainReady = null // 主窗口这一回的加载；还没加载完又有人要打开，就等它，免得建出第二扇、或导航发到还没加载的页面上
+let mainPageOverride = null // 只有自检会动它：让主窗口加载一个不存在的页面，试回退路径
+const rendererConsole = [] // 只有自检与取证会读：主窗口的渲染端打到控制台的每一句话
 let tray = null
 let quitting = false
 let lastTick = Date.now()
@@ -62,19 +93,15 @@ function stateFile() {
   return path.join(app.getPath('userData'), 'state.json')
 }
 
+// 读存档、旧数据收口都在 electron/state-store.cjs：读不懂的先留底，再从默认值起步
 function loadState() {
-  try {
-    return scheduler.migrate(JSON.parse(fs.readFileSync(stateFile(), 'utf8')))
-  } catch {
-    return scheduler.createState()
-  }
+  return readState(stateFile())
 }
 
+// 先写临时文件再改名覆盖，不直接盖掉上一份（细节在 electron/state-store.cjs）
 function save() {
   if (!state) return
-  const file = stateFile()
-  fs.mkdirSync(path.dirname(file), { recursive: true })
-  fs.writeFileSync(file, JSON.stringify({ settings: state.settings, runtime: state.runtime }, null, 2))
+  writeState(stateFile(), state)
   dirty = false
 }
 
@@ -91,6 +118,7 @@ function broadcast() {
     if (!win.isDestroyed()) win.webContents.send('state:update', view)
   }
   rebuildTray()
+  pushSnapshot()
 }
 
 function publish() {
@@ -175,29 +203,39 @@ function hidePet() {
 }
 
 function toggleQuiet() {
-  state = scheduler.setQuiet(state, !state.runtime.quiet)
+  setQuiet(!state.runtime.quiet)
+}
+
+function setQuiet(value) {
+  state = scheduler.setQuiet(state, value)
   persistSoon(true)
   broadcast()
 }
 
 function applyLogin() {
-  if (selftest || shot) return
+  if (selftest || shot || shotApp) return
   app.setLoginItemSettings({ openAtLogin: !!state.settings.openAtLogin })
+}
+
+// 托盘菜单的内容。抽成函数，自检就能直接调菜单项（自检模式下不建托盘）。
+function trayMenuTemplate() {
+  const quiet = state.runtime.quiet
+  const hidden = state.runtime.hidden
+  return [
+    { label: hidden ? '出来一下' : '先躲起来', click: () => (hidden ? showPet() : hidePet()) },
+    { label: quiet ? '结束安静' : '安静一会儿', click: () => toggleQuiet() },
+    { type: 'separator' },
+    ...(legacyUi ? [] : [{ label: '打开 VibeHealth', click: () => openMain('today') }]),
+    { label: '设置', click: () => openSettings() },
+    { type: 'separator' },
+    { label: '退出', click: () => quitApp() },
+  ]
 }
 
 function rebuildTray() {
   if (!tray || !state) return
-  const quiet = state.runtime.quiet
-  const hidden = state.runtime.hidden
-  tray.setToolTip(quiet ? 'VibeHealth · 安静' : 'VibeHealth')
-  tray.setContextMenu(Menu.buildFromTemplate([
-    { label: hidden ? '出来一下' : '先躲起来', click: () => (hidden ? showPet() : hidePet()) },
-    { label: quiet ? '结束安静' : '安静一会儿', click: () => toggleQuiet() },
-    { type: 'separator' },
-    { label: '设置', click: () => openSettings() },
-    { type: 'separator' },
-    { label: '退出', click: () => quitApp() },
-  ]))
+  tray.setToolTip(state.runtime.quiet ? 'VibeHealth · 安静' : 'VibeHealth')
+  tray.setContextMenu(Menu.buildFromTemplate(trayMenuTemplate()))
 }
 
 function createTray() {
@@ -282,6 +320,22 @@ function watchForwardedMoves() {
   })
 }
 
+// 桌宠、快速面板与旧设置窗口各自只认自己的页面：不跳去别处，不开新窗口，也不挂 webview。
+// 这三页加载的都是随应用走的本地文件，没有一处要往外跳。主窗口自己带着同一道锁（createMainWindow）。
+function lockToOwnPage(win) {
+  win.webContents.on('will-navigate', (event) => event.preventDefault())
+  win.webContents.on('will-attach-webview', (event) => event.preventDefault())
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
+}
+
+// 这个应用不采集任何东西。摄像头、麦克风、定位、通知这类权限请求一律拒绝，没有例外；
+// 不设处理器的话 Electron 会一律批准。
+function refuseAllPermissions() {
+  const ses = session.defaultSession
+  ses.setPermissionRequestHandler((_webContents, _permission, callback) => callback(false))
+  ses.setPermissionCheckHandler(() => false)
+}
+
 function createPetWindow() {
   petWin = new BrowserWindow({
     width: PET_WIDTH,
@@ -304,6 +358,7 @@ function createPetWindow() {
   })
   petWin.setAlwaysOnTop(true, 'floating')
   petWin.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: false })
+  lockToOwnPage(petWin)
   setMouseIgnored(true)
   placePet()
   petWin.loadFile(path.join(root, 'src', 'pet.html'))
@@ -346,6 +401,7 @@ function createPanelWindow() {
   })
   panelWin.setAlwaysOnTop(true, 'floating')
   panelWin.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: false })
+  lockToOwnPage(panelWin)
   // 量一下卡片（不含阴影边）在窗口里的位置：贴人物要按卡片的边算距离。
   panelWin.loadFile(path.join(root, 'src', 'panel.html'))
     .then(() => panelWin.webContents.executeJavaScript(`(() => {
@@ -413,7 +469,137 @@ function hidePanelWin() {
   if (panelWin && !panelWin.isDestroyed() && panelWin.isVisible()) panelWin.hide()
 }
 
-function openSettings() {
+// —— 主窗口（VibeHealth）：普通窗口，不透明、不置顶、可调整大小，用系统原生窗框。
+// 关掉只是藏起来，桌宠照常在后台；打开或关掉它都不碰计时。退出仍然只走托盘。
+// 整扇窗口只认主窗口专用的 preload（electron/app-preload.cjs）。
+let evidenceData = null // 来源登记的只读元数据：读一次就用；文件随安装走，运行中不会变
+
+function evidence() {
+  if (evidenceData === null) {
+    try {
+      evidenceData = evidenceIndex(JSON.parse(fs.readFileSync(path.join(root, 'src', 'health', 'data', 'evidence.json'), 'utf8')))
+    } catch (error) {
+      evidenceData = false
+      console.error('evidence.json could not be read:', error && error.message)
+    }
+  }
+  return evidenceData || null
+}
+
+function currentSnapshot() {
+  return buildSnapshot(state, { now: Date.now(), evidence: evidence(), appVersion: app.getVersion() })
+}
+
+// 主窗口可见时才推。broadcast() 之后推一次；待机时视图不变、不广播，就由每一拍时钟（startClock）推。
+function pushSnapshot() {
+  if (!mainWin || mainWin.isDestroyed() || !mainWin.isVisible()) return
+  mainWin.webContents.send('app:snapshot', currentSnapshot())
+}
+
+function createMainWindow() {
+  // 默认与最小尺寸都按内容区算；屏幕比它还小时，默认尺寸收到工作区以内
+  const area = screen.getPrimaryDisplay().workArea
+  const width = Math.min(APP_WIDTH, area.width - 48)
+  const height = Math.min(APP_HEIGHT, area.height - 48)
+  mainWin = new BrowserWindow({
+    width,
+    height,
+    minWidth: Math.min(APP_MIN_WIDTH, width),
+    minHeight: Math.min(APP_MIN_HEIGHT, height),
+    useContentSize: true,
+    show: false,
+    autoHideMenuBar: true,
+    backgroundColor: '#F4F2EE',
+    title: 'VibeHealth',
+    icon: nativeImage.createFromBuffer(trayPng(48)),
+    webPreferences: {
+      preload: appPreload,
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+    },
+  })
+  mainWin.setMenu(null)
+  // 这扇窗口只认自己的页面：不跳去别处，也不开新窗口
+  mainWin.webContents.on('will-navigate', (event) => event.preventDefault())
+  mainWin.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
+  if (selftest || shotApp) {
+    // 自检与取证：把渲染端的控制台收下来，页面里的脚本错误和被 CSP 拦下的东西就不会悄悄过去
+    const levels = ['debug', 'info', 'warning', 'error']
+    mainWin.webContents.on('console-message', (event) => {
+      rendererConsole.push({
+        level: typeof event.level === 'string' ? event.level : levels[event.level],
+        message: event.message,
+        line: event.lineNumber,
+        source: path.basename(String(event.sourceId || '')),
+      })
+    })
+  }
+  // 页面加载失败：当场收掉这扇窗口，不让错误页露面；openMain 那边随即回退到旧设置窗口
+  mainWin.webContents.on('did-fail-load', (_event, code, description) => {
+    if (code === -3) return // ERR_ABORTED：还没加载完就被主动停掉，不算失败
+    console.error(`main window failed to load: ${code} ${description}`)
+    if (mainWin && !mainWin.isDestroyed()) mainWin.destroy()
+  })
+  mainWin.once('ready-to-show', () => {
+    if (mainWin && !mainWin.isDestroyed()) mainWin.show()
+  })
+  mainWin.on('show', pushSnapshot)
+  mainWin.on('focus', pushSnapshot)
+  mainWin.on('close', (event) => {
+    // 关掉只是藏起来：桌宠还在后台，退出只走托盘
+    if (!quitting) {
+      event.preventDefault()
+      mainWin.hide()
+    }
+  })
+  mainWin.on('closed', () => {
+    mainWin = null
+    mainReady = null
+  })
+  // 渲染进程没了（崩溃或被系统结束）：把这扇空窗口收掉，下次打开时重建
+  mainWin.webContents.on('render-process-gone', (_event, details) => {
+    console.error(`main window renderer is gone (${details && details.reason}); it is rebuilt the next time it is opened`)
+    if (mainWin && !mainWin.isDestroyed()) mainWin.destroy()
+  })
+  const ready = mainWin.loadFile(mainPageOverride || path.join(root, 'app', 'app.html')).then(() => mainWin)
+  mainReady = ready
+  return ready
+}
+
+// 打开主窗口并切到某一页；重复打开复用同一扇窗口。
+// 主窗口建不出来或加载失败时，记下错误并回退到旧设置窗口，返回 null。
+async function openMain(rawRoute) {
+  const route = parseRoute(rawRoute) || 'today'
+  hidePanelWin()
+  if (legacyUi) {
+    openLegacySettings()
+    return null
+  }
+  try {
+    if (!mainWin || mainWin.isDestroyed()) createMainWindow()
+    await mainReady
+    if (!mainWin.isVisible()) mainWin.show()
+    if (!mainWin.isFocused()) mainWin.focus()
+    mainWin.webContents.send('app:navigate', route)
+    pushSnapshot()
+    return mainWin
+  } catch (error) {
+    console.error('main window failed, falling back to the legacy settings window:', error && error.message)
+    if (mainWin && !mainWin.isDestroyed()) mainWin.destroy()
+    mainWin = null
+    openLegacySettings()
+    return null
+  }
+}
+
+// 托盘「设置」和面板「设置」都走这里：主窗口的设置页（回退模式下是旧设置窗口）
+async function openSettings() {
+  await openMain('settings')
+}
+
+// 旧设置窗口：原样保留，作回滚与诊断的退路（VIBEHEALTH_LEGACY_UI=1 时它就是唯一的设置入口）
+function openLegacySettings() {
   hidePanelWin()
   if (settingsWin && !settingsWin.isDestroyed()) {
     settingsWin.show()
@@ -437,6 +623,7 @@ function openSettings() {
       sandbox: true,
     },
   })
+  lockToOwnPage(settingsWin)
   settingsWin.loadFile(path.join(root, 'src', 'settings.html'))
   settingsWin.once('ready-to-show', () => settingsWin.show())
   settingsWin.on('closed', () => { settingsWin = null })
@@ -446,6 +633,136 @@ function quitApp() {
   quitting = true
   save()
   app.quit()
+}
+
+function updateSettings(patch) {
+  const before = state.settings.openAtLogin
+  state = scheduler.updateSettings(state, patch)
+  if (state.settings.openAtLogin !== before) applyLogin()
+  persistSoon(true)
+  broadcast()
+}
+
+// —— IPC。每一条 invoke 通道都先过策略表：看是哪扇窗口发来的、参数在不在白名单里，通过了才动状态。 ——
+//    两张表：主窗口的三个通道与快速面板的导航通道在 app/ipc-policy.cjs；
+//    桌宠、快速面板与旧设置窗口一直在用的通道在 electron/ipc-policy.cjs。哪张表都不认的通道，谁都不许调。
+function guard(event, channel, payload) {
+  const sender = event && event.sender
+  // 认得出的窗口都点名；认不出的一律算 other。策略表只放行通道自己所属的那（几）扇窗口。
+  const known = { main: mainWin, panel: panelWin, pet: petWin, settings: settingsWin }
+  const role = senderRole(sender ? BrowserWindow.fromWebContents(sender) : null, known)
+  const check = Object.hasOwn(APP_CHANNELS, channel)
+    ? checkAppCall(channel, role, payload)
+    : checkPetCall(channel, role, payload)
+  if (!check.ok) throw new Error(check.error)
+  return check.value
+}
+
+const appHandlers = {
+  'app:get-snapshot': (event) => {
+    guard(event, 'app:get-snapshot')
+    return currentSnapshot()
+  },
+  'app:settings:update': (event, patch) => {
+    updateSettings(guard(event, 'app:settings:update', patch))
+    return currentSnapshot()
+  },
+  'app:quiet:set': (event, value) => {
+    setQuiet(guard(event, 'app:quiet:set', value))
+    return currentSnapshot()
+  },
+  'main-window:open': (event, route) => {
+    openMain(guard(event, 'main-window:open', route))
+    return true
+  },
+}
+
+// 桌宠、快速面板与旧设置窗口一直在用的通道（都走 preload.cjs 那一份 window.pet）。每个 handler 先 guard：
+// 哪扇窗口能调、参数合不合法，由 electron/ipc-policy.cjs 说了算。
+const petHandlers = {
+  'state:get': (event) => {
+    guard(event, 'state:get')
+    return scheduler.viewModel(state)
+  },
+  'reminder:action': (event, action) => {
+    dispatch(guard(event, 'reminder:action', action))
+    return scheduler.viewModel(state)
+  },
+  // 右键面板的状态行：只读现有 runtime 计时，scheduler 不参与。
+  'pet:status': (event) => {
+    guard(event, 'pet:status')
+    return {
+      quiet: state.runtime.quiet,
+      eye: { enabled: state.settings.eyeEnabled, remainingMs: state.runtime.eyeRemainingMs },
+      stand: { enabled: state.settings.standEnabled, remainingMs: state.runtime.standRemainingMs },
+      water: { enabled: state.settings.waterEnabled, remainingMs: state.runtime.waterRemainingMs },
+    }
+  },
+  // 面板的「现在就休息一下」：直接进入休息倒数。
+  // 复用 scheduler 既有的 preview-eye → start-rest 链，秒数仍是设置里的 restSec，
+  // 不新增文案（休息中的气泡照旧由 present() 给出）。
+  'rest:start': (event) => {
+    guard(event, 'rest:start')
+    state = scheduler.setHidden(state, false)
+    if (petWin && !petWin.isDestroyed() && !petWin.isVisible()) petWin.showInactive()
+    hidePanelWin()
+    state = scheduler.applyAction(state, 'preview-eye', Date.now())
+    state = scheduler.applyAction(state, 'start-rest', Date.now())
+    persistSoon(true)
+    broadcast()
+    return scheduler.viewModel(state)
+  },
+  'panel:open': (event) => {
+    guard(event, 'panel:open')
+    showPanel()
+  },
+  'panel:hide': (event) => {
+    guard(event, 'panel:hide')
+    hidePanelWin()
+  },
+  'quiet:set': (event, value) => {
+    setQuiet(guard(event, 'quiet:set', value))
+    return scheduler.viewModel(state)
+  },
+  'pet:hidden': (event, value) => {
+    if (guard(event, 'pet:hidden', value)) hidePet()
+    else showPet()
+    return scheduler.viewModel(state)
+  },
+  'settings:open': (event) => {
+    guard(event, 'settings:open')
+    return openSettings()
+  },
+  'settings:update': (event, patch) => {
+    updateSettings(guard(event, 'settings:update', patch))
+    return scheduler.viewModel(state)
+  },
+  'app:quit': (event) => {
+    guard(event, 'app:quit')
+    return quitApp()
+  },
+  'window:bounds': (event) => {
+    guard(event, 'window:bounds')
+    const win = BrowserWindow.fromWebContents(event.sender)
+    return win ? win.getBounds() : null
+  },
+  'window:setPos': (event, pos) => {
+    const next = guard(event, 'window:setPos', pos)
+    const win = BrowserWindow.fromWebContents(event.sender)
+    if (!win || !next) return
+    const [width, height] = win.getSize()
+    const clamped = clampPos(next.x, next.y, width, height)
+    win.setPosition(clamped.x, clamped.y)
+  },
+  'window:savePos': (event) => {
+    guard(event, 'window:savePos')
+    const win = BrowserWindow.fromWebContents(event.sender)
+    if (!win) return
+    const [x, y] = win.getPosition()
+    const [width, height] = win.getSize()
+    state = scheduler.setPosition(state, { x, y, width, height })
+    persistSoon(true)
+  },
 }
 
 function dispatch(action) {
@@ -459,72 +776,7 @@ function dispatch(action) {
 }
 
 function registerIpc() {
-  ipcMain.handle('state:get', () => scheduler.viewModel(state))
-  ipcMain.handle('reminder:action', (_event, action) => {
-    dispatch(action)
-    return scheduler.viewModel(state)
-  })
-  // 右键面板的状态行：只读现有 runtime 计时，scheduler 不参与。
-  ipcMain.handle('pet:status', () => ({
-    quiet: state.runtime.quiet,
-    eye: { enabled: state.settings.eyeEnabled, remainingMs: state.runtime.eyeRemainingMs },
-    stand: { enabled: state.settings.standEnabled, remainingMs: state.runtime.standRemainingMs },
-    water: { enabled: state.settings.waterEnabled, remainingMs: state.runtime.waterRemainingMs },
-  }))
-  // 面板的「现在就休息一下」：直接进入休息倒数。
-  // 复用 scheduler 既有的 preview-eye → start-rest 链，秒数仍是设置里的 restSec，
-  // 不新增文案（休息中的气泡照旧由 present() 给出）。
-  ipcMain.handle('rest:start', () => {
-    state = scheduler.setHidden(state, false)
-    if (petWin && !petWin.isDestroyed() && !petWin.isVisible()) petWin.showInactive()
-    hidePanelWin()
-    state = scheduler.applyAction(state, 'preview-eye', Date.now())
-    state = scheduler.applyAction(state, 'start-rest', Date.now())
-    persistSoon(true)
-    broadcast()
-    return scheduler.viewModel(state)
-  })
-  ipcMain.handle('panel:open', () => showPanel())
-  ipcMain.handle('panel:hide', () => hidePanelWin())
-  ipcMain.handle('quiet:set', (_event, value) => {
-    state = scheduler.setQuiet(state, value)
-    persistSoon(true)
-    broadcast()
-    return scheduler.viewModel(state)
-  })
-  ipcMain.handle('pet:hidden', (_event, value) => {
-    if (value) hidePet()
-    else showPet()
-    return scheduler.viewModel(state)
-  })
-  ipcMain.handle('settings:open', () => openSettings())
-  ipcMain.handle('settings:update', (_event, patch) => {
-    const before = state.settings.openAtLogin
-    state = scheduler.updateSettings(state, patch)
-    if (state.settings.openAtLogin !== before) applyLogin()
-    persistSoon(true)
-    broadcast()
-    return scheduler.viewModel(state)
-  })
-  ipcMain.handle('app:quit', () => quitApp())
-  ipcMain.handle('window:bounds', (event) => {
-    const win = BrowserWindow.fromWebContents(event.sender)
-    return win ? win.getBounds() : null
-  })
-  ipcMain.handle('window:setPos', (event, pos) => {
-    const win = BrowserWindow.fromWebContents(event.sender)
-    if (!win || !pos) return
-    const [width, height] = win.getSize()
-    win.setPosition(clampPos(pos.x, pos.y, width, height).x, clampPos(pos.x, pos.y, width, height).y)
-  })
-  ipcMain.handle('window:savePos', (event) => {
-    const win = BrowserWindow.fromWebContents(event.sender)
-    if (!win) return
-    const [x, y] = win.getPosition()
-    const [width, height] = win.getSize()
-    state = scheduler.setPosition(state, { x, y, width, height })
-    persistSoon(true)
-  })
+  for (const [channel, handler] of Object.entries({ ...appHandlers, ...petHandlers })) ipcMain.handle(channel, handler)
   ipcMain.on('pointer-held', (event, held) => {
     const win = BrowserWindow.fromWebContents(event.sender)
     if (!win || win.isDestroyed() || win !== petWin) return
@@ -560,6 +812,7 @@ function startClock() {
       broadcast()
     } else {
       publish()
+      pushSnapshot() // 待机时视图不变、不广播；主窗口里的倒计时靠这一拍
     }
     dirty = true
   }, 1000)
@@ -597,7 +850,7 @@ async function shootPair(file) {
     + layer(tb, petShot.toDataURL()) + layer(pb, panelShot.toDataURL())))
   await delay(400)
   const shot = latest || await win.capturePage()
-  fs.writeFileSync(path.join(root, file), shot.toPNG())
+  fs.writeFileSync(path.join(artifacts, file), shot.toPNG())
   win.destroy()
 }
 
@@ -612,7 +865,7 @@ async function captureSheet() {
   await win.loadFile(path.join(root, 'src', 'preview.html'))
   await new Promise((resolve) => setTimeout(resolve, 800))
   const image = await win.capturePage()
-  fs.writeFileSync(path.join(root, 'preview-shot.png'), image.toPNG())
+  fs.writeFileSync(path.join(artifacts, 'preview-shot.png'), image.toPNG())
   app.exit(0)
 }
 
@@ -632,6 +885,8 @@ async function runSelftest() {
     notes.push(message)
     throw new Error(message)
   }
+  // 装好的应用里产物写去临时目录，那个目录未必已经建好
+  fs.mkdirSync(artifacts, { recursive: true })
   try {
     await new Promise((resolve) => {
       if (petWin.webContents.isLoading()) petWin.webContents.once('did-finish-load', resolve)
@@ -705,11 +960,12 @@ async function runSelftest() {
     }
     notes.push('idle', `sheet:${sheets.reduced ? 'reduced' : sheets.now.name}`)
 
-    openSettings()
+    // 旧设置窗口还在，也能打开：它是主窗口出问题时的退路（主窗口的设置页在主窗口自检里查）
+    openLegacySettings()
     await new Promise((resolve) => settingsWin.once('ready-to-show', resolve))
     await delay(400)
     const settingsShot = await settingsWin.capturePage()
-    fs.writeFileSync(path.join(root, 'preview-settings.png'), settingsShot.toPNG())
+    fs.writeFileSync(path.join(artifacts, 'preview-settings.png'), settingsShot.toPNG())
     const settingsText = await settingsWin.webContents.executeJavaScript(`document.body.innerText`)
     if (!settingsText.includes('推迟、跳过、关掉，都不会被记下来。')) fail('settings footnote missing')
     if (!settingsText.includes('20 分钟') || !settingsText.includes('20 秒')) fail('default eye timing missing')
@@ -768,7 +1024,7 @@ async function runSelftest() {
       new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
     `)
     const promptShot = await petWin.capturePage()
-    fs.writeFileSync(path.join(root, 'preview-prompt.png'), promptShot.toPNG())
+    fs.writeFileSync(path.join(artifacts, 'preview-prompt.png'), promptShot.toPNG())
     await petWin.webContents.executeJavaScript(`
       document.documentElement.style.background = 'transparent'
       document.body.style.background = 'transparent'
@@ -1076,7 +1332,9 @@ async function runSelftest() {
     hidePanelWin()
     await delay(100)
     if (panelWin.isVisible()) fail('panel hide failed')
-    await petWin.webContents.executeJavaScript(`window.pet.setQuiet(false)`)
+    // 结束安静走主进程：这个通道只认快速面板和设置窗口，桌宠页面不调它（electron/ipc-policy.cjs）
+    state = scheduler.setQuiet(state, false)
+    broadcast()
     await delay(150)
     notes.push('panel-quiet')
 
@@ -1102,15 +1360,41 @@ async function runSelftest() {
     }
     notes.push('ambient', 'doze/stretch -> idle')
 
-    fs.writeFileSync(path.join(root, 'selftest-result.json'), JSON.stringify({ ok: true, notes }, null, 2))
+    // —— 主窗口、导航、设置映射、快速面板入口（electron/selftest-app.cjs）；
+    //    带上 --legacy-ui 时改查回退模式 ——
+    const selftestApp = require('./selftest-app.cjs')
+    notes.push(...await (legacyUi ? selftestApp.runLegacyChecks(appHandles()) : selftestApp.runAppChecks(appHandles())))
+
+    fs.writeFileSync(path.join(artifacts, 'selftest-result.json'), JSON.stringify({ ok: true, notes }, null, 2))
+    console.log(`selftest ok: ${notes.length} checks; artifacts in ${artifacts}`)
     app.exit(0)
   } catch (error) {
-    fs.writeFileSync(path.join(root, 'selftest-result.json'), JSON.stringify({
+    fs.writeFileSync(path.join(artifacts, 'selftest-result.json'), JSON.stringify({
       ok: false,
       notes,
       error: String(error && error.stack || error),
     }, null, 2))
+    console.error(`selftest failed; artifacts in ${artifacts}`)
     app.exit(1)
+  }
+}
+
+// 给自检与取证脚本的把手：只在这两种模式下被调用
+function appHandles() {
+  return {
+    app, scheduler, screen, BrowserWindow, nativeImage, root, artifacts, legacyUi,
+    appHandlers, petHandlers,
+    get state() { return state },
+    set state(next) { state = next },
+    get mainWin() { return mainWin },
+    get petWin() { return petWin },
+    get panelWin() { return panelWin },
+    get settingsWin() { return settingsWin },
+    get panelCard() { return panelCard },
+    get trayMenu() { return trayMenuTemplate() },
+    rendererConsole,
+    setMainPageOverride(file) { mainPageOverride = file },
+    openMain, openSettings, openLegacySettings, dispatch, broadcast, hidePanelWin, showPanel,
   }
 }
 
@@ -1122,8 +1406,23 @@ if (gotLock) {
   })
 
   app.whenReady().then(async () => {
+    // 先把权限关死，再建任何窗口：之后没有哪扇窗口能拿到摄像头、麦克风或定位
+    refuseAllPermissions()
     if (shot) {
       await captureSheet()
+      return
+    }
+    if (shotApp) {
+      // 取证：设置全是现行默认值（一个不改），窗口照常建，截完就退。
+      // 只在运行态里把今晚这一次睡前提醒记为「今天先不用提醒」，免得深夜取证时桌宠正好在提醒。
+      state = scheduler.createState()
+      state.runtime.welcomed = true
+      state.runtime.bedtimeDismissedKey = scheduler.bedtimeOccurrenceKey(Date.now(), state.settings.bedtime) || scheduler.dateKey(Date.now())
+      state.runtime.eyeRemainingMs = 20 * scheduler.MIN
+      registerIpc()
+      createPetWindow()
+      startClock()
+      await require('./selftest-app.cjs').captureEvidence(appHandles())
       return
     }
     state = loadState()

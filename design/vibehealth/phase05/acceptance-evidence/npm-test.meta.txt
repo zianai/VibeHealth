@@ -1,0 +1,5 @@
+# command: npm test
+# cwd: /e/projects/VibeHealth
+# date: 2026-12-05T14:47:47+08:00
+# node: v24.11.1  npm: 11.6.2  electron(devDependency): 45.6.1
+# HEAD: 51e3d35afd413d9fc8e2048f8820041d7bd6f66b (dirty worktree; implementation files hashed in all-files-before.sha256)

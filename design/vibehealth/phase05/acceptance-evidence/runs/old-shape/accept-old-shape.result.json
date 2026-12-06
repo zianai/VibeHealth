@@ -1,0 +1,196 @@
+{
+  "run": "old-shape",
+  "scenario": "old-shape",
+  "status": "PASSED",
+  "appDir": "E:\\projects\\VibeHealth",
+  "appVersion": "0.1.0",
+  "electron": "45.6.1",
+  "chromium": "156.0.8078.129",
+  "startedAt": "2026-12-05T12:58:56.135Z",
+  "finishedAt": "2026-12-05T12:59:00.849Z",
+  "steps": [
+    {
+      "id": "O01",
+      "title": "旧形状的 state.json（缺键、越界、类型不对、未知键、坏的阶段）被按既有规则清洗后加载",
+      "status": "PASS",
+      "ms": 1832,
+      "detail": {
+        "seed": {
+          "settings": {
+            "eyeEnabled": true,
+            "eyeIntervalMin": 120,
+            "restSec": 5,
+            "postponeMin": 7,
+            "standEnabled": false,
+            "standIntervalMin": 60,
+            "waterEnabled": false,
+            "waterIntervalMin": 45,
+            "bedtimeEnabled": true,
+            "bedtime": "23:00",
+            "sound": true,
+            "openAtLogin": false
+          },
+          "runtime": {
+            "quiet": false,
+            "hidden": false,
+            "phase": "idle",
+            "promptKind": null,
+            "preview": false,
+            "afterglow": null,
+            "afterglowMs": 0,
+            "restRemainingMs": 0,
+            "eyeRemainingMs": 7200000,
+            "standRemainingMs": 3600000,
+            "waterRemainingMs": 2700000,
+            "bedtimeDismissedKey": null,
+            "welcomed": true,
+            "position": {
+              "x": 520,
+              "y": 640,
+              "width": 300,
+              "height": 360
+            }
+          }
+        },
+        "loaded": {
+          "eyeEnabled": true,
+          "eyeIntervalMin": 120,
+          "restSec": 5,
+          "postponeMin": 7,
+          "standEnabled": false,
+          "standIntervalMin": 60,
+          "waterEnabled": false,
+          "waterIntervalMin": 45,
+          "bedtimeEnabled": true,
+          "bedtime": "23:00",
+          "sound": true,
+          "openAtLogin": false
+        },
+        "runtime": {
+          "quiet": false,
+          "hidden": false,
+          "phase": "idle"
+        },
+        "eyeRemainingMs": 7200000
+      }
+    },
+    {
+      "id": "O02",
+      "title": "旧版本只存了 420×700 窗口左上角的坐标：桌宠被换算到 300×360 窗口上的对应位置，并连宽高一起存回",
+      "status": "PASS",
+      "ms": 1,
+      "detail": {
+        "petBounds": {
+          "x": 520,
+          "y": 640,
+          "width": 300,
+          "height": 360
+        },
+        "saved": {
+          "x": 520,
+          "y": 640,
+          "width": 300,
+          "height": 360
+        }
+      }
+    },
+    {
+      "id": "O03",
+      "title": "档位以外的旧值（护眼 120 分钟）：今日页照实显示；节奏页把它补画成一个选中的选项，值不改",
+      "status": "PASS",
+      "ms": 1567,
+      "detail": {
+        "todayHas120": true,
+        "planChips": "120 分钟"
+      }
+    }
+  ],
+  "trayPaths": [
+    {
+      "label": "打开 VibeHealth",
+      "path": "tray popup menu, UI Automation Invoke"
+    }
+  ],
+  "screenshots": [],
+  "observations": [
+    {
+      "id": "O-off-list",
+      "text": "护眼间隔 120 分钟在调度器允许范围内（5–120），但不在界面给的五个档位里：今日页显示「每 120 分钟」；节奏页在五个档位之外把它补画成一个选中的选项（「120 分钟」），值没有被改掉，用户可以改选任一档位。"
+    }
+  ],
+  "requestCount": 18,
+  "seed": {
+    "settings": {
+      "eyeEnabled": true,
+      "eyeIntervalMin": 120,
+      "restSec": 5,
+      "postponeMin": 7,
+      "standEnabled": false,
+      "standIntervalMin": 60,
+      "waterEnabled": false,
+      "waterIntervalMin": 45,
+      "bedtimeEnabled": true,
+      "bedtime": "23:00",
+      "sound": true,
+      "openAtLogin": false
+    },
+    "runtime": {
+      "quiet": false,
+      "hidden": false,
+      "phase": "idle",
+      "promptKind": null,
+      "preview": false,
+      "afterglow": null,
+      "afterglowMs": 0,
+      "restRemainingMs": 0,
+      "eyeRemainingMs": 7200000,
+      "standRemainingMs": 3600000,
+      "waterRemainingMs": 2700000,
+      "bedtimeDismissedKey": null,
+      "welcomed": true,
+      "position": {
+        "x": 520,
+        "y": 640,
+        "width": 300,
+        "height": 360
+      }
+    }
+  },
+  "finalState": {
+    "settings": {
+      "eyeEnabled": true,
+      "eyeIntervalMin": 120,
+      "restSec": 5,
+      "postponeMin": 7,
+      "standEnabled": false,
+      "standIntervalMin": 60,
+      "waterEnabled": false,
+      "waterIntervalMin": 45,
+      "bedtimeEnabled": true,
+      "bedtime": "23:00",
+      "sound": true,
+      "openAtLogin": false
+    },
+    "runtime": {
+      "quiet": false,
+      "hidden": false,
+      "phase": "idle",
+      "promptKind": null,
+      "preview": false,
+      "afterglow": null,
+      "afterglowMs": 0,
+      "restRemainingMs": 0,
+      "eyeRemainingMs": 7200000,
+      "standRemainingMs": 3600000,
+      "waterRemainingMs": 2700000,
+      "bedtimeDismissedKey": null,
+      "welcomed": true,
+      "position": {
+        "x": 520,
+        "y": 640,
+        "width": 300,
+        "height": 360
+      }
+    }
+  }
+}

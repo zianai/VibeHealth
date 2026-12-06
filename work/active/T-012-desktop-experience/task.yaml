@@ -1,0 +1,128 @@
+schema_version: 3
+protocol_version: "3.0"
+id: T-012-desktop-experience
+status: awaiting-human-review
+goal: "VibeHealth Phase 05A：落地 Quiet Atelier 设计候选基线——统一 Design Tokens、品牌视觉规范与组件规范，Today / Rhythm / Evidence / Settings / Quick Panel / Desktop Companion 六个交互视图的原型，首次启动、老用户升级、隐私授权与设置迁移的交互规范，真实浏览器渲染截图与 SHA-256，以及 Phase 05B 实施门禁。保留原有蓝发鲸尾桌宠立绘、精灵动画、透明窗口与鼠标穿透；不修改生产代码；等待产品负责人批准精确视觉基线后才进入 Phase 05B。"
+scope:
+  - "docs/vibehealth/phase05/：设计规格、Design Tokens、IA 与流程、组件/可访问性、资产盘点、对 T-002～T-005 的视觉差异、工程基线对齐、渲染记录、原型测试报告、基线决策、未决决策、验收、Phase 05B 实施门禁、落地核对记录"
+  - "docs/vibehealth/phase05/package/：交付包 27 个文件的原样副本（逐文件 sha256 见落地核对记录）"
+  - "design/vibehealth/phase05/prototype/：静态 HTML/CSS/JS 原型（与交付包字节一致）"
+  - "design/vibehealth/phase05/visual-evidence/：真实 Chromium 渲染截图与 manifest"
+  - "design/vibehealth/phase05/tools/：渲染与实测脚本（设计期的开发工具，不在运行路径，不新增依赖）"
+  - "work/active/T-012-desktop-experience/：任务与决策记录"
+  - "project/state.yaml：恢复焦点指向本任务"
+  - "docs/vibehealth/phase01/DECISIONS.md：登记 PC-15，并在 PD-14 下补记 Phase 05A 的状态"
+non_goals:
+  - "不修改生产 Electron/UI 源码（electron/、src/pet.*、src/panel.*、src/settings.*、src/preview.*、src/scheduler.cjs）"
+  - "不修改 src/poses、src/sprite.js、src/health、src/context、src/companion"
+  - "不修改 package.json、package-lock.json、现有测试、README"
+  - "不重绘或替换用户提供的蓝发鲸尾桌宠角色，不新增未经授权的角色资产"
+  - "不擅自改变旧用户的提醒设置和安静/隐藏语义；不替产品负责人决定 PD-01/02/03/04/07/12/13/14/16"
+  - "不假设 Phase 04 Companion Agent 已经完成；如实记录它在本地工作树里的实际状态"
+  - "不接入真实引擎，不修改应用启动路径；不新增依赖，不引入 React/Vite/Tailwind"
+  - "不把电脑活动估计说成久坐或真实用眼；不显示健康总分、排名或连续打卡"
+  - "不声称医学审核、真实 OS 全量验证或视觉基线批准已经完成"
+  - "不提交、不推送、不发布"
+acceptance:
+  - "六个视图都能在真实 Chromium 里打开并渲染；截图与 SHA-256 manifest 齐全，渲染命令、版本、视口可复现"
+  - "原型实测有真实结果：交互、网络请求、可访问性、对比度、字号、tokens 一致性、文案规则"
+  - "视觉候选与原有 T-002～T-005 的差异逐项写明；T-002～T-005 的状态没有被改成已批准"
+  - "交付包里与仓库实际不符的陈述逐条更正并留痕；所有尚未获得人工确认的决策保持未决"
+  - "候选基线与人工批准状态明确分开：任务最终标为 awaiting-human-review，不标 approved"
+  - "生产 Electron/UI 源码、src/poses、src/sprite.js、src/health、src/context、package.json、package-lock.json、现有测试与既有任务记录一个都没有动；npm test 仍是 266 条通过"
+  - "不提交、不推送、不发布"
+risk: low
+risk_reasons:
+  - "local-reversible"
+protected_paths:
+  - electron
+  - src
+  - test
+  - assets
+  - tools
+  - scripts
+  - package.json
+  - package-lock.json
+  - README.md
+  - .gitignore
+  - docs/vibehealth/phase00
+  - docs/vibehealth/phase01/PRD.md
+  - docs/vibehealth/phase01/ACCEPTANCE.md
+  - docs/vibehealth/phase01/BASELINE-AUDIT.md
+  - docs/vibehealth/phase01/PHASE02-HANDOFF.md
+  - docs/vibehealth/phase02
+  - docs/vibehealth/phase03
+  - docs/vibehealth/phase04
+  - work/active/T-001-initial
+  - work/active/T-002-pose-anim
+  - work/active/T-003-ui-theme
+  - work/active/T-004-interaction
+  - work/active/T-005-bubble-theme
+  - work/active/T-006-vibehealth-phase01
+  - work/active/T-007-health-engine
+  - work/active/T-008-context-engine
+  - work/active/T-009-intervention-scheduler
+  - work/active/T-010-companion-agent
+  - work/active/T-011-phase04-closeout
+context_refs:
+  - docs/vibehealth/phase05/package/README.md
+  - docs/vibehealth/phase05/package/docs/vibehealth/phase05/CODEX-PROMPT.md
+  - docs/vibehealth/phase01/PRD.md
+  - docs/vibehealth/phase01/DECISIONS.md
+  - docs/vibehealth/phase01/BASELINE-AUDIT.md
+  - docs/vibehealth/phase02/ENGINE-SPEC.md
+  - docs/vibehealth/phase02/EVENT-CONTRACT.md
+  - docs/vibehealth/phase03/CONTEXT-SPEC.md
+  - docs/vibehealth/phase03/PHASE04-HANDOFF.md
+  - docs/vibehealth/phase04/PHASE05-HANDOFF.md
+  - work/active/T-002-pose-anim/task.yaml
+  - work/active/T-003-ui-theme/task.yaml
+  - work/active/T-004-interaction/task.yaml
+  - work/active/T-005-bubble-theme/task.yaml
+  - work/active/T-008-context-engine/task.yaml
+decision_refs:
+  - work/active/T-012-desktop-experience/decisions.md
+evidence_refs:
+  - design/vibehealth/phase05/visual-evidence/manifest.json
+  - design/vibehealth/phase05/visual-evidence/measurements.json
+  - docs/vibehealth/phase05/VISUAL-RENDER-RECORD.md
+  - docs/vibehealth/phase05/PROTOTYPE-TEST-REPORT.md
+  - docs/vibehealth/phase05/VISUAL-DIFF-T002-T005.md
+  - docs/vibehealth/phase05/LANDING-NOTES.md
+external_effects: none
+visual_alignment: reserved
+visual_alignment_status: accepted
+approved_baseline_subject: "sha256:f611af097dbe6ae83b6b71d1b3b8d20203ab0476556604f0de4377207f16b7f0"
+approved_baseline_ref: docs/vibehealth/phase05/package/design/vibehealth/phase05/visual-evidence/manifest.json
+implementation_render_subject: "not-created"
+baseline_decision_ref: docs/vibehealth/phase05/BASELINE-DECISION.md
+conformance_status: pending
+candidate_baseline_subject: "sha256:f611af097dbe6ae83b6b71d1b3b8d20203ab0476556604f0de4377207f16b7f0"
+candidate_baseline_ref: docs/vibehealth/phase05/package/design/vibehealth/phase05/visual-evidence/manifest.json
+x_local_rerender_subject: "sha256:4de22ee772a7c912a02f6c4eb4c6de120deea10286c364bc099eb6e86c0a8f46"
+x_local_rerender_ref: design/vibehealth/phase05/visual-evidence/manifest.json
+unresolved_choices:
+  - "现行视觉基线 T-002～T-005 的验收（PD-14）：2026-12-05 的批准明确不含"
+  - "PD-01、PD-02、PD-03、PD-04、PD-07、PD-10、PD-12、PD-13、PD-16：批准记录明确不含"
+  - "PD-08 正式品牌与口号（D14）：英文小标与口号按批准的原型落地，名字本身仍未定"
+  - "D21 气泡动作的键盘路径：Phase 05B 没有做"
+  - "D22 高 DPI 与多屏：Phase 05B 在本机真实的 150% 系统缩放下截过图，另有强制缩放 100% / 125% 的对照；真实的系统 100% / 125% / 200% 与多屏没有测"
+  - "批准原型里桌宠一侧的改动（更宽的气泡、标题加正文：D06、D08、D10）：Phase 05B 按指令没有碰桌宠，要不要跟进未定"
+handoff_ref: docs/vibehealth/phase05/PHASE05B-HANDOFF.md
+handoff_current: false
+updated: "2026-12-05"
+notes:
+  - "2026-12-05 人下达指令：正式进入 VibeHealth Phase 05A — Desktop Experience 视觉基线与交互原型专项，并附上交付包 F:\\VibeHealth-Phase05-Desktop-Experience.zip（sha256 d0864cf5f9f83ee7bf10576857bef86819a7cb810a06565cf553bbe424d8dae5，27 个文件）。授权的是设计基线、原型、视觉证据与工程基线对齐；不等于批准任何视觉方向，也不等于授权生产 UI 改造、提交、推送或发布。"
+  - "编号：交付包自带的任务记录叫 T-009-desktop-experience，那是对着公开仓库 51e3d35、active_task 还是 T-008 的那个时点写的。本地 T-009（首个增量，已退役）、T-010、T-011 都已存在，所以本任务用下一个空号 T-012；没有覆盖或关闭 T-008 及任何既有记录。"
+  - "动工前的保全：工作树快照在 .baseline/phase05a-2026-12-05/（HEAD 51e3d35、tracked.patch、untracked-before.tar.gz），交付包解压在同目录的 package-extract/ 里只读核对过。该目录被 .git/info/exclude 排除，只在本机。"
+  - "2026-12-05 落地与渲染：交付包 27 个文件逐字节落地——4 个原型文件在 design/vibehealth/phase05/prototype/，其余 23 个原样归档在 docs/vibehealth/phase05/package/（哈希表在 LANDING-NOTES.md）。六个视图加一张派生的总览在本机用 Electron 45.6.1 自带的 Chromium 渲染，manifest.json 的 sha256 是 4de22ee772a7c912a02f6c4eb4c6de120deea10286c364bc099eb6e86c0a8f46；它是候选 baseline subject，不是人工批准。同一台机器四次渲染，截图字节相同；交付包自带的截图是另一个字体环境（装有 Noto Sans CJK SC）的渲染，与本机不同。"
+  - "2026-12-05 原型实测（PROTOTYPE-TEST-REPORT.md，原始数据是 measurements.json）：交互 10 步全过，请求全是原型目录下的 file://，脚本错误 0。不达标之处：270 段文字里 179 段小于 13px、153 段低于 WCAG AA；6 个开关没有可访问名称；样式表 225 条规则里没有 :focus；156 个颜色字面量里只有 14 个是 token；科学依据页在医学复核之前写了对证据的结论；节奏页只画了 4 条规则，没有表达发布门禁。这些都记为 Phase 05B 的门禁；原型按交付包的字节原样保留，没有修。"
+  - "2026-12-05 与 T-002～T-005 的差异（VISUAL-DIFF-T002-T005.md）：20 行对照里 13 处是实质变更，一处都没有被确认；四个任务仍是 awaiting-human-review，记录没有动。PD-14 原建议先验收再启动 Phase 05，顺序反了：审批要一次定两层（现行基线哪些通过、候选的变更接不接受），之后才对精确的渲染 subject 签字。13 条产品决定与 26 条设计决定登记在 OPEN-DECISIONS.md，全部保持未决。"
+  - "2026-12-05 工程对照发现的缺口（只记录，没有改代码；ENGINEERING-ALIGNMENT.md §6）：旧的推迟时长 postponeMin 在 migrateLegacySettings 里既没有映射、也没有列入 dropped_keys；Companion 的手动入口在没有到期候选时没有计时和确认表；旧的睡前提醒没有规则承载；老用户升级后要先确认成人适用性与工作代理授权才会有提醒；真实 Electron 窗口上的「已显示」事件还没有定义。"
+  - "2026-12-05 终验：npm test 266 条通过（31 + 107 + 53 + 75），退出码 0；与动工前的快照逐字节比对——7 个受保护的已跟踪文件的差异不变，动工前就有的 48 个未跟踪文件不变；新增 56 个文件全部在 design/、docs/vibehealth/phase05/、work/active/T-012-desktop-experience/ 之下；改动的既有文件只有 docs/vibehealth/phase01/DECISIONS.md（登记 PC-15，并在 PD-14 下补记）和 project/state.yaml（active_task）；暂存区为空，没有 stash，HEAD 仍是 51e3d35，main 上没有新提交；没有提交、推送、发布；没有残留的 Electron 进程。"
+  - "2026-12-05 任务记录的格式：起初照交付包写了嵌套的 visual_alignment 块和 conformance_status: awaiting-human-review，协议自带的检查脚本 check_project_memory.py 不接受。改为顶层平铺键——visual_alignment: reserved（产品负责人保留了视觉决定）、conformance_status: not_required（没有已批准的基线，也没有实现渲染，无从比对），并用 unresolved_choices 列出未答复的选择；交接记录另写为 docs/vibehealth/phase05/PHASE05B-HANDOFF.md，它的 front matter 绑定本任务和 54 个产物文件的工作树摘要。只查恢复焦点任务的模式通过。全量模式另有 7 条既有记录的报错（T-002、T-003、T-006、T-007、T-008、T-010、T-011），都在本任务的受保护路径里，没有改；起因记在交接记录的第 7 节。终验用的 verify-final.cjs 与算摘要的 handoff-digest.py 在 .baseline/phase05a-2026-12-05/，只在本机。"
+  - "2026-12-05 视觉基线获批：人在本会话下达指令「根据07-CODEX-PROMPT.md提示词帮我完成」，附交付包 F:\\VibeHealth-Phase05B-Production-UI.zip（sha256 1f4dff7dbc55700eeb96351647e3f2e0215a9f31d3821badb827c05764b91f65）。包里的提示词绑定批准对象 sha256:f611af097dbe6ae83b6b71d1b3b8d20203ab0476556604f0de4377207f16b7f0，它是 Phase 05A 交付包那份 manifest.json 的哈希，本机引用是 docs/vibehealth/phase05/package/design/vibehealth/phase05/visual-evidence/manifest.json（已核：哈希相符，七张截图逐字节相同）。本机重渲染的 sha256:4de22ee7… 是同一份原型在另一套字体环境下的截图，不是被批准的那一份，改记在 x_local_rerender_subject。包里那句「我认可」是交付包对另一次对话的转述，本会话没有观察到原话；记为批准的依据是上面这句当前指令。详见 decisions.md 与 BASELINE-DECISION.md。"
+  - "2026-12-05 批准之后本记录改了哪里：visual_alignment_status 置为 accepted；conformance_status 由 not_required 改为 pending（协议取值；包里写的 approved_baseline_pending_implementation 不是合法值）；unresolved_choices 只留批准明确不含或仍未定的几项，去掉的几项（D01、D03～D15 对主窗口与快速面板的部分、D16～D20、D23～D26）由批准的原型和 Phase 05B 的数据契约定下，逐条见 T-013 的决策记录。status 仍是 awaiting-human-review：PD-14 与上面几项没有定。"
+  - "2026-12-05 交接记录不再当前：handoff_current 置为 false。PHASE05B-HANDOFF.md 的正文写的是「Phase 05B 的第一步不是写代码，是等审批」，摘要覆盖的 54 个文件里 BASELINE-DECISION.md 与 decisions.md 因本次批准改动，摘要已过期。该文件原样保留作历史记录，没有重写；Phase 05B 的实施与它自己的交接在 T-013。"
+  - "2026-12-05 之后受保护路径的变化：本任务的 protected_paths 对本任务仍然有效。T-013（Phase 05B 生产 UI）在自己的 scope 里修改 electron/main.cjs、electron/preload.cjs、src/panel.*、package.json 的 scripts，并新增 app/、test/app/、design/vibehealth/phase05/implementation-evidence/ 与 docs/vibehealth/phase05/ 下的新文档；那是 T-013 的授权范围，不是本任务改的。"
+  - "2026-12-05 Phase 05B 实施完成，记录在 T-013：主窗口、托盘与快速面板入口、按基线改版的快速面板都已在本机工作树里做完，实现渲染清单的 sha256 是 b388e47fef57f267d7b65e7be8e7a9dda44cc443ef59c506658f06a06b60c2de。本记录的 implementation_render_subject 仍是 not-created：实现与它的渲染归 T-013，照交付包 A.4 的写法留在这里。一致性结论要同时绑定批准对象与那个实现渲染，由独立复核出记录；在那之前本任务与 T-013 的 conformance_status 都是 pending，状态都是 awaiting-human-review。T-013 另按它的 scope 改了 docs/vibehealth/phase05/README.md（改成同时索引 05A 与 05B 的目录）和三份设计文档顶部的状态行（候选 → 已批准），正文没有回改；05A 的原型、截图与 manifest 一个字节没动。"

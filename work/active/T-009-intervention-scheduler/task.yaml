@@ -1,0 +1,102 @@
+schema_version: 3
+protocol_version: "3.0"
+id: T-009-intervention-scheduler
+status: done
+goal: "VibeHealth Phase 04 干预调度（首个增量）：在 src/intervention 新增独立、可测试的 Intervention Scheduler（候选看板、合并与主行动选择、保护模式门闩、合并窗口、冷却、过期、调度回执草稿、Health + Context 协调器），不接入桌宠正常启动路径。"
+scope:
+  - "src/intervention/：领域模块、调度策略种子与协调器"
+  - "test/intervention/：调度器自动化测试与合成夹具"
+  - "package.json 的 scripts：新增 test:intervention，test 串联 legacy + health + context + intervention"
+  - "docs/vibehealth/phase04/：调度规格、验收矩阵、实现报告（现已归档到 first-increment/ 子目录）"
+  - "docs/vibehealth/phase01/DECISIONS.md：登记 PC-12 与 PD-04、PD-10、PD-11 的实现状态"
+  - "work/active/T-009-intervention-scheduler/：本任务记录与决策记录"
+  - "project/state.yaml：恢复焦点指向本任务"
+  - "README.md：只改测试命令、条数与模块清单"
+  - "tools/make-sheets.js：只给 norm 模式的 NORM_FILE 加纯文件名校验（收尾安全复查要求，见 decisions.md）"
+non_goals:
+  - "不修改 electron 目录与现有正常启动路径"
+  - "不修改 src/health 与 src/context 的既有规则、契约与失败闭合门闩"
+  - "不做 Companion Agent、LLM 接入、桌宠视觉重构或云服务"
+  - "不安装、升级或移除依赖；不改 package-lock.json"
+  - "不定提醒节奏预设值（PD-10 的预设仍待可用性测试）"
+  - "不做界面、真实 state.json 读写与持久化"
+  - "不做无 OS 能力时的手动提醒模式（fallback: manual，留给 Phase 05）"
+  - "不把键鼠活动等同于久坐或真实用眼；不采集键盘内容、用户代码、屏幕截图或未授权个人数据"
+  - "不提交、不推送、不发布，除非用户明确授权"
+  - "不伪造真实 OS 探测、可用性测试或医学审核结果"
+acceptance:
+  - "npm test 退出码 0：旧测试 31、Health 107、Context 53 原样通过；Intervention 新增测试无失败无跳过"
+  - "A15、A17、A20、A22、A23 中属于调度的判定有可执行断言（合成夹具）；A21 由 Health 的行动语义承担并有联调断言"
+  - "协调器发出的调度回执通过 health.contract.validateEvent（fixture 与 release 两种模式）"
+  - "docs/vibehealth/phase04 三份文档齐备，未测项如实标注"
+  - "不擅自提交或推送"
+risk: low
+risk_reasons: [local-reversible]
+protected_paths:
+  - electron
+  - src/scheduler.cjs
+  - src/pet.js
+  - src/pet.html
+  - src/pet.css
+  - src/panel.js
+  - src/panel.html
+  - src/panel.css
+  - src/settings.js
+  - src/settings.html
+  - src/settings.css
+  - src/sprite.js
+  - src/preview.js
+  - src/preview.html
+  - src/preview.css
+  - src/fonts
+  - src/poses
+  - src/health
+  - src/context
+  - assets
+  - tools/build-font.cjs
+  - tools/compare-stand.ps1
+  - tools/zoom-stand.ps1
+  - scripts
+  - test/scheduler.test.cjs
+  - test/figure.test.cjs
+  - test/bubble-font.test.cjs
+  - test/health
+  - test/context
+  - package-lock.json
+  - docs/vibehealth/phase00
+  - docs/vibehealth/phase02
+  - docs/vibehealth/phase03
+  - work/active/T-001-initial
+  - work/active/T-002-pose-anim
+  - work/active/T-003-ui-theme
+  - work/active/T-004-interaction
+  - work/active/T-005-bubble-theme
+  - work/active/T-006-vibehealth-phase01
+  - work/active/T-007-health-engine
+  - work/active/T-008-context-engine
+context_refs:
+  - docs/vibehealth/phase03/PHASE04-HANDOFF.md
+  - docs/vibehealth/phase03/ACCEPTANCE.md
+  - docs/vibehealth/phase02/EVENT-CONTRACT.md
+  - docs/vibehealth/phase02/ENGINE-SPEC.md
+  - docs/vibehealth/phase01/PRD.md
+  - docs/vibehealth/phase01/ACCEPTANCE.md
+  - docs/vibehealth/phase01/DECISIONS.md
+decision_refs:
+  - work/active/T-009-intervention-scheduler/decisions.md
+evidence_refs: []
+external_effects: none
+updated: "2026-12-05"
+notes:
+  - "2026-12-04 人下达指令：「https://github.com/zianai/VibeHealth 帮我克隆该项目到本地，继续开发」。仓库克隆到 E:\\projects\\VibeHealth，main 跟踪 origin/main（51e3d35）。没有交付包；范围取自 PRD §10、EVENT-CONTRACT §10、PHASE04-HANDOFF §2.3–2.4。具体取舍见 decisions.md，都可以被产品负责人改掉。"
+  - "前测（改动前，Node v24.11.1）：legacy 31、Health 107、Context 53，0 失败 0 跳过。改动后 npm test：legacy 31、Health 107、Context 53、Intervention 48，合计 239，0 失败 0 跳过。"
+  - "本工作树执行了 npm ci。GitHub 下载 Electron 二进制只有约 7.5 KB/s，改用 README 建议的 ELECTRON_MIRROR（npmmirror）后 16 秒完成，下载包经 electron 包自带的 checksums.json 校验。Electron 37.10.3 已安装，package-lock.json 未改动。未运行 npm start、selftest、shot 与任何实机探测。"
+  - "npm audit 报 2 个高危（锁定的 Electron 37.10.3 命中一批安全公告）。仓库原有状态，本次未处理：升级依赖会改 package.json 与 lockfile，等产品负责人决定。"
+  - "所有改动只在工作树里，未提交、未推送。Phase 03 的 G31–G37 没有被签收；Phase 04 只做了 Intervention Scheduler 这一半，Companion Agent 与 LLM 没有做。"
+  - "一条要产品侧知道的 Health 既有语义：合并介入只要有一项被确认，介入记录就终结；其余规则的 episode 留在 offered，不会再被发出，直到观测段结束。见 docs/vibehealth/phase04/first-increment/SCHEDULER-SPEC.md §12。"
+  - "范围外的一处加固：收尾安全复查在本轮报了 tools/make-sheets.js:375 的路径穿越。该文件不是本轮写的（与 origin/main 逐字节相同，来自 581e074），但模式属实：环境变量 NORM_FILE 被不加校验地拼进读写路径。按平台安全规则加了 5 行纯文件名校验，node --check 通过；没有运行该工具（会写精灵图）。详见 decisions.md。"
+  - "2026-12-04 稍后：人下达了 Phase 04 正式专项指令，带来交付包，设计与本增量冲突，以交付包为准。后续工作在 T-010-companion-agent（src/companion）。本增量的代码与测试原地保留，没有被改写或删除；三份文档移到 docs/vibehealth/phase04/first-increment/。本任务停在等人审：只剩「是否退役 src/intervention」这一个决定。"
+  - "本任务的 protected_paths 里列了 scripts（当时目录不存在）。T-010 的指令明确要求 scripts/companion-sim.cjs，以后来的指令为准；这条保护不约束 T-010。"
+  - "2026-12-04 稍后（T-011，PC-14）：人指示「按照你的建议推进，并完成未闭环的事项，完成 Phase 05 进入条件」。据此 src/intervention/、test/intervention/ 与 docs/vibehealth/phase04/first-increment/ 已删除。这 20 个文件从未提交过，Git 里没有它们的历史；删除前的字节归档在本机的 .baseline/phase04-closeout-2026-12-04/retired-intervention.tar.gz（不入库）。package.json 的 test:intervention 与它在 test 里的串联一并移除，npm test 现为 31 + 107 + 53 + 75 = 266。"
+  - "上面几条注记里的路径、条数与「未处理」都是当时的情形。其中 first-increment/SCHEDULER-SPEC.md 已不存在；它记的那条 Health 语义（合并介入只要有一项被确认，介入记录就终结）现在记在 docs/vibehealth/phase04/PHASE05-HANDOFF.md §10。上面关于 Electron 37.10.3 安全公告的「未处理」已在 T-011 处理（升到 45.6.1）。"
+  - "本任务唯一剩下的决定（是否退役）已由上面的指令定下，任务就此结束。tools/make-sheets.js 的 5 行加固不受影响，仍然有效。"

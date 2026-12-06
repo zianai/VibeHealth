@@ -1,0 +1,1 @@
+{"exe":"C:\\Users\\<user>\\AppData\\Local\\Temp\\vh-ci-sim-lf\\dist\\win-unpacked\\VibeHealth.exe","arguments":"--selftest","exitCode":1,"timedOut":false,"durationMs":9435,"stdout":"\r\n","stderr":"selftest failed; artifacts in C:\\Users\\<user>\\AppData\\Local\\Temp\\vibehealth-selftest\n"}

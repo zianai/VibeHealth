@@ -1,0 +1,80 @@
+name: Draft Windows GitHub Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag, e.g. v0.1.0
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-draft:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout requested tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Verify tag and package version
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          $version = node -p "require('./package.json').version"
+          $expectedTag = "v$version"
+          if ($env:RELEASE_TAG -ne $expectedTag) {
+            throw "Tag $env:RELEASE_TAG does not match package.json version $expectedTag"
+          }
+          git fetch --tags --force
+          $tagCommit = git rev-list -n 1 $env:RELEASE_TAG
+          $headCommit = git rev-parse HEAD
+          if ($tagCommit -ne $headCommit) {
+            throw "Checked-out HEAD does not match requested tag"
+          }
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Run full test suite
+        run: npm test
+
+      - name: Build Windows x64 installer
+        run: npm run package:win
+
+      - name: Generate SHA256
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem -Path dist -Filter "VibeHealth-Setup-*.exe" -File
+          if ($installer.Count -ne 1) {
+            throw "Expected exactly one VibeHealth NSIS installer; found $($installer.Count)"
+          }
+          $hash = (Get-FileHash -Path $installer[0].FullName -Algorithm SHA256).Hash.ToLower()
+          "$hash  $($installer[0].Name)" | Set-Content -Path dist/SHA256SUMS.txt -Encoding ascii
+
+      - name: Create GitHub draft pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem -Path dist -Filter "VibeHealth-Setup-*.exe" -File
+          gh release create $env:RELEASE_TAG `
+            $installer[0].FullName `
+            dist/SHA256SUMS.txt `
+            --draft `
+            --prerelease `
+            --verify-tag `
+            --title "VibeHealth $env:RELEASE_TAG — Windows Beta" `
+            --notes-file docs/release/RELEASE-NOTES-v0.1.0.md

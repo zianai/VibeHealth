@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-12-06T03:03:40.761Z",
+  "method": "window.pet.quit() from the Quick Panel page through the debugging port",
+  "processesBefore": [
+    42668,
+    44304,
+    45676,
+    45960
+  ],
+  "processesAfter": 0,
+  "goneWithinMs": 860
+}

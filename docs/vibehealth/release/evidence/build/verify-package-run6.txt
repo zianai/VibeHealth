@@ -1,0 +1,25 @@
+
+> vibehealth@0.1.0 verify:package
+> node release/verify-package.cjs
+
+verifying dist\win-unpacked
+OK   every runtime file is packed (40 expected)
+OK   nothing is left unpacked outside the archive
+OK   no unexplained extras in the archive
+OK   no tests, docs, design files, isolated engines or preview pages in the archive
+     archive: 43 files, 1600 KB unpacked
+OK   packaged package.json keeps version 0.1.0 and entry electron/main.cjs
+OK   dev dependencies are not shipped in package.json
+OK   VibeHealth.exe exists
+OK   VibeHealth_wer.dll ships next to the executable (required since Electron 45)
+OK   no auto-update configuration ships (this release has no updater)
+OK   LICENSE.electron.txt ships with the application
+OK   LICENSES.chromium.html ships with the application
+OK   fuse runAsNode is off (wanted off)
+OK   fuse enableNodeOptionsEnvironmentVariable is off (wanted off)
+OK   fuse enableNodeCliInspectArguments is off (wanted off)
+OK   fuse enableEmbeddedAsarIntegrityValidation is on (wanted on)
+OK   fuse onlyLoadAppFromAsar is on (wanted on)
+     fuses: runAsNode=0 enableCookieEncryption=0 enableNodeOptionsEnvironmentVariable=0 enableNodeCliInspectArguments=0 enableEmbeddedAsarIntegrityValidation=1 onlyLoadAppFromAsar=1 loadBrowserProcessSpecificV8Snapshot=0 grantFileProtocolExtraPrivileges=1
+
+package verified

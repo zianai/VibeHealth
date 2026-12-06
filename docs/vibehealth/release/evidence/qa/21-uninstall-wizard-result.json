@@ -1,0 +1,292 @@
+{
+    "sampledAt":  "2026-12-06T10:56:13",
+    "os":  {
+               "caption":  "Microsoft Windows 11 专业版",
+               "architecture":  "64-bit",
+               "build":  "26200",
+               "version":  "10.0.26200"
+           },
+    "session":  {
+                    "inspectorElevated":  true,
+                    "user":  "<machine>\\<user>",
+                    "memberOfAdministrators":  true
+                },
+    "monitors":  [
+                     {
+                         "scale":  1.5,
+                         "primary":  false,
+                         "bounds":  {
+                                        "left":  -2304,
+                                        "right":  0,
+                                        "bottom":  1296,
+                                        "top":  0
+                                    },
+                         "workArea":  {
+                                          "left":  -2304,
+                                          "right":  0,
+                                          "bottom":  1224,
+                                          "top":  0
+                                      },
+                         "effectiveDpi":  144
+                     },
+                     {
+                         "scale":  1.5,
+                         "primary":  true,
+                         "bounds":  {
+                                        "left":  0,
+                                        "right":  3840,
+                                        "bottom":  2160,
+                                        "top":  0
+                                    },
+                         "workArea":  {
+                                          "left":  0,
+                                          "right":  3840,
+                                          "bottom":  2088,
+                                          "top":  0
+                                      },
+                         "effectiveDpi":  144
+                     }
+                 ],
+    "processes":  [
+
+                  ],
+    "deadProcessObjects":  [
+                               41024
+                           ],
+    "windows":  [
+
+                ],
+    "uninstall":  [
+
+                  ],
+    "runKey":  [
+
+               ],
+    "shortcuts":  [
+                      {
+                          "exists":  false,
+                          "path":  "C:\\Users\\<user>\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\VibeHealth.lnk"
+                      },
+                      {
+                          "exists":  false,
+                          "path":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\VibeHealth.lnk"
+                      },
+                      {
+                          "exists":  false,
+                          "path":  "C:\\Users\\<user>\\Desktop\\VibeHealth.lnk"
+                      },
+                      {
+                          "exists":  false,
+                          "path":  "C:\\Users\\Public\\Desktop\\VibeHealth.lnk"
+                      }
+                  ],
+    "installDir":  {
+                       "path":  "C:\\Users\\<user>\\AppData\\Local\\Programs\\VibeHealth QA Test",
+                       "subdirectories":  [
+
+                                          ],
+                       "files":  [
+
+                                 ],
+                       "executable":  null,
+                       "exists":  true
+                   },
+    "userData":  {
+                     "path":  "C:\\Users\\<user>\\AppData\\Roaming\\VibeHealth",
+                     "listing":  [
+                                     {
+                                         "name":  "blob_storage",
+                                         "bytes":  null,
+                                         "modified":  "2026-12-06T10:50:56"
+                                     },
+                                     {
+                                         "name":  "Cache",
+                                         "bytes":  null,
+                                         "modified":  "2026-12-06T10:50:03"
+                                     },
+                                     {
+                                         "name":  "Code Cache",
+                                         "bytes":  null,
+                                         "modified":  "2026-12-06T10:50:03"
+                                     },
+                                     {
+                                         "name":  "DawnGraphiteCache",
+                                         "bytes":  null,
+                                         "modified":  "2026-12-06T10:50:03"
+                                     },
+                                     {
+                                         "name":  "DawnWebGPUCache",
+                                         "bytes":  null,
+                                         "modified":  "2026-12-06T10:50:03"
+                                     },
+                                     {
+                                         "name":  "declarative_performance_observer.db",
+                                         "bytes":  32768,
+                                         "modified":  "2026-12-06T10:50:03"
+                                     },
+                                     {
+                                         "name":  "declarative_performance_observer.db-journal",
+                                         "bytes":  0,
+                                         "modified":  "2026-12-06T10:50:03"
+                                     },
+                                     {
+                                         "name":  "DevToolsActivePort",
+                                         "bytes":  59,
+                                         "modified":  "2026-12-06T10:50:56"
+                                     },
+                                     {
+                                         "name":  "DIPS",
+                                         "bytes":  36864,
+                                         "modified":  "2026-12-06T10:50:27"
+                                     },
+                                     {
+                                         "name":  "Extension State",
+                                         "bytes":  null,
+                                         "modified":  "2026-12-06T10:50:56"
+                                     },
+                                     {
+                                         "name":  "GPUCache",
+                                         "bytes":  null,
+                                         "modified":  "2026-12-06T10:50:03"
+                                     },
+                                     {
+                                         "name":  "GPUPersistentCache",
+                                         "bytes":  null,
+                                         "modified":  "2026-12-06T10:50:03"
+                                     },
+                                     {
+                                         "name":  "GrShaderCache",
+                                         "bytes":  null,
+                                         "modified":  "2026-12-06T10:50:26"
+                                     },
+                                     {
+                                         "name":  "Local State",
+                                         "bytes":  490,
+                                         "modified":  "2026-12-06T10:50:13"
+                                     },
+                                     {
+                                         "name":  "Local Storage",
+                                         "bytes":  null,
+                                         "modified":  "2026-12-06T10:50:03"
+                                     },
+                                     {
+                                         "name":  "Network",
+                                         "bytes":  null,
+                                         "modified":  "2026-12-06T10:50:27"
+                                     },
+                                     {
+                                         "name":  "Preferences",
+                                         "bytes":  57,
+                                         "modified":  "2026-12-06T10:51:06"
+                                     },
+                                     {
+                                         "name":  "Session Storage",
+                                         "bytes":  null,
+                                         "modified":  "2026-12-06T10:51:10"
+                                     },
+                                     {
+                                         "name":  "ShaderCache",
+                                         "bytes":  null,
+                                         "modified":  "2026-12-06T10:50:03"
+                                     },
+                                     {
+                                         "name":  "Shared Dictionary",
+                                         "bytes":  null,
+                                         "modified":  "2026-12-06T10:50:03"
+                                     },
+                                     {
+                                         "name":  "state.json",
+                                         "bytes":  693,
+                                         "modified":  "2026-12-06T10:51:10"
+                                     },
+                                     {
+                                         "name":  "state.json.corrupt-20261206-105056",
+                                         "bytes":  93,
+                                         "modified":  "2026-12-06T10:50:55"
+                                     }
+                                 ],
+                     "state":  {
+                                   "content":  {
+                                                   "settings":  {
+                                                                    "eyeEnabled":  true,
+                                                                    "eyeIntervalMin":  20,
+                                                                    "restSec":  20,
+                                                                    "postponeMin":  5,
+                                                                    "standEnabled":  false,
+                                                                    "standIntervalMin":  60,
+                                                                    "waterEnabled":  false,
+                                                                    "waterIntervalMin":  45,
+                                                                    "bedtimeEnabled":  true,
+                                                                    "bedtime":  "23:00",
+                                                                    "sound":  false,
+                                                                    "openAtLogin":  false
+                                                                },
+                                                   "runtime":  {
+                                                                   "quiet":  false,
+                                                                   "hidden":  false,
+                                                                   "phase":  "idle",
+                                                                   "promptKind":  null,
+                                                                   "preview":  false,
+                                                                   "afterglow":  null,
+                                                                   "afterglowMs":  0,
+                                                                   "restRemainingMs":  0,
+                                                                   "eyeRemainingMs":  1192946,
+                                                                   "standRemainingMs":  3600000,
+                                                                   "waterRemainingMs":  2700000,
+                                                                   "bedtimeDismissedKey":  null,
+                                                                   "welcomed":  true,
+                                                                   "position":  null
+                                                               }
+                                               },
+                                   "path":  "C:\\Users\\<user>\\AppData\\Roaming\\VibeHealth\\state.json",
+                                   "sha256":  "3cdb43d06caead2b00725b65bee9500439a957be6dc67ea78c602f03e9b90b2c",
+                                   "bytes":  693,
+                                   "modified":  "2026-12-06T10:51:10"
+                               }
+                 },
+    "legacyData":  {
+                       "path":  "C:\\Users\\<user>\\AppData\\Roaming\\护眼精灵",
+                       "listing":  {
+                                       "name":  "state.json",
+                                       "bytes":  582,
+                                       "modified":  "2026-12-06T10:49:52"
+                                   },
+                       "state":  {
+                                     "content":  {
+                                                     "settings":  {
+                                                                      "eyeEnabled":  true,
+                                                                      "eyeIntervalMin":  60,
+                                                                      "restSec":  30,
+                                                                      "postponeMin":  10,
+                                                                      "standEnabled":  true,
+                                                                      "standIntervalMin":  90,
+                                                                      "waterEnabled":  false,
+                                                                      "waterIntervalMin":  45,
+                                                                      "bedtimeEnabled":  true,
+                                                                      "bedtime":  "22:30",
+                                                                      "sound":  false,
+                                                                      "openAtLogin":  false
+                                                                  },
+                                                     "runtime":  {
+                                                                     "quiet":  false,
+                                                                     "hidden":  false,
+                                                                     "phase":  "idle",
+                                                                     "promptKind":  null,
+                                                                     "eyeRemainingMs":  3600000,
+                                                                     "standRemainingMs":  5400000,
+                                                                     "waterRemainingMs":  2700000,
+                                                                     "welcomed":  true,
+                                                                     "position":  {
+                                                                                      "x":  5,
+                                                                                      "y":  6
+                                                                                  }
+                                                                 }
+                                                 },
+                                     "path":  "C:\\Users\\<user>\\AppData\\Roaming\\护眼精灵\\state.json",
+                                     "sha256":  "ae3a8eb7bf063f5dc71eec7f29d0e5fd0cf911b148eeda3aa361120326ebc383",
+                                     "bytes":  582,
+                                     "modified":  "2026-12-06T10:49:52"
+                                 }
+                   },
+    "network":  null
+}

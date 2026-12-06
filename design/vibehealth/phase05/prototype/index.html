@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VibeHealth · Phase 05 Design Candidate</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="today">
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><img src="assets/whale-tail.svg" alt=""></div>
+        <div><strong>VibeHealth</strong><small>STAY IN FLOW. STAY WELL.</small></div>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="主导航">
+        <button class="nav-item active" data-target="today"><span class="nav-icon">◷</span>今日 <span class="nav-dot"></span></button>
+        <button class="nav-item" data-target="rhythm"><span class="nav-icon">◌</span>节奏</button>
+        <button class="nav-item" data-target="evidence"><span class="nav-icon">⌁</span>科学依据</button>
+      </nav>
+      <div class="nav-label nav-label-settings">PREFERENCES</div>
+      <nav class="nav-list"><button class="nav-item" data-target="settings"><span class="nav-icon">⚙</span>设置</button></nav>
+      <div class="sidebar-spacer"></div>
+      <div class="local-card"><span class="local-icon">⌂</span><div><strong>本地优先</strong><small>数据留在这台设备</small></div><span class="local-check">✓</span></div>
+      <div class="sidebar-footer">VibeHealth · Design candidate 0.1</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><div class="eyebrow">VIBEHEALTH / DESKTOP COMPANION</div><h1 id="page-title">今天的节奏</h1></div>
+        <div class="top-actions"><span class="local-status"><i></i>本地运行 · 未连接云端</span><button class="avatar-mini" aria-label="更多设置">⋯</button></div>
+      </header>
+
+      <section class="view view-today" data-view-panel="today">
+        <div class="intro-row"><div><h2>晚上好，欢迎回来。</h2><p>我会安静待在角落里，在合适的时候陪你休息。</p></div><span class="demo-tag">演示数据 · 非真实记录</span></div>
+        <div class="overview-grid">
+          <article class="card session-card">
+            <div class="card-kicker"><span>本次会话</span><span class="state-pill"><i></i>电脑活动估计</span></div>
+            <div class="session-number">02<span>h</span>14<span>m</span></div>
+            <p class="subtle">当前观测到的电脑活动时间，不代表实际用眼或久坐时长。</p>
+            <div class="coverage"><div class="coverage-track"><span></span></div><span>观测覆盖示意</span></div>
+            <div class="session-foot"><span>工作窗口已开启</span><span>示例快照</span></div>
+          </article>
+          <article class="card companion-card">
+            <div class="companion-glow"></div>
+            <div class="companion-copy"><span class="eyebrow light">YOUR COMPANION</span><h3>我在这儿。</h3><p>不用一直盯着我。<br>你先专心做自己的事。</p><span class="companion-state"><i></i>安静陪伴中</span></div>
+            <div class="companion-emblem"><img src="assets/whale-tail.svg" alt="鲸尾标记"><small>复用现有角色立绘</small></div>
+          </article>
+        </div>
+        <div class="section-title"><div><h2>健康节奏</h2><p>只呈现当前规则状态，不计算健康分数。</p></div><button class="text-link" data-target="rhythm">管理计划 ↗</button></div>
+        <div class="status-grid">
+          <article class="card status-card"><div class="status-top"><span class="status-icon eye">◎</span><span class="tiny-label">已启用</span></div><h3>眼睛休息</h3><strong>按你的设置</strong><p>下一次检查 · 示例</p></article>
+          <article class="card status-card"><div class="status-top"><span class="status-icon move">↗</span><span class="tiny-label">已启用</span></div><h3>身体活动</h3><strong>等待合适时机</strong><p>设备活动不等于坐姿</p></article>
+          <article class="card status-card"><div class="status-top"><span class="status-icon water">⌁</span><span class="tiny-label muted-label">未启用</span></div><h3>饮水提醒</h3><strong>需要时再开启</strong><p>不推断缺水程度</p></article>
+        </div>
+        <div class="lower-grid">
+          <article class="card next-card">
+            <div class="card-heading"><span class="eyebrow">A GENTLE PAUSE</span><span class="demo-tag">候选干预示意</span></div>
+            <div class="next-content"><div class="next-symbol">↗</div><div><h3>让视线离开屏幕一会儿</h3><p>看看远处，或者起身走几步。你可以现在开始，也可以等方便的时候。</p></div></div>
+            <div class="button-row"><button class="primary-btn">开始休息</button><button class="secondary-btn">稍后</button><button class="quiet-btn">这次先不用</button></div>
+          </article>
+          <article class="card log-card">
+            <div class="card-heading"><h3>本次会话</h3><span class="tiny-label">临时示例</span></div>
+            <div class="timeline"><div class="timeline-item"><i></i><div><strong>电脑活动估计开始</strong><small>14:02 · 设备信号</small></div></div><div class="timeline-item"><i></i><div><strong>休息邀请已展示</strong><small>14:22 · 不代表已完成</small></div></div><div class="timeline-item"><i></i><div><strong>行为尚未确认</strong><small>不记录为未完成</small></div></div></div>
+            <p class="privacy-foot">默认不保存行为历史；此处仅为静态演示。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view view-rhythm" data-view-panel="rhythm" hidden>
+        <div class="intro-row"><div><h2>按你的工作方式安排。</h2><p>这里的间隔是个人提醒设置，不代表医学阈值。</p></div><span class="demo-tag">设置示意</span></div>
+        <div class="rhythm-layout">
+          <div class="card rhythm-list">
+            <div class="rhythm-row"><div class="rule-icon eye">◎</div><div class="rule-copy"><h3>眼睛休息</h3><p>定期离开近距离屏幕，给视线一个小间歇。</p><small>当前规则：已启用 · 用户可随时调整</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+            <div class="rule-divider"></div>
+            <div class="rhythm-row"><div class="rule-icon move">↗</div><div class="rule-copy"><h3>身体活动</h3><p>在工作间歇邀请你站起来或走动一下。</p><small>活动完成需由你确认</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+            <div class="rule-divider"></div>
+            <div class="rhythm-row"><div class="rule-icon water">⌁</div><div class="rule-copy"><h3>饮水提醒</h3><p>水杯在手边时，可以喝几口；不判断缺水。</p><small>可不设置每日目标</small></div><label class="switch"><input type="checkbox"><span></span></label></div>
+            <div class="rule-divider"></div>
+            <div class="rhythm-row"><div class="rule-icon sleep">☾</div><div class="rule-copy"><h3>睡前收尾</h3><p>按你自己设定的计划时间提醒收尾。</p><small>不从关机时间推断睡眠</small></div><label class="switch"><input type="checkbox"><span></span></label></div>
+          </div>
+          <aside class="card rhythm-note"><span class="eyebrow">YOUR ROUTINE</span><h3>留一点空间给自己。</h3><p>你可以随时更改提醒、暂停一段时间，或者完全关闭某项功能。</p><div class="note-line"><span>提醒方式</span><strong>轻声 · 不抢焦点</strong></div><div class="note-line"><span>声音</span><strong>默认关闭</strong></div><div class="note-line"><span>行为记录</span><strong>默认不保存</strong></div><button class="secondary-btn full" data-target="settings">打开设置</button></aside>
+        </div>
+        <div class="footnote-card">科学依据尚在独立复核流程中。此页面显示的是用户配置，不是医学处方或医学认证。</div>
+      </section>
+
+      <section class="view view-evidence" data-view-panel="evidence" hidden>
+        <div class="intro-row"><div><h2>每一项建议，都应该说得清楚。</h2><p>你可以查看提醒的来源、适用范围和目前的审核状态。</p></div><span class="review-tag">医学独立复核未完成</span></div>
+        <div class="evidence-layout">
+          <div class="card evidence-list">
+            <div class="evidence-item selected"><div><span class="evidence-kind">专业学会建议</span><h3>远眺与数字视疲劳</h3><p>20-20-20 属于常见的专业建议；精确频率的试验证据并不一致。</p></div><span class="arrow">→</span></div>
+            <div class="evidence-item"><div><span class="evidence-kind">身体活动指南 / 研究</span><h3>打断久坐与轻度活动</h3><p>减少久坐有权威指南支持；具体提醒频率不是统一安全阈值。</p></div><span class="arrow">→</span></div>
+            <div class="evidence-item"><div><span class="evidence-kind">膳食指南</span><h3>日常饮水</h3><p>饮水需求因人而异，需区分直接饮水与总水摄入。</p></div><span class="arrow">→</span></div>
+            <div class="evidence-item"><div><span class="evidence-kind">睡眠共识</span><h3>规律睡眠</h3><p>一般成年人参考共识不能替代个人医疗建议。</p></div><span class="arrow">→</span></div>
+          </div>
+          <aside class="card evidence-detail"><span class="eyebrow">WHY THIS REMINDER</span><h3>远眺与数字视疲劳</h3><span class="review-tag">待独立医学复核</span><p>这条规则用于提醒你在工作过程中安排短暂的远距离视觉休息。它不用于诊断眼病，也不承诺预防或逆转近视。</p><div class="detail-block"><small>来源类型</small><strong>专业学会建议 / 试验研究</strong></div><div class="detail-block"><small>证据限制</small><strong>精确的间隔和时长尚缺乏一致验证</strong></div><div class="detail-block"><small>产品参数</small><strong>只显示你自己设定的提醒间隔</strong></div><button class="secondary-btn full">查看来源档案</button></aside>
+        </div>
+      </section>
+
+      <section class="view view-settings" data-view-panel="settings" hidden>
+        <div class="intro-row"><div><h2>让它适应你，而不是反过来。</h2><p>隐私、提醒和外观都由你掌控。</p></div><span class="demo-tag">设置界面提案</span></div>
+        <div class="settings-layout">
+          <nav class="settings-nav"><button class="selected">常规</button><button>提醒</button><button>工作与专注</button><button>隐私与数据</button><button>外观与可访问性</button><button>模型与记忆</button></nav>
+          <div class="settings-content">
+            <article class="card setting-card"><div class="setting-heading"><div><h3>电脑活动估计</h3><p>只读取系统活动状态，不读取键盘内容、代码或屏幕。</p></div><label class="switch"><input type="checkbox"><span></span></label></div><div class="setting-help">默认关闭。开启前需要明确授权；拒绝后仍可使用手动工作时段。</div></article>
+            <article class="card setting-card"><div class="setting-heading"><div><h3>手动工作时段</h3><p>由你主动开始和结束，不补算过去的时间。</p></div><button class="secondary-btn">开始工作时段</button></div></article>
+            <article class="card setting-card"><div class="setting-heading"><div><h3>本地行为记录</h3><p>默认关闭。开启后只保存你主动确认的行为；跳过、推迟和关闭不会记入历史。</p></div><label class="switch"><input type="checkbox"><span></span></label></div></article>
+            <article class="card setting-card"><div class="setting-heading"><div><h3>安静时暂停计时</h3><p>旧版本的安静/隐藏语义需要保留并明确迁移，不能擅自改变。</p></div><span class="tiny-label muted-label">待确认迁移策略</span></div></article>
+            <article class="card privacy-card"><div class="privacy-icon">⌂</div><div><h3>你的健康信息留在本机。</h3><p>核心提醒无需账号或云端模型。未来若启用模型或同步，会单独征求授权。</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <footer class="main-footer"><span>VibeHealth · Stay in flow. Stay well.</span><span>Design candidate · Not approved</span></footer>
+    </main>
+  </div>
+
+  <div class="quick-stage" id="quick-stage">
+    <div class="wallpaper-orb orb-a"></div><div class="wallpaper-orb orb-b"></div>
+    <div class="desktop-window"><div class="window-bar"><span></span><span></span><span></span><b>Vibe Coding Workspace</b></div><div class="editor"><aside>EXPLORER<br><br>src<br>　health<br>　context<br>　ui<br><br>package.json</aside><div class="code">const session = createSession();<br><br>const context = getContextSnapshot(state);<br><br>if (context.candidate_gate) {<br>　evaluateHealthRules(context);<br>}<br><br><span>// Working quietly...</span></div></div></div>
+    <div class="quick-card"><div class="quick-head"><div class="brand-mark small"><img src="assets/whale-tail.svg" alt=""></div><div><strong>VibeHealth</strong><small>快速面板</small></div><span class="tiny-label">安静陪伴</span></div><div class="quick-session"><small>本次会话</small><strong>电脑活动估计</strong><span>02h 14m <i>演示数据</i></span></div><div class="quick-rows"><div><span>眼睛休息</span><b>按你的设置</b></div><div><span>身体活动</span><b>等待合适时机</b></div><div><span>饮水</span><b class="muted-label">未启用</b></div></div><button class="primary-btn full">现在休息一下</button><div class="quick-actions"><button>安静一会儿</button><button>打开 VibeHealth</button></div><div class="quick-foot">右键面板 · 不遮挡人物</div></div>
+    <div class="quick-mascot"><div class="mascot-placeholder"><img src="assets/whale-tail.svg" alt="鲸尾标记"></div><span>现有角色立绘保留</span></div>
+    <div class="candidate-stamp">QUICK PANEL · DESIGN CANDIDATE</div>
+  </div>
+
+  <div class="desktop-stage" id="desktop-stage">
+    <div class="desktop-wall"></div>
+    <div class="ide-window"><div class="ide-top"><i></i><i></i><i></i><span>Vibe Coding · Workspace</span></div><div class="ide-body"><aside>PROJECT<br><br>▾ src<br>　▾ health<br>　▾ context<br>　▾ ui<br><br>▾ tests<br><br>README.md</aside><div class="ide-code"><span class="purple">import</span> { createContext } <span class="purple">from</span> './context';<br><br><span class="blue">const</span> snapshot = getContextSnapshot(state);<br><br><span class="green">// keep the user in flow</span><br><br>if (snapshot.device_state === 'UNKNOWN') {<br>　showManualMode();<br>}<br><br><span class="muted-code">Synthetic Agent event · demo only</span></div></div></div>
+    <div class="pet-bubble"><div class="bubble-tail"></div><span class="bubble-label">VIBEHEALTH · COMPANION</span><h3>要不要一起休息一小会儿？</h3><p>你可以看看远处，或者起身走走。我会在这里等你。</p><div class="button-row"><button class="primary-btn">开始休息</button><button class="secondary-btn">稍后</button><button class="quiet-btn">这次先不用</button></div></div>
+    <div class="pet-placeholder"><div class="pet-emblem"><img src="assets/whale-tail.svg" alt="鲸尾品牌标记"></div><span>复用现有蓝发鲸尾桌宠立绘</span></div>
+    <div class="desktop-stamp">DESKTOP COMPANION · DESIGN CANDIDATE</div>
+  </div>
+
+  <div class="candidate-banner">DESIGN CANDIDATE · NOT APPROVED</div>
+  <script src="app.js"></script>
+</body>
+</html>

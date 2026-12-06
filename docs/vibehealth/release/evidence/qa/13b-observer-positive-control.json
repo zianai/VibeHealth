@@ -1,0 +1,17 @@
+{
+    "processName":  "VibeHealth",
+    "observedSeconds":  8,
+    "samples":  64,
+    "processesSeen":  [
+                          12260,
+                          18116,
+                          22552,
+                          41764
+                      ],
+    "endpoints":  [
+                      {
+                          "samples":  64,
+                          "endpoint":  "tcp 127.0.0.1:9333 -\u003e 0.0.0.0:0 (LISTEN) pid 41764"
+                      }
+                  ]
+}

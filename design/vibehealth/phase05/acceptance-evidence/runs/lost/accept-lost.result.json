@@ -1,0 +1,149 @@
+{
+  "run": "lost",
+  "scenario": "lost",
+  "status": "PASSED",
+  "appDir": "E:\\projects\\VibeHealth",
+  "appVersion": "0.1.0",
+  "electron": "45.6.1",
+  "chromium": "156.0.8078.129",
+  "startedAt": "2026-12-05T12:58:46.477Z",
+  "finishedAt": "2026-12-05T12:58:53.180Z",
+  "steps": [
+    {
+      "id": "X01",
+      "title": "带着那个位置的存档启动：桌宠落在哪里、人物还看得见吗；托盘来回一次；最后把它拖回主屏右下角",
+      "status": "PASS",
+      "ms": 5392,
+      "detail": {
+        "saved": {
+          "x": -215,
+          "y": 642,
+          "width": 300,
+          "height": 360
+        },
+        "bounds": {
+          "x": -179,
+          "y": 535,
+          "width": 301,
+          "height": 361
+        },
+        "figure": {
+          "x": -54,
+          "y": 725,
+          "width": 117,
+          "height": 166
+        },
+        "shareOnDisplays": 92.5,
+        "shareOnWorkAreas": 79.1,
+        "afterTray": {
+          "x": -179,
+          "y": 535,
+          "width": 301,
+          "height": 361
+        },
+        "observation": {
+          "id": "O-lost-after-restart",
+          "text": "带着位置 {\"x\":-215,\"y\":642,\"width\":300,\"height\":360} 启动：桌宠窗口在 {\"x\":-179,\"y\":535,\"width\":301,\"height\":361}，人物可见外框 {\"x\":-54,\"y\":725,\"width\":117,\"height\":166}；落在屏幕范围里的部分占 92.5%，没被任务栏挡住的占 79.1%。托盘「先躲起来」再「出来一下」之后窗口还停在原处。"
+        },
+        "restored": {
+          "x": 2248,
+          "y": 1024,
+          "width": 310,
+          "height": 370
+        }
+      }
+    }
+  ],
+  "trayPaths": [
+    {
+      "label": "先躲起来",
+      "path": "tray popup menu, UI Automation Invoke"
+    },
+    {
+      "label": "出来一下",
+      "path": "tray popup menu, UI Automation Invoke"
+    }
+  ],
+  "screenshots": [],
+  "observations": [
+    {
+      "id": "O-lost-after-restart",
+      "text": "带着位置 {\"x\":-215,\"y\":642,\"width\":300,\"height\":360} 启动：桌宠窗口在 {\"x\":-179,\"y\":535,\"width\":301,\"height\":361}，人物可见外框 {\"x\":-54,\"y\":725,\"width\":117,\"height\":166}；落在屏幕范围里的部分占 92.5%，没被任务栏挡住的占 79.1%。托盘「先躲起来」再「出来一下」之后窗口还停在原处。"
+    }
+  ],
+  "requestCount": 13,
+  "seed": {
+    "settings": {
+      "eyeEnabled": true,
+      "eyeIntervalMin": 30,
+      "restSec": 30,
+      "postponeMin": 10,
+      "standEnabled": true,
+      "standIntervalMin": 90,
+      "waterEnabled": true,
+      "waterIntervalMin": 90,
+      "bedtimeEnabled": true,
+      "bedtime": "10:30",
+      "sound": false,
+      "openAtLogin": false
+    },
+    "runtime": {
+      "quiet": false,
+      "hidden": false,
+      "phase": "idle",
+      "promptKind": null,
+      "preview": false,
+      "afterglow": null,
+      "afterglowMs": 0,
+      "restRemainingMs": 0,
+      "eyeRemainingMs": 1434214,
+      "standRemainingMs": 3534214,
+      "waterRemainingMs": 5331363,
+      "bedtimeDismissedKey": null,
+      "welcomed": true,
+      "position": {
+        "x": -215,
+        "y": 642,
+        "width": 300,
+        "height": 360
+      }
+    }
+  },
+  "finalState": {
+    "settings": {
+      "eyeEnabled": true,
+      "eyeIntervalMin": 30,
+      "restSec": 30,
+      "postponeMin": 10,
+      "standEnabled": true,
+      "standIntervalMin": 90,
+      "waterEnabled": true,
+      "waterIntervalMin": 90,
+      "bedtimeEnabled": true,
+      "bedtime": "10:30",
+      "sound": false,
+      "openAtLogin": false
+    },
+    "runtime": {
+      "quiet": false,
+      "hidden": false,
+      "phase": "idle",
+      "promptKind": null,
+      "preview": false,
+      "afterglow": null,
+      "afterglowMs": 0,
+      "restRemainingMs": 0,
+      "eyeRemainingMs": 1431181,
+      "standRemainingMs": 3531181,
+      "waterRemainingMs": 5328330,
+      "bedtimeDismissedKey": null,
+      "welcomed": true,
+      "position": {
+        "x": 2248,
+        "y": 1024,
+        "width": 310,
+        "height": 370
+      }
+    }
+  }
+}

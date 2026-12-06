@@ -1,0 +1,1 @@
+{"settings":{"eyeEnabled":true,"eyeIntervalMin":20,"restSec":20,"postponeMin":5,"standEnabled":false,"standIntervalMin":60,"waterEnabled":false,"waterIntervalMin":45,"bedtimeEnabled":true,"bedtime":"23:00","sound":false,"openAtLogin":false},"runtime":{"quiet":false,"hidden":false,"phase":"idle","promptKind":null}}

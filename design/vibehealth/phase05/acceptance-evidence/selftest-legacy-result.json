@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "notes": [
+    "steps:0,-225,-225,-450,-450,-675",
+    "idle",
+    "sheet:sheet8-loop",
+    "settings",
+    "eye-prompt",
+    "voice-font",
+    "skip",
+    "rest",
+    "bedtime",
+    "stand-static",
+    "quiet",
+    "still:sheet6-loop",
+    "panel",
+    "rows:20 分钟后/已关/已关",
+    "side:left gap:8 figure:118x166",
+    "hit-area",
+    "clickable:15.3% of the window, idle figure 118x166",
+    "panel-edge",
+    "side:above gap:7.71875 figure:148x99",
+    "panel-rest",
+    "panel-quiet",
+    "ambient",
+    "doze/stretch -> idle",
+    "legacy-ui",
+    "no main window; tray and panel entries open the legacy settings window"
+  ]
+}

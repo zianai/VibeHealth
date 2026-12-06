@@ -1,0 +1,2 @@
+# command: npm run selftest:legacy  (electron . --selftest --legacy-ui)
+# date: 2026-12-05T14:48:52+08:00

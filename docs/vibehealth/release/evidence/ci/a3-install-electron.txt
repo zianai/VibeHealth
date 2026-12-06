@@ -1,0 +1,4 @@
+
+> vibehealth@0.1.0 install:electron
+> install-electron
+

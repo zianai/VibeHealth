@@ -1,0 +1,5 @@
+
+> vibehealth@0.1.0 selftest:legacy
+> electron . --selftest --legacy-ui
+
+

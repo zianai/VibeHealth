@@ -1,0 +1,280 @@
+{
+  "captured_at": "2026-12-05T05:46:01.664Z",
+  "scale_factor": 1.5,
+  "renderer_console": {
+    "messages": 0,
+    "problems": 0
+  },
+  "audits": {
+    "app-today": {
+      "route": "today",
+      "title": "今天的节奏 · VibeHealth",
+      "lang": "zh-CN",
+      "landmarks": {
+        "main": 1,
+        "topbarInsideMain": false,
+        "skipTargetIsMain": true
+      },
+      "textCount": 61,
+      "textIssues": [],
+      "unnamed": [],
+      "smallTargets": [],
+      "focusRing": {
+        "active": true,
+        "focusVisible": true,
+        "outline": "solid 2px rgb(61, 81, 126)"
+      },
+      "headings": {
+        "count": 9,
+        "h1": 1,
+        "skipped": []
+      },
+      "ariaCurrent": [
+        "today"
+      ],
+      "liveRegions": [
+        true,
+        true
+      ],
+      "controlCount": 7,
+      "duplicateIds": [],
+      "danglingRefs": []
+    },
+    "app-plan": {
+      "route": "plan",
+      "title": "你的日常节奏 · VibeHealth",
+      "lang": "zh-CN",
+      "landmarks": {
+        "main": 1,
+        "topbarInsideMain": false,
+        "skipTargetIsMain": true
+      },
+      "textCount": 64,
+      "textIssues": [],
+      "unnamed": [],
+      "smallTargets": [],
+      "focusRing": {
+        "active": true,
+        "focusVisible": true,
+        "outline": "solid 2px rgb(61, 81, 126)"
+      },
+      "headings": {
+        "count": 7,
+        "h1": 1,
+        "skipped": []
+      },
+      "ariaCurrent": [
+        "plan"
+      ],
+      "liveRegions": [
+        true,
+        true
+      ],
+      "controlCount": 23,
+      "duplicateIds": [],
+      "danglingRefs": []
+    },
+    "app-evidence": {
+      "route": "evidence",
+      "title": "科学依据 · VibeHealth",
+      "lang": "zh-CN",
+      "landmarks": {
+        "main": 1,
+        "topbarInsideMain": false,
+        "skipTargetIsMain": true
+      },
+      "textCount": 79,
+      "textIssues": [],
+      "unnamed": [],
+      "smallTargets": [],
+      "focusRing": {
+        "active": true,
+        "focusVisible": true,
+        "outline": "solid 2px rgb(61, 81, 126)"
+      },
+      "headings": {
+        "count": 3,
+        "h1": 1,
+        "skipped": []
+      },
+      "ariaCurrent": [
+        "evidence"
+      ],
+      "liveRegions": [
+        true,
+        true
+      ],
+      "controlCount": 16,
+      "duplicateIds": [],
+      "danglingRefs": []
+    },
+    "app-settings": {
+      "route": "settings",
+      "title": "设置 · VibeHealth",
+      "lang": "zh-CN",
+      "landmarks": {
+        "main": 1,
+        "topbarInsideMain": false,
+        "skipTargetIsMain": true
+      },
+      "textCount": 38,
+      "textIssues": [],
+      "unnamed": [],
+      "smallTargets": [],
+      "focusRing": {
+        "active": true,
+        "focusVisible": true,
+        "outline": "solid 2px rgb(61, 81, 126)"
+      },
+      "headings": {
+        "count": 5,
+        "h1": 1,
+        "skipped": []
+      },
+      "ariaCurrent": [
+        "settings"
+      ],
+      "liveRegions": [
+        true,
+        true
+      ],
+      "controlCount": 13,
+      "duplicateIds": [],
+      "danglingRefs": []
+    },
+    "app-today-min": {
+      "route": "today",
+      "title": "今天的节奏 · VibeHealth",
+      "lang": "zh-CN",
+      "landmarks": {
+        "main": 1,
+        "topbarInsideMain": false,
+        "skipTargetIsMain": true
+      },
+      "textCount": 60,
+      "textIssues": [],
+      "unnamed": [],
+      "smallTargets": [],
+      "focusRing": {
+        "active": true,
+        "focusVisible": true,
+        "outline": "solid 2px rgb(61, 81, 126)"
+      },
+      "headings": {
+        "count": 9,
+        "h1": 1,
+        "skipped": []
+      },
+      "ariaCurrent": [
+        "today"
+      ],
+      "liveRegions": [
+        true,
+        true
+      ],
+      "controlCount": 7,
+      "duplicateIds": [],
+      "danglingRefs": []
+    },
+    "app-plan-min": {
+      "route": "plan",
+      "title": "你的日常节奏 · VibeHealth",
+      "lang": "zh-CN",
+      "landmarks": {
+        "main": 1,
+        "topbarInsideMain": false,
+        "skipTargetIsMain": true
+      },
+      "textCount": 64,
+      "textIssues": [],
+      "unnamed": [],
+      "smallTargets": [],
+      "focusRing": {
+        "active": true,
+        "focusVisible": true,
+        "outline": "solid 2px rgb(61, 81, 126)"
+      },
+      "headings": {
+        "count": 7,
+        "h1": 1,
+        "skipped": []
+      },
+      "ariaCurrent": [
+        "plan"
+      ],
+      "liveRegions": [
+        true,
+        true
+      ],
+      "controlCount": 23,
+      "duplicateIds": [],
+      "danglingRefs": []
+    },
+    "app-settings-min": {
+      "route": "settings",
+      "title": "设置 · VibeHealth",
+      "lang": "zh-CN",
+      "landmarks": {
+        "main": 1,
+        "topbarInsideMain": false,
+        "skipTargetIsMain": true
+      },
+      "textCount": 38,
+      "textIssues": [],
+      "unnamed": [],
+      "smallTargets": [],
+      "focusRing": {
+        "active": true,
+        "focusVisible": true,
+        "outline": "solid 2px rgb(61, 81, 126)"
+      },
+      "headings": {
+        "count": 5,
+        "h1": 1,
+        "skipped": []
+      },
+      "ariaCurrent": [
+        "settings"
+      ],
+      "liveRegions": [
+        true,
+        true
+      ],
+      "controlCount": 13,
+      "duplicateIds": [],
+      "danglingRefs": []
+    },
+    "quick-panel": {
+      "route": null,
+      "title": "VibeHealth",
+      "lang": "zh-CN",
+      "landmarks": {
+        "main": 0,
+        "topbarInsideMain": false,
+        "skipTargetIsMain": true
+      },
+      "textCount": 15,
+      "textIssues": [],
+      "unnamed": [],
+      "smallTargets": [],
+      "focusRing": {
+        "active": true,
+        "focusVisible": true,
+        "outline": "solid 2px rgb(253, 248, 239)"
+      },
+      "headings": {
+        "count": 0,
+        "h1": 0,
+        "skipped": []
+      },
+      "ariaCurrent": [],
+      "liveRegions": [
+        false,
+        false
+      ],
+      "controlCount": 6,
+      "duplicateIds": [],
+      "danglingRefs": []
+    }
+  }
+}

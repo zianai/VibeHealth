@@ -1,0 +1,32 @@
+{
+  "settings": {
+    "eyeEnabled": true,
+    "eyeIntervalMin": 45,
+    "restSec": 30,
+    "postponeMin": 10,
+    "standEnabled": true,
+    "standIntervalMin": 90,
+    "waterEnabled": true,
+    "waterIntervalMin": 90,
+    "bedtimeEnabled": true,
+    "bedtime": "22:15",
+    "sound": false,
+    "openAtLogin": false
+  },
+  "runtime": {
+    "quiet": false,
+    "hidden": false,
+    "phase": "idle",
+    "promptKind": null,
+    "preview": false,
+    "afterglow": null,
+    "afterglowMs": 0,
+    "restRemainingMs": 0,
+    "eyeRemainingMs": 1520000,
+    "standRemainingMs": 3620000,
+    "waterRemainingMs": 5360000,
+    "bedtimeDismissedKey": null,
+    "welcomed": true,
+    "position": null
+  }
+}

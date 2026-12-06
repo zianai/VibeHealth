@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "kind": "vibehealth-phase05b-implementation-render",
+  "captured_at": "2026-12-05T05:46:28.381Z",
+  "renderer": "Electron BrowserWindow.capturePage on the real app windows (seeded state, temporary userData)",
+  "repository_head": "51e3d35afd413d9fc8e2048f8820041d7bd6f66b",
+  "app": {
+    "name": "VibeHealth",
+    "version": "0.1.0"
+  },
+  "environment": {
+    "os": "win32 10.0.26200",
+    "arch": "x64",
+    "electron": "45.6.1",
+    "chromium": "156.0.8078.129",
+    "node": "24.23.0"
+  },
+  "display": {
+    "scale_factor": 1.25,
+    "forced_scale_factor": 1.25,
+    "dpi": 120,
+    "dpi_source": "derived from 96 × scale_factor",
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 2457,
+      "height": 1382
+    },
+    "work_area": {
+      "x": 0,
+      "y": 0,
+      "width": 3072,
+      "height": 1671
+    }
+  },
+  "approved_baseline_subject": "sha256:f611af097dbe6ae83b6b71d1b3b8d20203ab0476556604f0de4377207f16b7f0",
+  "renderer_console": {
+    "messages": 0,
+    "warnings_or_errors": 0
+  },
+  "sources": {
+    "app/app.html": "a376de1f50d22bf7527cbc9169962c8c089a9f09bf97e3b2f537c81a62239407",
+    "app/app.css": "444ac0aa5b692ed921611ea4ffce43d813525f9c904f583b8f0574f4f6e8824a",
+    "app/app.js": "ddd9d9c0a488cec2f9a3bc33b599212f47500dcb0cd9f3ea891f03ebb972b1a9",
+    "app/views.js": "7cfa290f0295592a469cc3e7d0c0f2df894f5c72791fe49a364f4ca97d766207",
+    "app/assets/whale-tail.svg": "a109fc9ca2a42a5ef27c20713ba61e6ead560a0da9d8ec1aefc507e198585f08",
+    "electron/app-preload.cjs": "4a085a2159e727799af4ceca608548e2abf4c12b5c8d549e953b9b0ed4c2b585",
+    "electron/main.cjs": "456bdc5d08242dfbe2c97159e0cc0839d75451ae14444a6bc8f44535bb5cc50f",
+    "electron/preload.cjs": "5d7a4f7df615851952a29091b15b9109edf54715000eb20c569f287a62d00184",
+    "src/panel.html": "8a442993cc092aa6ab520ee906e2ad5882c541fe7a27b4c597447ba04b014ac5",
+    "src/panel.css": "a36173045a338366f980a7082a4dc20cb42ed452cf15ac24fe6508caffe05547",
+    "src/panel.js": "547a9b52371a904c96da77e4ddb1573d7950360f9c6bda0dcd7c6c8c3a95145a",
+    "src/pet.html": "59b40e3bfd7ba3182d37952ca38a67ecec12c774e296893571a3442e211d80db",
+    "src/pet.css": "8b670df236f7f1d9aa7e6d3d64cfa7b4de8d4cbc9aa790b218763fe8d4eda4cd",
+    "src/pet.js": "ddf4b81791d08e5b34f550b4036494cec7d242dce0b38cbf75fbe442ba859495",
+    "src/scheduler.cjs": "22c5e047f2fec7b991509eb003ab785d30a1d1135f1eefde2e1a134a880c21ea",
+    "src/health/data/evidence.json": "1ca3fbb215aac79cc6ed564a317bb8279b42a3c4c8a226556939c02faa815d1c"
+  },
+  "seed": {
+    "settings": {
+      "eyeEnabled": true,
+      "eyeIntervalMin": 20,
+      "restSec": 20,
+      "postponeMin": 5,
+      "standEnabled": false,
+      "standIntervalMin": 60,
+      "waterEnabled": false,
+      "waterIntervalMin": 45,
+      "bedtimeEnabled": true,
+      "bedtime": "23:00",
+      "sound": false,
+      "openAtLogin": false
+    },
+    "settings_are_defaults": true,
+    "runtime": {
+      "phase": "afterglow",
+      "quiet": false,
+      "hidden": false,
+      "eyeRemainingMs": 1200000
+    }
+  },
+  "audit": {
+    "file": "measurements.json",
+    "sha256": "3ec8cfb3f436dce146586e10f9a107c97150b6da5659fd478fab0492958e6568"
+  },
+  "screens": [
+    {
+      "view": "today",
+      "file": "app-today.png",
+      "window": "main",
+      "content_size": {
+        "width": 1123,
+        "height": 782
+      },
+      "image_size": {
+        "width": 1404,
+        "height": 978
+      },
+      "bytes": 241368,
+      "sha256": "69650bebec0d7993d5c89b06eb1b96386ca63d85d75fcb2c8ef3604b8b8490f8",
+      "audit": {
+        "text": 61,
+        "controls": 7,
+        "issues": 0
+      },
+      "layout": "default"
+    },
+    {
+      "view": "plan",
+      "file": "app-plan.png",
+      "window": "main",
+      "content_size": {
+        "width": 1123,
+        "height": 782
+      },
+      "image_size": {
+        "width": 1404,
+        "height": 978
+      },
+      "bytes": 201656,
+      "sha256": "f8ae805a9f77876d04b7b58399f2d1c3ba882031ae55a534c4fa9192df765637",
+      "audit": {
+        "text": 64,
+        "controls": 23,
+        "issues": 0
+      },
+      "layout": "default"
+    },
+    {
+      "view": "evidence",
+      "file": "app-evidence.png",
+      "window": "main",
+      "content_size": {
+        "width": 1123,
+        "height": 782
+      },
+      "image_size": {
+        "width": 1404,
+        "height": 978
+      },
+      "bytes": 218221,
+      "sha256": "2f71e079c1b858b164e2846f63e7c33f2f8da0c46e5a9ed13f0839e2ed8fc83d",
+      "audit": {
+        "text": 79,
+        "controls": 16,
+        "issues": 0
+      },
+      "layout": "default"
+    },
+    {
+      "view": "settings",
+      "file": "app-settings.png",
+      "window": "main",
+      "content_size": {
+        "width": 1123,
+        "height": 782
+      },
+      "image_size": {
+        "width": 1404,
+        "height": 978
+      },
+      "bytes": 96958,
+      "sha256": "3e45f438a2fd1854624582e00249213feced4e25e2d0d07203e467e6df2dabc7",
+      "audit": {
+        "text": 38,
+        "controls": 13,
+        "issues": 0
+      },
+      "layout": "default"
+    },
+    {
+      "view": "today",
+      "file": "app-today-min.png",
+      "window": "main",
+      "content_size": {
+        "width": 921,
+        "height": 641
+      },
+      "image_size": {
+        "width": 1152,
+        "height": 802
+      },
+      "bytes": 304779,
+      "sha256": "91511a5f0f297400343ec58aa5045e587dc491aca675dd8a6c28a5feacc59767",
+      "audit": {
+        "text": 60,
+        "controls": 7,
+        "issues": 0
+      },
+      "layout": "minimum"
+    },
+    {
+      "view": "plan",
+      "file": "app-plan-min.png",
+      "window": "main",
+      "content_size": {
+        "width": 921,
+        "height": 641
+      },
+      "image_size": {
+        "width": 1152,
+        "height": 802
+      },
+      "bytes": 228940,
+      "sha256": "9f7c6e7bc9a22b5eac4b4868a1d617faea79dc9feca15fcd491203fa2858386b",
+      "audit": {
+        "text": 64,
+        "controls": 23,
+        "issues": 0
+      },
+      "layout": "minimum"
+    },
+    {
+      "view": "settings",
+      "file": "app-settings-min.png",
+      "window": "main",
+      "content_size": {
+        "width": 921,
+        "height": 641
+      },
+      "image_size": {
+        "width": 1152,
+        "height": 802
+      },
+      "bytes": 183377,
+      "sha256": "52da921ab245e3d55ad5a6d6ca1e7acb44869c4253fe0221761f95183f3ad083",
+      "audit": {
+        "text": 38,
+        "controls": 13,
+        "issues": 0
+      },
+      "layout": "minimum"
+    },
+    {
+      "view": "quick-panel",
+      "file": "quick-panel.png",
+      "window": "companion",
+      "content_size": {
+        "width": 260,
+        "height": 335
+      },
+      "image_size": {
+        "width": 599,
+        "height": 521
+      },
+      "bytes": 118649,
+      "sha256": "767d5ffbc992b63deb0cc0f1b09db8edbac29d7152bbda0ef6398313f77ad42a",
+      "audit": {
+        "text": 15,
+        "controls": 6,
+        "issues": 0
+      },
+      "layout": "panel-on-figure",
+      "card": {
+        "x": 12,
+        "y": 12,
+        "width": 236,
+        "height": 286.1000061035156
+      }
+    },
+    {
+      "view": "desktop-companion",
+      "file": "desktop-companion.png",
+      "window": "companion",
+      "content_size": {
+        "width": 302,
+        "height": 362
+      },
+      "image_size": {
+        "width": 438,
+        "height": 513
+      },
+      "bytes": 52312,
+      "sha256": "e00f52a9c60c7224a1788f7079447d5791c8534269229e9dae39e215f2a3198f",
+      "pet_state": "idle"
+    },
+    {
+      "view": "desktop-companion",
+      "file": "desktop-companion-prompt.png",
+      "window": "companion",
+      "content_size": {
+        "width": 302,
+        "height": 362
+      },
+      "image_size": {
+        "width": 438,
+        "height": 513
+      },
+      "bytes": 81587,
+      "sha256": "ab22aecfff93089dcecbddbda1280b5afaf57e3de4059ce93b33548f8b3b96db",
+      "pet_state": "eye-prompt"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# command: npm run selftest  (electron . --selftest)
+# date: 2026-12-05T14:48:28+08:00
+# userData: %TEMP%\vibehealth-selftest (isolated; applyLogin returns early in this mode; no tray)

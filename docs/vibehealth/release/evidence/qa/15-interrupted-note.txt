@@ -1,0 +1,2 @@
+interrupting: VibeHealth-Setup-0.1.0-x64 pid 49312
+still running: 0

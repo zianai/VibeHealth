@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "kind": "vibehealth-phase05b-implementation-render",
+  "captured_at": "2026-12-05T05:46:14.909Z",
+  "renderer": "Electron BrowserWindow.capturePage on the real app windows (seeded state, temporary userData)",
+  "repository_head": "51e3d35afd413d9fc8e2048f8820041d7bd6f66b",
+  "app": {
+    "name": "VibeHealth",
+    "version": "0.1.0"
+  },
+  "environment": {
+    "os": "win32 10.0.26200",
+    "arch": "x64",
+    "electron": "45.6.1",
+    "chromium": "156.0.8078.129",
+    "node": "24.23.0"
+  },
+  "display": {
+    "scale_factor": 1,
+    "forced_scale_factor": 1,
+    "dpi": 96,
+    "dpi_source": "derived from 96 × scale_factor",
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 3840,
+      "height": 2160
+    },
+    "work_area": {
+      "x": 0,
+      "y": 0,
+      "width": 3840,
+      "height": 2088
+    }
+  },
+  "approved_baseline_subject": "sha256:f611af097dbe6ae83b6b71d1b3b8d20203ab0476556604f0de4377207f16b7f0",
+  "renderer_console": {
+    "messages": 0,
+    "warnings_or_errors": 0
+  },
+  "sources": {
+    "app/app.html": "a376de1f50d22bf7527cbc9169962c8c089a9f09bf97e3b2f537c81a62239407",
+    "app/app.css": "444ac0aa5b692ed921611ea4ffce43d813525f9c904f583b8f0574f4f6e8824a",
+    "app/app.js": "ddd9d9c0a488cec2f9a3bc33b599212f47500dcb0cd9f3ea891f03ebb972b1a9",
+    "app/views.js": "7cfa290f0295592a469cc3e7d0c0f2df894f5c72791fe49a364f4ca97d766207",
+    "app/assets/whale-tail.svg": "a109fc9ca2a42a5ef27c20713ba61e6ead560a0da9d8ec1aefc507e198585f08",
+    "electron/app-preload.cjs": "4a085a2159e727799af4ceca608548e2abf4c12b5c8d549e953b9b0ed4c2b585",
+    "electron/main.cjs": "456bdc5d08242dfbe2c97159e0cc0839d75451ae14444a6bc8f44535bb5cc50f",
+    "electron/preload.cjs": "5d7a4f7df615851952a29091b15b9109edf54715000eb20c569f287a62d00184",
+    "src/panel.html": "8a442993cc092aa6ab520ee906e2ad5882c541fe7a27b4c597447ba04b014ac5",
+    "src/panel.css": "a36173045a338366f980a7082a4dc20cb42ed452cf15ac24fe6508caffe05547",
+    "src/panel.js": "547a9b52371a904c96da77e4ddb1573d7950360f9c6bda0dcd7c6c8c3a95145a",
+    "src/pet.html": "59b40e3bfd7ba3182d37952ca38a67ecec12c774e296893571a3442e211d80db",
+    "src/pet.css": "8b670df236f7f1d9aa7e6d3d64cfa7b4de8d4cbc9aa790b218763fe8d4eda4cd",
+    "src/pet.js": "ddf4b81791d08e5b34f550b4036494cec7d242dce0b38cbf75fbe442ba859495",
+    "src/scheduler.cjs": "22c5e047f2fec7b991509eb003ab785d30a1d1135f1eefde2e1a134a880c21ea",
+    "src/health/data/evidence.json": "1ca3fbb215aac79cc6ed564a317bb8279b42a3c4c8a226556939c02faa815d1c"
+  },
+  "seed": {
+    "settings": {
+      "eyeEnabled": true,
+      "eyeIntervalMin": 20,
+      "restSec": 20,
+      "postponeMin": 5,
+      "standEnabled": false,
+      "standIntervalMin": 60,
+      "waterEnabled": false,
+      "waterIntervalMin": 45,
+      "bedtimeEnabled": true,
+      "bedtime": "23:00",
+      "sound": false,
+      "openAtLogin": false
+    },
+    "settings_are_defaults": true,
+    "runtime": {
+      "phase": "afterglow",
+      "quiet": false,
+      "hidden": false,
+      "eyeRemainingMs": 1200000
+    }
+  },
+  "audit": {
+    "file": "measurements.json",
+    "sha256": "a2dbd6042408ca90f0d97bc34469d98a563a1fd6c0f384f98015e01207bb5c8e"
+  },
+  "screens": [
+    {
+      "view": "today",
+      "file": "app-today.png",
+      "window": "main",
+      "content_size": {
+        "width": 1120,
+        "height": 780
+      },
+      "image_size": {
+        "width": 1120,
+        "height": 780
+      },
+      "bytes": 171813,
+      "sha256": "231a7dccd90c2a384c884147ced53fd8cc7128df07695b76c069c7b8110a733b",
+      "audit": {
+        "text": 61,
+        "controls": 7,
+        "issues": 0
+      },
+      "layout": "default"
+    },
+    {
+      "view": "plan",
+      "file": "app-plan.png",
+      "window": "main",
+      "content_size": {
+        "width": 1120,
+        "height": 780
+      },
+      "image_size": {
+        "width": 1120,
+        "height": 780
+      },
+      "bytes": 139967,
+      "sha256": "7fd4a06d975e4e09967abb57bd639a9d2dd85bed060f5bedfe1e4e9839ada5b1",
+      "audit": {
+        "text": 64,
+        "controls": 23,
+        "issues": 0
+      },
+      "layout": "default"
+    },
+    {
+      "view": "evidence",
+      "file": "app-evidence.png",
+      "window": "main",
+      "content_size": {
+        "width": 1120,
+        "height": 780
+      },
+      "image_size": {
+        "width": 1120,
+        "height": 780
+      },
+      "bytes": 152742,
+      "sha256": "82b4578d034c0b535c8e18030b56f57f4712627d6960c08cf3f4d9d86962edd2",
+      "audit": {
+        "text": 79,
+        "controls": 16,
+        "issues": 0
+      },
+      "layout": "default"
+    },
+    {
+      "view": "settings",
+      "file": "app-settings.png",
+      "window": "main",
+      "content_size": {
+        "width": 1120,
+        "height": 780
+      },
+      "image_size": {
+        "width": 1120,
+        "height": 780
+      },
+      "bytes": 69084,
+      "sha256": "bd5818dafe1662043bb941030825bdc8ab3639e65c81453eafa7559e77cec617",
+      "audit": {
+        "text": 38,
+        "controls": 13,
+        "issues": 0
+      },
+      "layout": "default"
+    },
+    {
+      "view": "today",
+      "file": "app-today-min.png",
+      "window": "main",
+      "content_size": {
+        "width": 920,
+        "height": 640
+      },
+      "image_size": {
+        "width": 920,
+        "height": 640
+      },
+      "bytes": 147439,
+      "sha256": "aecdfd9529ea5042727b291e0f67a9d5e896c20bb486545ed4cd9bd8f8510265",
+      "audit": {
+        "text": 60,
+        "controls": 7,
+        "issues": 0
+      },
+      "layout": "minimum"
+    },
+    {
+      "view": "plan",
+      "file": "app-plan-min.png",
+      "window": "main",
+      "content_size": {
+        "width": 920,
+        "height": 640
+      },
+      "image_size": {
+        "width": 920,
+        "height": 640
+      },
+      "bytes": 81956,
+      "sha256": "483b71c28aeaab76488eb519027cf123dfc6784e38fa017fcc3296887366f0df",
+      "audit": {
+        "text": 64,
+        "controls": 23,
+        "issues": 0
+      },
+      "layout": "minimum"
+    },
+    {
+      "view": "settings",
+      "file": "app-settings-min.png",
+      "window": "main",
+      "content_size": {
+        "width": 920,
+        "height": 640
+      },
+      "image_size": {
+        "width": 920,
+        "height": 640
+      },
+      "bytes": 65250,
+      "sha256": "d9d30b6ceb6bcfcae72c1272c44f181ea0a9b2b1898afa80bdd0acc0a4393ac8",
+      "audit": {
+        "text": 38,
+        "controls": 13,
+        "issues": 0
+      },
+      "layout": "minimum"
+    },
+    {
+      "view": "quick-panel",
+      "file": "quick-panel.png",
+      "window": "companion",
+      "content_size": {
+        "width": 260,
+        "height": 334
+      },
+      "image_size": {
+        "width": 479,
+        "height": 416
+      },
+      "bytes": 81273,
+      "sha256": "502251ce8ab799a9170775d903eb7c3aeed898491fc69da143ef7228f94a8654",
+      "audit": {
+        "text": 15,
+        "controls": 6,
+        "issues": 0
+      },
+      "layout": "panel-on-figure",
+      "card": {
+        "x": 12,
+        "y": 12,
+        "width": 236,
+        "height": 287.28125
+      }
+    },
+    {
+      "view": "desktop-companion",
+      "file": "desktop-companion.png",
+      "window": "companion",
+      "content_size": {
+        "width": 300,
+        "height": 360
+      },
+      "image_size": {
+        "width": 348,
+        "height": 408
+      },
+      "bytes": 35308,
+      "sha256": "5c2f08672cfacb4aeef6a60ce7f8cdb9e364f8a26c6ce0df8036eb70fa70c4f6",
+      "pet_state": "idle"
+    },
+    {
+      "view": "desktop-companion",
+      "file": "desktop-companion-prompt.png",
+      "window": "companion",
+      "content_size": {
+        "width": 300,
+        "height": 360
+      },
+      "image_size": {
+        "width": 348,
+        "height": 408
+      },
+      "bytes": 57181,
+      "sha256": "6a06a69bfa05513983d86b7c2e4e54076a734d53df7b90adb520941147b3d692",
+      "pet_state": "eye-prompt"
+    }
+  ]
+}

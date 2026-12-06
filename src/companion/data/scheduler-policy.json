@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0-draft",
+  "parameter_status": "UX_POLICY_NOT_MEDICAL",
+  "defaults": {"merge_window_ms":300000,"snooze_ms":300000,"cooldown_ms":300000,"startup_cooldown_ms":300000,"offer_ttl_ms":45000,"presenter_ack_timeout_ms":2000,"rolling_window_ms":3600000,"max_auto_offers":3,"max_active_offers":1,"max_candidates_per_offer":3,"max_auto_snooze_retries_per_episode":1,"aging_ms":600000,"model_timeout_ms":1500,"max_model_inflight":1,"max_model_retries":0,"preference_feedback_threshold":3,"max_preference_suggestions_per_session":1,"hydration_merge_opt_in":false,"model_enabled":false,"preference_persistence_opt_in":false,"history_opt_in":false,"sound":false},
+  "bounds":{"snooze_ms":[60000,3600000]},
+  "priority_order":["R06.SLEEP_WIND_DOWN","R03.WORK_BREAK_EXTENDED","R03.WORK_BREAK_SHORT","R02.MOVEMENT_BREAK","R01.EYE_LOOK_AWAY","R04.HYDRATION_CHECK"],
+  "reference_only":["R05.HYDRATION_REFERENCE"],
+  "compatible_break_rules":["R03.WORK_BREAK_EXTENDED","R03.WORK_BREAK_SHORT","R02.MOVEMENT_BREAK","R01.EYE_LOOK_AWAY"],
+  "standalone_rules":["R06.SLEEP_WIND_DOWN"],
+  "constraints":{"no_medical_thresholds":true,"only_current_eligible":true,"no_predicted_due_without_authoritative_api":true,"allow_work_proxy_offer_when_uncertain":false,"one_channel":true,"no_replay":true,"skip_resets_exposure":false,"timer_finishes_health_action":false,"model_can_change_rules":false,"model_can_send_events":false,"live_model_allowed":false,"live_task_hint_allowed":false,"synthetic_release_allowed":false,"persist_health_history_by_default":false,"persist_preferences_by_default":false,"no_network":true}
+}

@@ -1,0 +1,193 @@
+{
+  "run": "main-window-size",
+  "scenario": "main",
+  "status": "PASSED",
+  "appDir": "E:\\projects\\VibeHealth",
+  "appVersion": "0.1.0",
+  "electron": "45.6.1",
+  "chromium": "156.0.8078.129",
+  "startedAt": "2026-12-05T12:38:56.936Z",
+  "finishedAt": "2026-12-05T12:39:16.368Z",
+  "steps": [
+    {
+      "id": "D06",
+      "title": "诊断：主窗口跨屏移动时的尺寸（一步跳 vs 逐步移）",
+      "status": "PASS",
+      "ms": 18131,
+      "detail": {
+        "displays": [
+          {
+            "id": 2189986786,
+            "workArea": {
+              "x": -1536,
+              "y": 0,
+              "width": 1536,
+              "height": 816
+            },
+            "scaleFactor": 1.25
+          },
+          {
+            "id": 825874121,
+            "workArea": {
+              "x": 0,
+              "y": 0,
+              "width": 2560,
+              "height": 1392
+            },
+            "scaleFactor": 1.5
+          }
+        ],
+        "out": [
+          {
+            "label": "primary display, centred",
+            "bounds": {
+              "x": 713,
+              "y": 276,
+              "width": 1135,
+              "height": 818
+            },
+            "content": [
+              1120,
+              780
+            ],
+            "display": "primary",
+            "scale": 1.5
+          },
+          {
+            "label": "secondary display, after one setContentBounds() jump",
+            "bounds": {
+              "x": -1335,
+              "y": -12,
+              "width": 947,
+              "height": 685
+            },
+            "content": [
+              932,
+              648
+            ],
+            "display": "secondary",
+            "scale": 1.25
+          },
+          {
+            "label": "primary again, after one jump back",
+            "bounds": {
+              "x": 711,
+              "y": 270,
+              "width": 1367,
+              "height": 991
+            },
+            "content": [
+              1352,
+              954
+            ],
+            "display": "primary",
+            "scale": 1.5
+          },
+          {
+            "label": "secondary display, after gliding there in 30 setPosition() steps",
+            "bounds": {
+              "x": -1328,
+              "y": 18,
+              "width": 1156,
+              "height": 845
+            },
+            "content": [
+              1142,
+              807
+            ],
+            "display": "secondary",
+            "scale": 1.25
+          },
+          {
+            "label": "primary again, after gliding back",
+            "bounds": {
+              "x": 720,
+              "y": 306,
+              "width": 1424,
+              "height": 1038
+            },
+            "content": [
+              1410,
+              1001
+            ],
+            "display": "primary",
+            "scale": 1.5
+          }
+        ]
+      }
+    }
+  ],
+  "trayPaths": [
+    {
+      "label": "打开 VibeHealth",
+      "path": "menu item click() (fallback)"
+    }
+  ],
+  "screenshots": [],
+  "observations": [],
+  "requestCount": 18,
+  "seed": {
+    "settings": {
+      "eyeEnabled": true,
+      "eyeIntervalMin": 45,
+      "restSec": 30,
+      "postponeMin": 10,
+      "standEnabled": true,
+      "standIntervalMin": 90,
+      "waterEnabled": true,
+      "waterIntervalMin": 90,
+      "bedtimeEnabled": true,
+      "bedtime": "22:15",
+      "sound": false,
+      "openAtLogin": false
+    },
+    "runtime": {
+      "quiet": false,
+      "hidden": false,
+      "phase": "idle",
+      "promptKind": null,
+      "preview": false,
+      "afterglow": null,
+      "afterglowMs": 0,
+      "restRemainingMs": 0,
+      "eyeRemainingMs": 1520000,
+      "standRemainingMs": 3620000,
+      "waterRemainingMs": 5360000,
+      "bedtimeDismissedKey": null,
+      "welcomed": true,
+      "position": null
+    }
+  },
+  "finalState": {
+    "settings": {
+      "eyeEnabled": true,
+      "eyeIntervalMin": 45,
+      "restSec": 30,
+      "postponeMin": 10,
+      "standEnabled": true,
+      "standIntervalMin": 90,
+      "waterEnabled": true,
+      "waterIntervalMin": 90,
+      "bedtimeEnabled": true,
+      "bedtime": "22:15",
+      "sound": false,
+      "openAtLogin": false
+    },
+    "runtime": {
+      "quiet": false,
+      "hidden": false,
+      "phase": "idle",
+      "promptKind": null,
+      "preview": false,
+      "afterglow": null,
+      "afterglowMs": 0,
+      "restRemainingMs": 0,
+      "eyeRemainingMs": 1520000,
+      "standRemainingMs": 3620000,
+      "waterRemainingMs": 5360000,
+      "bedtimeDismissedKey": null,
+      "welcomed": true,
+      "position": null
+    }
+  }
+}

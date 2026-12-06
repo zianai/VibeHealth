@@ -1,0 +1,62 @@
+
+> vibehealth@0.1.0 verify:runtime
+> node release/qa/compare-runtime.cjs node_modules/electron/dist dist/win-unpacked
+
+official: node_modules/electron/dist
+built:    dist/win-unpacked
+
+OK   every Electron runtime file is byte-identical to the official distribution (70 files compared)
+OK   only the application's own files are added (resources/app.asar, resources/elevate.exe, VibeHealth.exe)
+OK   development-only version is not shipped
+OK   development-only resources/default_app.asar is not shipped
+     header: SizeOfImage (2 bytes)
+     header: Resource.Directory.size (3 bytes)
+     header: BaseRelocation.Directory.rva (2 bytes)
+     header: Section[13] .rsrc.virtualSize (3 bytes)
+     header: Section[13] .rsrc.rawSize (2 bytes)
+     header: Section[14] .reloc.virtualAddress (2 bytes)
+     header: Section[14] .reloc.rawPointer (2 bytes)
+OK   the PE header differs only where the rewritten resource section requires it
+     fuse wire: electron.exe v1 [101100011] -> VibeHealth.exe v1 [000011011]
+OK   section .text is identical to electron.exe apart from the fuse wire
+     section .rdata: 5 bytes differ, all in the fuse wire
+OK   section .rdata is identical to electron.exe apart from the fuse wire
+OK   section .data is identical to electron.exe apart from the fuse wire
+OK   section .pdata is identical to electron.exe apart from the fuse wire
+OK   section .eh_fram is identical to electron.exe apart from the fuse wire
+OK   section .fptable is identical to electron.exe apart from the fuse wire
+OK   section .rodata is identical to electron.exe apart from the fuse wire
+OK   section .tls is identical to electron.exe apart from the fuse wire
+OK   section CPADinfo is identical to electron.exe apart from the fuse wire
+OK   section LZMADEC is identical to electron.exe apart from the fuse wire
+OK   section _RDATA is identical to electron.exe apart from the fuse wire
+OK   section malloc_h is identical to electron.exe apart from the fuse wire
+OK   section prot is identical to electron.exe apart from the fuse wire
+OK   section .reloc is identical to electron.exe apart from the fuse wire
+     resources of electron.exe: RT_CURSOR x23 (1/0, 2/0, 3/0, 4/0, 5/0, 6/0, 7/0, 8/0, 9/0, 10/0, 11/0, 12/0, 13/0, 14/0, 15/0, 16/0, 17/0, 18/0, 19/0, 20/0, 21/0, 22/0, 23/0); RT_ICON x4 (1/1033, 2/1033, 3/1033, 4/1033); RT_GROUP_CURSOR x21 (49920/0, 49921/0, 49922/0, 49923/0, 49924/0, 49925/0, 49926/0, 49927/0, 49928/0, 49929/0, 49930/0, 49931/0, 49932/0, 49933/0, 49934/0, 49935/0, 49936/0, 49937/0, 49938/0, 49939/0, 49940/0); RT_GROUP_ICON x1 (1/1033); RT_VERSION x1 (1/1033); RT_MANIFEST x1 (1/1033)
+     resources of VibeHealth.exe: INTEGRITY x1 (ELECTRONASAR/1033); RT_CURSOR x23 (1/0, 2/0, 3/0, 4/0, 5/0, 6/0, 7/0, 8/0, 9/0, 10/0, 11/0, 12/0, 13/0, 14/0, 15/0, 16/0, 17/0, 18/0, 19/0, 20/0, 21/0, 22/0, 23/0); RT_ICON x6 (1/1033, 2/1033, 3/1033, 4/1033, 5/1033, 6/1033); RT_GROUP_CURSOR x21 (49920/0, 49921/0, 49922/0, 49923/0, 49924/0, 49925/0, 49926/0, 49927/0, 49928/0, 49929/0, 49930/0, 49931/0, 49932/0, 49933/0, 49934/0, 49935/0, 49936/0, 49937/0, 49938/0, 49939/0, 49940/0); RT_GROUP_ICON x1 (1/1033); RT_VERSION x1 (1/1033); RT_MANIFEST x1 (1/1033)
+OK   the manifest is byte-identical to the official one
+OK   the manifest asks to run as the invoking user (asInvoker)
+     icons: 6 images from assets\icon.ico (16x16, 32x32, 48x48, 64x64, 128x128, 256x256); 6 icon resources
+OK   every icon in the executable is an image of the icon file, in the same order
+     version: file 0.1.0.0, product 0.1.0.0
+     version string CompanyName = "zianai"
+     version string FileDescription = "VibeHealth"
+     version string FileVersion = "0.1.0"
+     version string InternalName = "VibeHealth"
+     version string LegalCopyright = "Copyright © 2026 zianai"
+     version string OriginalFilename = ""
+     version string ProductName = "VibeHealth"
+     version string ProductVersion = "0.1.0.0"
+     version string SquirrelAwareVersion = "1"
+OK   version information names the product and the version (VibeHealth 0.1.0)
+OK   the company name is the author from package.json (zianai), not the one electron.exe carries (GitHub, Inc.)
+OK   no version string still says what it says in electron.exe
+OK   no version string is a placeholder
+     asar integrity: resources\app.asar SHA256 466a25955c2a469d069fd29b191755fdce77650d599e468aa6a3b3eb9b88c14e
+     asar header sha256 computed here: 466a25955c2a469d069fd29b191755fdce77650d599e468aa6a3b3eb9b88c14e
+OK   the asar integrity resource equals the header hash of resources/app.asar computed here
+OK   no resource type beyond the official ones and the integrity entry
+OK   nothing is appended after the last section (overlay: electron.exe 0 bytes, VibeHealth.exe 0 bytes)
+
+runtime verified

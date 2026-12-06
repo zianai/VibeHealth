@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "rendered_candidate_pending_human_approval",
+  "repository": "https://github.com/zianai/VibeHealth",
+  "audited_head": "51e3d35afd413d9fc8e2048f8820041d7bd6f66b",
+  "renderer": "Chromium headless via Playwright page.set_content (no app/Electron runtime)",
+  "viewport": {
+    "width": 1600,
+    "height": 1000,
+    "device_scale_factor": 1
+  },
+  "prototype": "design/vibehealth/phase05/prototype/index.html",
+  "screenshots": [
+    {
+      "view": "today",
+      "path": "design/vibehealth/phase05/visual-evidence/today.png",
+      "bytes": 288002,
+      "sha256": "20a580eb6e5358a5f2ce2d695034b17fb9d5a6a3d5a3879c47a3119aaf7deec5"
+    },
+    {
+      "view": "rhythm",
+      "path": "design/vibehealth/phase05/visual-evidence/rhythm.png",
+      "bytes": 181259,
+      "sha256": "21e170125548bf5967c0df60547ad4d297145f2d9d606bbb79b5633d3bca6ae1"
+    },
+    {
+      "view": "evidence",
+      "path": "design/vibehealth/phase05/visual-evidence/evidence.png",
+      "bytes": 182191,
+      "sha256": "814019e0866766fd373b47ffcb9e011b176b8c8877bcc0e362f1e48368f5d55a"
+    },
+    {
+      "view": "settings",
+      "path": "design/vibehealth/phase05/visual-evidence/settings.png",
+      "bytes": 144227,
+      "sha256": "9dd102c86323c342a6e4344137d79f53897d98d0332fc4325ef6590c6ae911c6"
+    },
+    {
+      "view": "quick",
+      "path": "design/vibehealth/phase05/visual-evidence/quick.png",
+      "bytes": 368705,
+      "sha256": "1e1ea6e008387a9ef62ec905373fc73a9d00eaefb243f9425eb1ff77308fea9e"
+    },
+    {
+      "view": "desktop",
+      "path": "design/vibehealth/phase05/visual-evidence/desktop.png",
+      "bytes": 367316,
+      "sha256": "70f26529bdb6882f22a6c32b3d2cd3a64df9d08636767eb5d862b91ed824e8f3"
+    },
+    {
+      "view": "overview",
+      "path": "design/vibehealth/phase05/visual-evidence/overview.png",
+      "bytes": 422050,
+      "sha256": "0f7656112c8685c8cd03c1e96aa1fae5bbaf4547ce6e2054acdc3d9bff057049",
+      "derived_from": [
+        "today",
+        "rhythm",
+        "evidence",
+        "settings",
+        "quick",
+        "desktop"
+      ]
+    }
+  ]
+}

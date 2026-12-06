@@ -1,0 +1,301 @@
+T-015 与入口基线的逐文件对照
+
+生成：2026-12-06T10:32:16Z（在本任务其余文件全部定稿之后）
+取文件集合的方式与入口基线相同：git ls-files -c -o --exclude-standard
+入口基线：.baseline/mvp-release-2026-12-05/all-files-before.sha256（390 个文件；只在本机，不进仓库）
+本文件：docs/vibehealth/release/evidence/baseline-compare.txt（在清单里列为自己这一行，不写哈希）
+
+汇总
+  入口基线文件数：390
+  当前文件数：585
+  内容未变：378
+  有改动：12（声明范围之外：0）
+  已不存在：0
+  新增：195（声明范围之外：0）
+  受保护路径：文件 374 个；未经指示被改动或丢失 0 个；经人直接指示改动 1 个；下面新增 0 个
+    tools/make-sheets.js：2026-12-06 人的直接指示，只为解决安全扫描的 5 条高危（T-015 决策 23）
+  结论：除了上面经人直接指示的改动，没有发现范围之外或受保护路径上的变化
+
+有改动的文件（入口 sha256 → 现在 sha256）
+  README.md  94abcf626b7af6676024f49e48d7916fffb866f29d76ca95ffeffe15731c046f -> 2a2bcdf44087497dcbd82a81179826c90505beb72fa8c6b919a76249bd9d887d
+  app/app.html  a376de1f50d22bf7527cbc9169962c8c089a9f09bf97e3b2f537c81a62239407 -> b2e92fde595f4ed2aeff6dbe3ef4f5f95a0943fe0da70c9224816b6592ba5a55
+  electron/main.cjs  456bdc5d08242dfbe2c97159e0cc0839d75451ae14444a6bc8f44535bb5cc50f -> 63ad9fb91d611baa343ec926f3d2788f47f4e867fab3481fc963218ae2f2a90b
+  electron/selftest-app.cjs  12820e0a52ea7c531865ef9c54bb0ae8ad7e6833f47e1b29f7968da4f17bf669 -> 50daaed6f4ea814a22d4ea6769d9440b6d0539bc4216e703708bf99e1854a8f3
+  package-lock.json  507f817bb8d353ab9171042264a3c306d4e6e986a3e937a437f5d0e03cbf9aec -> c0b08f005309fedeaade5c5a16461dead5ba872deeba50ea6c9708fc97f91139
+  package.json  cb50d2c5513933cce1498f504951d97d47edcab03ce214a240044c69d728a6e7 -> 21242952b5a2318a1781250d5e1e224bdd9f0bd05b4e23883c4115e1bda7410c
+  project/state.yaml  a3b2856d396703d280413f194a4925c32bbc4bd8e4d9befc9f15cce3a1acb1e2 -> be9a8c9bcdeec2eee6dd2e9ceb4d45d3b8fe272cd132e008fe306a0cc86d6ae3
+  src/panel.html  8a442993cc092aa6ab520ee906e2ad5882c541fe7a27b4c597447ba04b014ac5 -> 747bb8dcb34bd4c4c4278123b709c5cc9d59613b7074fe6b576135846601e73c
+  src/pet.html  59b40e3bfd7ba3182d37952ca38a67ecec12c774e296893571a3442e211d80db -> d386beb8c0a3bc69d9d669aa6735a3c3dd04fbe0767add6e90257c7feaa127bd
+  src/settings.html  a5d814c19dcad3eb2acdbd3a9b3b4076597ccf225986bc1687b402db4eddc38f -> 2bd68553b4f613a3a4a6e084c7d3b8d47058fad885dbd145de3d327b82581caf
+  test/companion/integration.test.cjs  077797fdf9bc388bb77d2ba87a04935716340ccc8c44c8213f1ef3ba58f47804 -> efb841a58daa2ac98a1fe134861c3c9ff5aa9eccbec33ad70191893aa1b3b039
+  tools/make-sheets.js  2efcf661533becd95c224acd680d980592ee8bfd4723f5fa2b08144c78d49464 -> bd1930a9531e10c25f51045289eb93564efc8a5ffa2d31846b27258ce52dc2fc
+
+已不存在的文件
+  （无）
+
+新增的文件（195）
+  .github/workflows/draft-release.yml
+  .github/workflows/windows-ci.yml
+  LICENSE-DECISION.md
+  PRIVACY.md
+  THIRD-PARTY-NOTICES.md
+  docs/vibehealth/release/BASELINE-AUDIT.md
+  docs/vibehealth/release/ELECTRON-SECURITY-REVIEW.md
+  docs/vibehealth/release/README.md
+  docs/vibehealth/release/RELEASE-NOTES-v0.1.0.md
+  docs/vibehealth/release/WINDOWS-PACKAGING.md
+  docs/vibehealth/release/WINDOWS-QA.md
+  docs/vibehealth/release/evidence/baseline-compare.txt
+  docs/vibehealth/release/evidence/build/installer-run3.sha256
+  docs/vibehealth/release/evidence/build/installer-run4.sha256
+  docs/vibehealth/release/evidence/build/installer-run6.sha256
+  docs/vibehealth/release/evidence/build/package-win-run6.txt
+  docs/vibehealth/release/evidence/build/verify-package-run6.txt
+  docs/vibehealth/release/evidence/build/verify-runtime-run6.txt
+  docs/vibehealth/release/evidence/ci/00-summary-run4.txt
+  docs/vibehealth/release/evidence/ci/00-summary.txt
+  docs/vibehealth/release/evidence/ci/README.txt
+  docs/vibehealth/release/evidence/ci/a1-npm-ci.txt
+  docs/vibehealth/release/evidence/ci/a2-npm-test.txt
+  docs/vibehealth/release/evidence/ci/a2b-npm-test-run4.txt
+  docs/vibehealth/release/evidence/ci/a3-install-electron.txt
+  docs/vibehealth/release/evidence/ci/a4-package-win.txt
+  docs/vibehealth/release/evidence/ci/a5-verify-package.txt
+  docs/vibehealth/release/evidence/ci/a6-verify-runtime.txt
+  docs/vibehealth/release/evidence/ci/a7-packaged-selftest-launch-run3-failed.json
+  docs/vibehealth/release/evidence/ci/a7b-packaged-selftest-launch-run4.json
+  docs/vibehealth/release/evidence/ci/a8-packaged-selftest-result-run3-failed.json
+  docs/vibehealth/release/evidence/ci/a8b-packaged-selftest-result-run4.json
+  docs/vibehealth/release/evidence/ci/a9-installer.sha256
+  docs/vibehealth/release/evidence/ci/a9b-installer-run4.sha256
+  docs/vibehealth/release/evidence/ci/b1-npm-ci.txt
+  docs/vibehealth/release/evidence/ci/b2-npm-test.txt
+  docs/vibehealth/release/evidence/ci/selftest-reruns.tsv
+  docs/vibehealth/release/evidence/icon/assets-icon-ico-largest.png
+  docs/vibehealth/release/evidence/icon/tray-icon-256.png
+  docs/vibehealth/release/evidence/icon/tray-icon-48.png
+  docs/vibehealth/release/evidence/npm-audit-after-adding-electron-builder.json
+  docs/vibehealth/release/evidence/npm-audit-final.json
+  docs/vibehealth/release/evidence/qa/00-before-install.json
+  docs/vibehealth/release/evidence/qa/01-before-install.json
+  docs/vibehealth/release/evidence/qa/02-after-install.json
+  docs/vibehealth/release/evidence/qa/02-install-launch.json
+  docs/vibehealth/release/evidence/qa/03-launch.json
+  docs/vibehealth/release/evidence/qa/03-state-first-launch.json
+  docs/vibehealth/release/evidence/qa/03-targets.txt
+  docs/vibehealth/release/evidence/qa/04-running.json
+  docs/vibehealth/release/evidence/qa/05-after-settings.json
+  docs/vibehealth/release/evidence/qa/05-main-settings-page.txt
+  docs/vibehealth/release/evidence/qa/05-open-at-login-off.txt
+  docs/vibehealth/release/evidence/qa/05-settings-invalid-result.json
+  docs/vibehealth/release/evidence/qa/05-settings-update-result.json
+  docs/vibehealth/release/evidence/qa/05-state-after-update.json
+  docs/vibehealth/release/evidence/qa/05-targets-with-panel-and-settings.txt
+  docs/vibehealth/release/evidence/qa/05b-open-at-login-off.json
+  docs/vibehealth/release/evidence/qa/06-quit-from-pet.txt
+  docs/vibehealth/release/evidence/qa/06-relaunch.json
+  docs/vibehealth/release/evidence/qa/06-state-after-relaunch.json
+  docs/vibehealth/release/evidence/qa/07-interval-5min.json
+  docs/vibehealth/release/evidence/qa/07-pet-prompt.png
+  docs/vibehealth/release/evidence/qa/07-pet-rest.png
+  docs/vibehealth/release/evidence/qa/07-prompt-detected.txt
+  docs/vibehealth/release/evidence/qa/07-prompt-running.json
+  docs/vibehealth/release/evidence/qa/07-start-rest-result.json
+  docs/vibehealth/release/evidence/qa/07-state-after-rest.json
+  docs/vibehealth/release/evidence/qa/07-state-at-prompt.json
+  docs/vibehealth/release/evidence/qa/07-state-at-rest.json
+  docs/vibehealth/release/evidence/qa/07-timer-started.txt
+  docs/vibehealth/release/evidence/qa/07b-after-postpone-timer.json
+  docs/vibehealth/release/evidence/qa/07b-after-skip-timer.json
+  docs/vibehealth/release/evidence/qa/07b-log.txt
+  docs/vibehealth/release/evidence/qa/07b-postpone-result.json
+  docs/vibehealth/release/evidence/qa/07b-skip-result.json
+  docs/vibehealth/release/evidence/qa/08-contextmenu-dispatch.json
+  docs/vibehealth/release/evidence/qa/08-panel-content.json
+  docs/vibehealth/release/evidence/qa/08-panel-open.json
+  docs/vibehealth/release/evidence/qa/09-after-second-instance.json
+  docs/vibehealth/release/evidence/qa/09-hidden.json
+  docs/vibehealth/release/evidence/qa/09-quiet-sample1.json
+  docs/vibehealth/release/evidence/qa/09-quiet-sample2.json
+  docs/vibehealth/release/evidence/qa/09-second-instance-launch.json
+  docs/vibehealth/release/evidence/qa/10-relaunch.json
+  docs/vibehealth/release/evidence/qa/10-running.json
+  docs/vibehealth/release/evidence/qa/10-state-after-relaunch.json
+  docs/vibehealth/release/evidence/qa/11-after-uninstall.json
+  docs/vibehealth/release/evidence/qa/11-state-before-uninstall.json
+  docs/vibehealth/release/evidence/qa/11-uninstall-launch.json
+  docs/vibehealth/release/evidence/qa/11-uninstall-token.json
+  docs/vibehealth/release/evidence/qa/12-after-reinstall.json
+  docs/vibehealth/release/evidence/qa/12-reinstall-launch.json
+  docs/vibehealth/release/evidence/qa/12-reinstall-token.json
+  docs/vibehealth/release/evidence/qa/13-desktop-shortcut-launch.json
+  docs/vibehealth/release/evidence/qa/13-network-observation.json
+  docs/vibehealth/release/evidence/qa/13-running-from-desktop-shortcut.json
+  docs/vibehealth/release/evidence/qa/13-running-from-shortcut.json
+  docs/vibehealth/release/evidence/qa/13-shortcut-launch.json
+  docs/vibehealth/release/evidence/qa/13b-observer-positive-control.json
+  docs/vibehealth/release/evidence/qa/14-after-reinstall-while-running.json
+  docs/vibehealth/release/evidence/qa/14-reinstall-while-running-launch.json
+  docs/vibehealth/release/evidence/qa/14-state-after-reinstall.json
+  docs/vibehealth/release/evidence/qa/15-after-interruption.json
+  docs/vibehealth/release/evidence/qa/15-interrupted-launch.json
+  docs/vibehealth/release/evidence/qa/15-interrupted-note.txt
+  docs/vibehealth/release/evidence/qa/15-launch-after-interruption.txt
+  docs/vibehealth/release/evidence/qa/16-pre-wizard-uninstall.json
+  docs/vibehealth/release/evidence/qa/16-wizard-01-list.txt
+  docs/vibehealth/release/evidence/qa/16-wizard-launch.json
+  docs/vibehealth/release/evidence/qa/17-after-wizard.json
+  docs/vibehealth/release/evidence/qa/17-fresh-before-wizard.json
+  docs/vibehealth/release/evidence/qa/17-wizard-01-install-mode.png
+  docs/vibehealth/release/evidence/qa/17-wizard-01-install-mode.txt
+  docs/vibehealth/release/evidence/qa/17-wizard-02-custom-dir.txt
+  docs/vibehealth/release/evidence/qa/17-wizard-02-directory.png
+  docs/vibehealth/release/evidence/qa/17-wizard-02-list.txt
+  docs/vibehealth/release/evidence/qa/17-wizard-03-finish.png
+  docs/vibehealth/release/evidence/qa/17-wizard-03-list.txt
+  docs/vibehealth/release/evidence/qa/17-wizard-04-list.txt
+  docs/vibehealth/release/evidence/qa/17-wizard-launch.json
+  docs/vibehealth/release/evidence/qa/18-after-migration.json
+  docs/vibehealth/release/evidence/qa/18-launch.json
+  docs/vibehealth/release/evidence/qa/18-legacy-fixture-sha256-before.txt
+  docs/vibehealth/release/evidence/qa/18-legacy-fixture.json
+  docs/vibehealth/release/evidence/qa/18-state-after-migration.json
+  docs/vibehealth/release/evidence/qa/19-position-after-restart.json
+  docs/vibehealth/release/evidence/qa/19-position-before-restart.json
+  docs/vibehealth/release/evidence/qa/19-position-set.json
+  docs/vibehealth/release/evidence/qa/20-corrupt-preserved-state.txt
+  docs/vibehealth/release/evidence/qa/20-corrupt-sha256.txt
+  docs/vibehealth/release/evidence/qa/20-launch.json
+  docs/vibehealth/release/evidence/qa/20-state-after-corruption.json
+  docs/vibehealth/release/evidence/qa/20-state-before-corruption.json
+  docs/vibehealth/release/evidence/qa/21-after-uninstall-wizard-attempt.json
+  docs/vibehealth/release/evidence/qa/21-uninstall-wizard-01.txt
+  docs/vibehealth/release/evidence/qa/21-uninstall-wizard-launch.json
+  docs/vibehealth/release/evidence/qa/21-uninstall-wizard-result.json
+  docs/vibehealth/release/evidence/qa/22-after-uninstall-wizard.json
+  docs/vibehealth/release/evidence/qa/22-before-uninstall-wizard.json
+  docs/vibehealth/release/evidence/qa/22-reinstall-for-uninstall-wizard.json
+  docs/vibehealth/release/evidence/qa/22-uninstall-wizard-01-welcome.png
+  docs/vibehealth/release/evidence/qa/22-uninstall-wizard-01.txt
+  docs/vibehealth/release/evidence/qa/22-uninstall-wizard-02.txt
+  docs/vibehealth/release/evidence/qa/22-uninstall-wizard-03-finish.png
+  docs/vibehealth/release/evidence/qa/22-uninstall-wizard-03.txt
+  docs/vibehealth/release/evidence/qa/23-after-cleanup.json
+  docs/vibehealth/release/evidence/qa/24-quit-check.json
+  docs/vibehealth/release/evidence/qa/24-reinstall-for-quit-check.json
+  docs/vibehealth/release/evidence/regression/make-sheets-guard-check.txt
+  docs/vibehealth/release/evidence/regression/npm-test-before-hardening.txt
+  docs/vibehealth/release/evidence/regression/npm-test-final.txt
+  docs/vibehealth/release/evidence/regression/selftest-final.txt
+  docs/vibehealth/release/evidence/regression/selftest-legacy-final.txt
+  docs/vibehealth/release/evidence/regression/selftest-legacy-result-before-hardening.json
+  docs/vibehealth/release/evidence/regression/selftest-legacy-result-final.json
+  docs/vibehealth/release/evidence/regression/selftest-result-before-hardening.json
+  docs/vibehealth/release/evidence/regression/selftest-result-final.json
+  docs/vibehealth/release/evidence/smoke/packaged-legacy-selftest-result-run6.json
+  docs/vibehealth/release/evidence/smoke/packaged-selftest-result-run6.json
+  docs/vibehealth/release/evidence/smoke/smoke-packaged-legacy-run6.json
+  docs/vibehealth/release/evidence/smoke/smoke-packaged-refuseshot-run6.json
+  docs/vibehealth/release/evidence/smoke/smoke-packaged-refuseshotapp-run6.json
+  docs/vibehealth/release/evidence/smoke/smoke-packaged-selftest-run6.json
+  docs/vibehealth/release/evidence/smoke/smoke-packaged-tampered-run6.json
+  docs/vibehealth/release/package/.github/workflows/draft-release.yml
+  docs/vibehealth/release/package/.github/workflows/windows-ci.yml
+  docs/vibehealth/release/package/MANIFEST.json
+  docs/vibehealth/release/package/README.md
+  docs/vibehealth/release/package/docs/01-RELEASE-PLAN.md
+  docs/vibehealth/release/package/docs/02-TASK-BREAKDOWN.md
+  docs/vibehealth/release/package/docs/03-WINDOWS-PACKAGING.md
+  docs/vibehealth/release/package/docs/04-GITHUB-ACTIONS.md
+  docs/vibehealth/release/package/docs/05-WINDOWS-QA.md
+  docs/vibehealth/release/package/docs/06-LEGAL-PRIVACY-AND-RELEASE-GATES.md
+  docs/vibehealth/release/package/docs/07-RELEASE-NOTES-TEMPLATE.md
+  docs/vibehealth/release/package/docs/08-CODEX-PROMPT.md
+  electron/ipc-policy.cjs
+  electron/state-store.cjs
+  release/qa/compare-runtime.cjs
+  release/qa/drive.cjs
+  release/qa/inspect.ps1
+  release/qa/observe-network.ps1
+  release/qa/run-packaged.ps1
+  release/qa/run-restricted.ps1
+  release/qa/start.ps1
+  release/qa/wizard.ps1
+  release/runtime-inventory.cjs
+  release/verify-package.cjs
+  test/release/ipc-policy.test.cjs
+  test/release/package.test.cjs
+  test/release/state-store.test.cjs
+  work/active/T-015-mvp-release-windows/decisions.md
+  work/active/T-015-mvp-release-windows/handoff.md
+  work/active/T-015-mvp-release-windows/task.yaml
+
+task.yaml 的 protected_paths（逐项）
+  AGENTS.md  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  src/health  入口 13 个文件，改动或丢失 0 个；新增 0 个
+  src/context  入口 15 个文件，改动或丢失 0 个；新增 0 个
+  src/companion  入口 18 个文件，改动或丢失 0 个；新增 0 个
+  src/scheduler.cjs  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  src/pet.js  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  src/pet.css  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  src/sprite.js  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  src/panel.js  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  src/panel.css  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  src/settings.js  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  src/settings.css  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  src/preview.js  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  src/preview.html  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  src/preview.css  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  src/poses  入口 16 个文件，改动或丢失 0 个；新增 0 个
+  src/fonts  入口 4 个文件，改动或丢失 0 个；新增 0 个
+  assets  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  electron/figure.cjs  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  electron/icon.cjs  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  electron/preload.cjs  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  electron/app-preload.cjs  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  app/app.js  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  app/app.css  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  app/views.js  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  app/routes.cjs  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  app/settings-policy.cjs  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  app/snapshot.cjs  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  app/evidence-index.cjs  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  app/assets  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  tools  入口 4 个文件，改动或丢失 1 个（tools/make-sheets.js 经人直接指示改动）；新增 0 个
+  scripts  入口 2 个文件，改动或丢失 0 个；新增 0 个
+  test/health  入口 11 个文件，改动或丢失 0 个；新增 0 个
+  test/context  入口 7 个文件，改动或丢失 0 个；新增 0 个
+  test/companion/boundary.test.cjs  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  test/companion/fixtures  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  test/companion/helpers.cjs  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  test/companion/policy-templates.test.cjs  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  test/companion/purity.test.cjs  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  test/companion/scenario-core.test.cjs  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  test/companion/scenario-lifecycle.test.cjs  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  test/companion/scenario-model.test.cjs  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  test/app  入口 6 个文件，改动或丢失 0 个；新增 0 个
+  design/vibehealth/phase05/implementation-evidence  入口 36 个文件，改动或丢失 0 个；新增 0 个
+  design/vibehealth/phase05/acceptance-evidence  入口 83 个文件，改动或丢失 0 个；新增 0 个
+  design/vibehealth/phase05/prototype  入口 4 个文件，改动或丢失 0 个；新增 0 个
+  design/vibehealth/phase05/visual-evidence  入口 9 个文件，改动或丢失 0 个；新增 0 个
+  design/vibehealth/phase05/tools  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  docs/vibehealth/phase00  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  docs/vibehealth/phase01  入口 5 个文件，改动或丢失 0 个；新增 0 个
+  docs/vibehealth/phase02  入口 6 个文件，改动或丢失 0 个；新增 0 个
+  docs/vibehealth/phase03  入口 7 个文件，改动或丢失 0 个；新增 0 个
+  docs/vibehealth/phase04  入口 14 个文件，改动或丢失 0 个；新增 0 个
+  docs/vibehealth/phase05  入口 55 个文件，改动或丢失 0 个；新增 0 个
+  work/active/T-001-initial  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  work/active/T-002-pose-anim  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  work/active/T-003-ui-theme  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  work/active/T-004-interaction  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  work/active/T-005-bubble-theme  入口 1 个文件，改动或丢失 0 个；新增 0 个
+  work/active/T-006-vibehealth-phase01  入口 2 个文件，改动或丢失 0 个；新增 0 个
+  work/active/T-007-health-engine  入口 2 个文件，改动或丢失 0 个；新增 0 个
+  work/active/T-008-context-engine  入口 2 个文件，改动或丢失 0 个；新增 0 个
+  work/active/T-009-intervention-scheduler  入口 2 个文件，改动或丢失 0 个；新增 0 个
+  work/active/T-010-companion-agent  入口 2 个文件，改动或丢失 0 个；新增 0 个
+  work/active/T-011-phase04-closeout  入口 2 个文件，改动或丢失 0 个；新增 0 个
+  work/active/T-012-desktop-experience  入口 2 个文件，改动或丢失 0 个；新增 0 个
+  work/active/T-013-phase05b-production-ui  入口 3 个文件，改动或丢失 0 个；新增 0 个
+  work/active/T-014-phase05b-acceptance  入口 2 个文件，改动或丢失 0 个；新增 0 个

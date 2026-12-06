@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
+  <!-- Frame counts and durations are inline style attributes (sprite.js), so inline styles are allowed; scripts are not, and nothing loads over the network -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <title>VibeHealth</title>
   <link rel="stylesheet" href="pet.css" />
 </head>

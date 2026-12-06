@@ -1,0 +1,25 @@
+
+> vibehealth@0.1.0 package:win
+> electron-builder --win nsis --x64 --publish never
+
+  • electron-builder  version=26.18.1 os=10.0.26200
+  • loaded configuration  file=package.json ("build" field)
+  • executing @electron/rebuild  electronVersion=45.6.1 arch=x64 buildFromSource=false workspaceRoot=C:\Users\<user>\AppData\Local\Temp\vh-ci-sim-lf projectDir=./ appDir=./
+  • installing native dependencies  arch=x64
+  • completed installing native dependencies
+  • packaging       platform=win32 arch=x64 electron=45.6.1 appOutDir=dist\win-unpacked
+  • downloaded      label=electron progress=100%
+  • downloaded electron zip extracted successfully  output=C:\Users\<user>\AppData\Local\Temp\vh-ci-sim-lf\dist\win-unpacked
+  • searching for node modules  pm=npm searchDir=C:\Users\<user>\AppData\Local\Temp\vh-ci-sim-lf
+  • no node modules found in collection, trying next search directory  pm=npm searchDir=C:\Users\<user>\AppData\Local\Temp\vh-ci-sim-lf
+  • searching for node modules  pm=traversal searchDir=C:\Users\<user>\AppData\Local\Temp\vh-ci-sim-lf
+  • using manual traversal of node_modules to build dependency tree
+  • no node modules found in collection, trying next search directory  pm=traversal searchDir=C:\Users\<user>\AppData\Local\Temp\vh-ci-sim-lf
+  • no node modules returned while searching directories  searchDirectories=[""]
+  • updating asar integrity executable resource  executablePath=dist\win-unpacked\VibeHealth.exe
+  • executing @electron/fuses  electronPath=dist\win-unpacked\VibeHealth.exe
+  • no code signing certificate configured, signing is skipped  path=dist\win-unpacked\VibeHealth.exe
+  • building        target=nsis file=dist\VibeHealth-Setup-0.1.0-x64.exe archs=x64 oneClick=false perMachine=false
+  • no code signing certificate configured, signing is skipped  path=C:\Users\<user>\AppData\Local\Temp\t-fuswV5\elevate-staging-1\resources\elevate.exe
+  • no code signing certificate configured, signing is skipped  path=dist\VibeHealth-Setup-0.1.0-x64.__uninstaller.exe
+  • no code signing certificate configured, signing is skipped  path=dist\VibeHealth-Setup-0.1.0-x64.exe

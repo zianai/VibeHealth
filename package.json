@@ -4,17 +4,98 @@
   "version": "0.1.0",
   "private": true,
   "description": "安静待在角落的桌面健康伴侣",
+  "author": "zianai",
   "main": "electron/main.cjs",
   "scripts": {
     "start": "electron .",
-    "test": "npm run test:legacy && npm run test:health && npm run test:context",
+    "test": "npm run test:legacy && npm run test:health && npm run test:context && npm run test:companion && npm run test:app && npm run test:release",
     "test:legacy": "node --test test/scheduler.test.cjs test/figure.test.cjs test/bubble-font.test.cjs",
     "test:health": "node --test test/health/time.test.cjs test/health/modes.test.cjs test/health/rules.test.cjs test/health/lifecycle.test.cjs test/health/calendar.test.cjs test/health/registry.test.cjs test/health/contract.test.cjs test/health/migration.test.cjs test/health/explain.test.cjs",
     "test:context": "node --test test/context/purity.test.cjs test/context/policy.test.cjs test/context/fixtures.test.cjs test/context/adapter.test.cjs test/context/bridge.test.cjs",
+    "test:companion": "node --test test/companion/purity.test.cjs test/companion/policy-templates.test.cjs test/companion/scenario-core.test.cjs test/companion/scenario-lifecycle.test.cjs test/companion/scenario-model.test.cjs test/companion/boundary.test.cjs test/companion/integration.test.cjs",
+    "test:app": "node --test test/app/routes.test.cjs test/app/settings-policy.test.cjs test/app/snapshot.test.cjs test/app/evidence-index.test.cjs test/app/ipc-policy.test.cjs test/app/contracts.test.cjs",
+    "test:release": "node --test test/release/ipc-policy.test.cjs test/release/state-store.test.cjs test/release/package.test.cjs",
+    "sim:companion": "node scripts/companion-sim.cjs",
     "shot": "electron . --shot",
-    "selftest": "electron . --selftest"
+    "shot:app": "electron . --shot-app",
+    "selftest": "electron . --selftest",
+    "selftest:legacy": "electron . --selftest --legacy-ui",
+    "install:electron": "install-electron",
+    "package:win": "electron-builder --win nsis --x64 --publish never",
+    "verify:package": "node release/verify-package.cjs",
+    "verify:runtime": "node release/qa/compare-runtime.cjs node_modules/electron/dist dist/win-unpacked"
   },
   "devDependencies": {
-    "electron": "37.10.3"
+    "electron": "45.6.1",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "com.vibehealth.app",
+    "productName": "VibeHealth",
+    "asar": true,
+    "publish": null,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**",
+      "app/**",
+      "src/scheduler.cjs",
+      "src/sprite.js",
+      "src/pet.html",
+      "src/pet.js",
+      "src/pet.css",
+      "src/panel.html",
+      "src/panel.js",
+      "src/panel.css",
+      "src/settings.html",
+      "src/settings.js",
+      "src/settings.css",
+      "src/poses/stretch.png",
+      "src/poses/stand.png",
+      "src/poses/sip.png",
+      "src/poses/sheets/idle.png",
+      "src/poses/sheets/still.png",
+      "src/poses/sheets/sleep.png",
+      "src/poses/sheets/rub.png",
+      "src/poses/sheets/look.png",
+      "src/fonts/**",
+      "src/health/data/evidence.json"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "VibeHealth-Setup-${version}-${arch}.${ext}",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "selectPerMachineByDefault": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "differentialPackage": false,
+      "installerLanguages": [
+        "zh_CN",
+        "en_US"
+      ],
+      "language": "2052"
+    }
   }
 }

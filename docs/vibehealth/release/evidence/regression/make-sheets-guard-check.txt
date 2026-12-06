@@ -1,0 +1,76 @@
+T-015：tools/make-sheets.js 的路径校验与选姿态写法的检查（2026-12-06，决策 23）
+
+做法：不加载 Electron，把这个文件里相关的几段源码原样取出来执行（检查脚本只在本机：.baseline/mvp-release-2026-12-05/tools/make-sheets-guard-check.cjs）。
+写入被替换成了只记录不落盘；下面的「写入」没有真的发生。
+
+OK   fileUrl: 9 of 9 real inputs give exactly the same result as before (8 pose images, 9 job references)
+OK   fileUrl still returns a file:/// URL with forward slashes
+OK   fileUrl accepts an absolute path inside the project -> file:///…/package.json
+OK   fileUrl rejects ""
+OK   fileUrl rejects "   "
+OK   fileUrl rejects "../package.json"
+OK   fileUrl rejects "src/../../Windows/win.ini"
+OK   fileUrl rejects "src/poses/../../../AGENTS.md"
+OK   fileUrl rejects "E:\\projects"
+OK   fileUrl rejects "E:\\projects\\package.json"
+OK   fileUrl rejects "/etc/passwd"
+OK   fileUrl rejects "C:win.ini"
+OK   fileUrl rejects "."
+OK   fileUrl rejects non-string undefined
+OK   fileUrl rejects non-string null
+OK   fileUrl rejects non-string 42
+OK   fileUrl rejects non-string {}
+OK   fileUrl still accepts an ordinary relative path
+OK   savePng accepts grid-overlay.png
+OK   savePng accepts norm-preview.png
+OK   savePng accepts diff-idle-vs-still.png
+OK   savePng accepts mask-overlay.png
+OK   savePng accepts debug-motion.png
+OK   savePng accepts debug-masks.png
+OK   savePng accepts debug-blink-face.png
+OK   savePng accepts debug-base-face.png
+OK   savePng accepts debug-strand.png
+OK   savePng accepts debug-left.png
+OK   savePng accepts debug-left-last.png
+OK   savePng accepts debug-right.png
+OK   savePng accepts debug-hem.png
+OK   savePng accepts debug-hem-f0.png
+OK   savePng accepts frame-0.png
+OK   savePng accepts sheet-0.png
+OK   savePng accepts sheet-idle.png
+OK   savePng accepts sheet-still.png
+OK   savePng accepts sheet-stretch.png
+OK   savePng wrote every accepted name into tools/out (19 writes, nothing really written)
+OK   savePng rejects "../sheet.png"
+OK   savePng rejects "sub/sheet.png"
+OK   savePng rejects ".."
+OK   savePng rejects "."
+OK   savePng rejects ""
+OK   savePng rejects "a b.png"
+OK   savePng rejects "sheet.png/"
+OK   savePng rejects "sheet.png\\..\\x"
+OK   savePng rejects ".hidden"
+OK   savePng rejects "x.png\u0000"
+OK   savePng rejects "sheet.png\n"
+OK   savePng rejects non-string undefined
+OK   savePng rejects non-string null
+OK   savePng rejects non-string 7
+OK   pose selection: 87 of 87 command lines select the same job and the same name as the previous implementation (7 poses; includes every ordered pair of two names)
+OK   pose name comes from the table: build idle -> idle
+
+all checks passed
+
+端到端（Electron 45.6.1，analyze 模式，只往被 Git 忽略的 tools/out/ 写调试图；最终代码上跑的）
+  启动正常；三处 fileUrl 调用（src/poses/idle.png 两次、src/poses/still.png 一次）都成功加载，算出了差异统计；
+  savePng(page, 'diff-idle-vs-still.png', …) 成功写出文件。
+  随后程序以退出码 3 中止：ReferenceError: IDLE is not defined（analyze 模式的脚本引用了一个从未定义的常量）。
+  这个缺陷在上一个提交的版本里就有（当时在第 440–464 行），与本次改动无关，本次没有修。
+  运行生成的 tools/out/diff-idle-vs-still.png 与 tools/out 目录已在运行后删除。
+
+代码安全防护的 Git 门禁（提交前的 L3 检查，用 git commit --dry-run 试的，没有产生提交）
+  改动前：对这个文件报 5 条高危（fileUrl 的 4 处调用、savePng 的 1 处调用，都判成路径穿越入口）。
+  只给 fileUrl、savePng 两个函数加校验之后：仍然 5 条。在调用处套 path.basename、加目录比对之后：仍然 5 条。
+  把 measure 模式里一个与环境变量同名的循环变量改名之后：4 条。
+  再让选姿态名、norm 取文件名的值只来自常量表和目录清单（不用闭包去挑）之后：0 条，门禁放行。
+  门禁放行时附带的说明：这次扫描没有得到完整结论（library_source/library_source_file_too_large、callgraph/callgraph_fact_partial），
+  是按兼容策略放行的；不能据此说项目是安全的。

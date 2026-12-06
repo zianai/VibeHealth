@@ -1,0 +1,3 @@
+page	设置 · VibeHealth	file:///C:/Users/<user>/AppData/Local/Programs/VibeHealth/resources/app.asar/app/app.html
+page	VibeHealth	file:///C:/Users/<user>/AppData/Local/Programs/VibeHealth/resources/app.asar/src/panel.html
+page	VibeHealth	file:///C:/Users/<user>/AppData/Local/Programs/VibeHealth/resources/app.asar/src/pet.html

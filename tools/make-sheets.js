@@ -144,9 +144,32 @@ const POSE_JOBS = {
     feetGuardY: 312,
   },
 }
-const JOB = POSE_JOBS[process.argv.map(a => POSE_JOBS[a] && a).filter(Boolean)[0] || ''] || null
+// 姿态名只从姿态表的键里选：命令行参数只用来比较，不把参数本身当作名字用。顺序仍以命令行为准。
+const JOB_NAMES = Object.keys(POSE_JOBS)
+let JOB_NAME = ''
+for (const argument of process.argv) {
+  for (const poseKey of JOB_NAMES) {
+    if (poseKey === argument) {
+      JOB_NAME = poseKey
+      break
+    }
+  }
+  if (JOB_NAME) break
+}
+const JOB = POSE_JOBS[JOB_NAME] || null
 
-const fileUrl = (rel) => encodeURI('file:///' + path.join(root, rel).replace(/\\/g, '/'))
+// 只把项目目录里面的文件转成 file:// 地址：目标路径必须在项目目录里面，空路径和落到目录外面的一律报错，不拼进地址里。
+const fileUrl = (rel) => {
+  if (typeof rel !== 'string' || rel.trim() === '') {
+    throw new Error(`fileUrl 只接受项目目录里面的路径，收到 ${JSON.stringify(rel)}`)
+  }
+  const base = path.resolve(root)
+  const target = path.resolve(base, rel)
+  if (target === base || !target.startsWith(base + path.sep)) {
+    throw new Error(`fileUrl 只接受项目目录里面的路径，收到 ${JSON.stringify(rel)}`)
+  }
+  return encodeURI('file:///' + target.replace(/\\/g, '/'))
+}
 
 process.on('unhandledRejection', (error) => {
   console.error('UNHANDLED:', String(error && error.stack || error))
@@ -154,6 +177,10 @@ process.on('unhandledRejection', (error) => {
 })
 
 function savePng(page, name, dataUrlExpr) {
+  // 只接受纯文件名：这个值被拼进 tools/out 下的写入路径，不带任何目录部分。
+  if (typeof name !== 'string' || path.basename(name) !== name || !/^[\w][\w.-]*$/.test(name)) {
+    throw new Error(`savePng 只接受纯文件名，收到 ${JSON.stringify(name)}`)
+  }
   return page.executeJavaScript(dataUrlExpr).then((dataUrl) => {
     if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) {
       throw new Error(`[${name}] script returned: ${String(dataUrl).slice(0, 300)}`)
@@ -255,10 +282,10 @@ app.whenReady().then(async () => {
       ['rub.png', 60], ['look.png', 60], ['stand.png', 60], ['sip.png', 60],
       ['sleep.png', 90], ['sleep.png', 140], ['sleep.png', 200],
     ]
-    for (const [file, rowY] of rowRuns) {
+    for (const [rowFile, rowY] of rowRuns) {
       const run = await page.executeJavaScript(`
         new Promise((resolve, reject) => {
-          load('${fileUrl('src/poses/' + file)}').then((img) => {
+          load('${fileUrl('src/poses/' + rowFile)}').then((img) => {
             const c = document.createElement('canvas'); c.width = ${W}; c.height = ${H}
             ctxOf(c).drawImage(img, 0, 0)
             const data = ctxOf(c).getImageData(0, 0, ${W}, ${H}).data
@@ -269,7 +296,7 @@ app.whenReady().then(async () => {
                 maxX = x
               }
             }
-            resolve({ file: '${file}', y: ${rowY}, minX, maxX, width: maxX - minX + 1 })
+            resolve({ file: '${rowFile}', y: ${rowY}, minX, maxX, width: maxX - minX + 1 })
           }).catch(reject)
         })
       `)
@@ -353,11 +380,25 @@ app.whenReady().then(async () => {
     // 归一化：把画得偏大的姿态缩到和 idle 一档。
     // NORM_FILE / NORM_SCALE / NORM_ANCHOR 环境变量给参数；输出到 src/poses/norm/。
     const file = process.env.NORM_FILE || 'sleep.png'
+    // 只接受纯文件名：这个值既被拼进读写路径，也被插进下面注入页面的脚本文本。
+    if (path.basename(file) !== file || !/^[\w][\w.-]*$/.test(file)) {
+      console.error(`norm: NORM_FILE 只接受纯文件名，收到 ${JSON.stringify(process.env.NORM_FILE)}`)
+      app.exit(1)
+    }
+    // 再从姿态目录的实际文件清单里选同一个名字：之后拼进路径的值来自这份清单，不直接来自环境变量
+    let poseListed = ''
+    for (const listed of fs.readdirSync(path.join(root, 'src', 'poses'))) {
+      if (listed === file) poseListed = listed
+    }
+    if (!poseListed) {
+      console.error(`norm: src/poses 里没有 ${JSON.stringify(file)}`)
+      app.exit(1)
+    }
     const s = Number(process.env.NORM_SCALE || 0.68)
     const anchor = (process.env.NORM_ANCHOR || '225,336').split(',').map(Number)
     const url = await page.executeJavaScript(`
       new Promise((resolve, reject) => {
-        load('${fileUrl('src/poses/' + file)}').then((img) => {
+        load('${fileUrl('src/poses/' + poseListed)}').then((img) => {
           const c = document.createElement('canvas'); c.width = ${W}; c.height = ${H}
           const ctx = ctxOf(c)
           ctx.imageSmoothingEnabled = true
@@ -673,7 +714,7 @@ app.whenReady().then(async () => {
         return c.toDataURL('image/png')
       })()
     `)
-    const poseName = process.argv.map(a => POSE_JOBS[a] && a).filter(Boolean)[0]
+    const poseName = JOB_NAME
     console.log('debug: poseName=%s swayLen=%d', poseName, JSON.stringify(JOB.sway).length)
     // 掩膜覆盖图：摆动椭圆画在第 0 帧上，检查盖住了什么
     const maskScript = `

@@ -1,0 +1,4587 @@
+{
+  "generated_utc": "2026-12-04T17:50:52.245Z",
+  "renderer": {
+    "engine": "Electron offscreen BrowserWindow, loadFile (file://), capturePage",
+    "electron": "45.6.1",
+    "chrome": "156.0.8078.129",
+    "node": "24.23.0",
+    "platform": "win32",
+    "os": "Windows_NT 10.0.26200",
+    "arch": "x64",
+    "hardware_acceleration": false
+  },
+  "entry": {
+    "withoutParameter": "today",
+    "unknownParameter": "today"
+  },
+  "interactions": [
+    {
+      "label": "click nav item: rhythm",
+      "ok": true,
+      "state": {
+        "view": "rhythm",
+        "visiblePanels": [
+          "rhythm"
+        ],
+        "activeNav": [
+          "rhythm"
+        ],
+        "title": "你的日常节奏",
+        "appShell": true,
+        "quickStage": false,
+        "desktopStage": false
+      }
+    },
+    {
+      "label": "click nav item: evidence",
+      "ok": true,
+      "state": {
+        "view": "evidence",
+        "visiblePanels": [
+          "evidence"
+        ],
+        "activeNav": [
+          "evidence"
+        ],
+        "title": "科学依据",
+        "appShell": true,
+        "quickStage": false,
+        "desktopStage": false
+      }
+    },
+    {
+      "label": "click nav item: settings",
+      "ok": true,
+      "state": {
+        "view": "settings",
+        "visiblePanels": [
+          "settings"
+        ],
+        "activeNav": [
+          "settings"
+        ],
+        "title": "设置",
+        "appShell": true,
+        "quickStage": false,
+        "desktopStage": false
+      }
+    },
+    {
+      "label": "click nav item: today",
+      "ok": true,
+      "state": {
+        "view": "today",
+        "visiblePanels": [
+          "today"
+        ],
+        "activeNav": [
+          "today"
+        ],
+        "title": "今天的节奏",
+        "appShell": true,
+        "quickStage": false,
+        "desktopStage": false
+      }
+    },
+    {
+      "label": "click \"管理计划\" link on Today",
+      "ok": true,
+      "state": {
+        "view": "rhythm",
+        "visiblePanels": [
+          "rhythm"
+        ],
+        "activeNav": [
+          "rhythm"
+        ],
+        "title": "你的日常节奏",
+        "appShell": true,
+        "quickStage": false,
+        "desktopStage": false
+      }
+    },
+    {
+      "label": "click \"打开设置\" on Rhythm",
+      "ok": true,
+      "state": {
+        "view": "settings",
+        "visiblePanels": [
+          "settings"
+        ],
+        "activeNav": [
+          "settings"
+        ],
+        "title": "设置",
+        "appShell": true,
+        "quickStage": false,
+        "desktopStage": false
+      }
+    },
+    {
+      "label": "click second Settings sub-tab (提醒)",
+      "ok": true,
+      "inert": true,
+      "note": "inert = no handler: the selection does not move and the content does not change",
+      "state": {
+        "view": "settings",
+        "visiblePanels": [
+          "settings"
+        ],
+        "activeNav": [
+          "settings"
+        ],
+        "title": "设置",
+        "appShell": true,
+        "quickStage": false,
+        "desktopStage": false
+      }
+    },
+    {
+      "label": "API: quick",
+      "ok": true,
+      "state": {
+        "view": "quick",
+        "visiblePanels": [],
+        "activeNav": [],
+        "title": "设置",
+        "appShell": false,
+        "quickStage": true,
+        "desktopStage": false
+      }
+    },
+    {
+      "label": "API: desktop",
+      "ok": true,
+      "state": {
+        "view": "desktop",
+        "visiblePanels": [],
+        "activeNav": [],
+        "title": "设置",
+        "appShell": false,
+        "quickStage": false,
+        "desktopStage": true
+      }
+    },
+    {
+      "label": "API: unknown view falls back to today",
+      "ok": true,
+      "state": {
+        "view": "today",
+        "visiblePanels": [
+          "today"
+        ],
+        "activeNav": [
+          "today"
+        ],
+        "title": "今天的节奏",
+        "appShell": true,
+        "quickStage": false,
+        "desktopStage": false
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Noto Sans CJK SC",
+      "installed": false
+    },
+    {
+      "family": "Microsoft YaHei",
+      "installed": true
+    },
+    {
+      "family": "Segoe UI",
+      "installed": true
+    },
+    {
+      "family": "DengXian",
+      "installed": true
+    },
+    {
+      "family": "LXGW WenKai",
+      "installed": false
+    },
+    {
+      "family": "KaiTi",
+      "installed": true
+    }
+  ],
+  "console": {
+    "today": [
+      {
+        "level": "warning",
+        "message": "Electron Security Warning (Insecure Content-Security-Policy) This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged."
+      }
+    ],
+    "rhythm": [
+      {
+        "level": "warning",
+        "message": "Electron Security Warning (Insecure Content-Security-Policy) This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged."
+      }
+    ],
+    "evidence": [
+      {
+        "level": "warning",
+        "message": "Electron Security Warning (Insecure Content-Security-Policy) This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged."
+      }
+    ],
+    "settings": [
+      {
+        "level": "warning",
+        "message": "Electron Security Warning (Insecure Content-Security-Policy) This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged."
+      }
+    ],
+    "quick": [
+      {
+        "level": "warning",
+        "message": "Electron Security Warning (Insecure Content-Security-Policy) This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged."
+      }
+    ],
+    "desktop": [
+      {
+        "level": "warning",
+        "message": "Electron Security Warning (Insecure Content-Security-Policy) This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged."
+      }
+    ]
+  },
+  "requests": {
+    "today": {
+      "total": 4,
+      "fileUnderPrototype": 4,
+      "http": 0,
+      "other": []
+    },
+    "rhythm": {
+      "total": 4,
+      "fileUnderPrototype": 4,
+      "http": 0,
+      "other": []
+    },
+    "evidence": {
+      "total": 4,
+      "fileUnderPrototype": 4,
+      "http": 0,
+      "other": []
+    },
+    "settings": {
+      "total": 4,
+      "fileUnderPrototype": 4,
+      "http": 0,
+      "other": []
+    },
+    "quick": {
+      "total": 4,
+      "fileUnderPrototype": 4,
+      "http": 0,
+      "other": []
+    },
+    "desktop": {
+      "total": 4,
+      "fileUnderPrototype": 4,
+      "http": 0,
+      "other": []
+    }
+  },
+  "overflows": {
+    "today": [
+      {
+        "width": 1600,
+        "height": 1000,
+        "innerWidth": 1600,
+        "innerHeight": 1000,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "clientWidth": 1600,
+        "clientHeight": 1000,
+        "devicePixelRatio": 1
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "scrollWidth": 1265,
+        "scrollHeight": 870,
+        "clientWidth": 1265,
+        "clientHeight": 800,
+        "devicePixelRatio": 1
+      },
+      {
+        "width": 1120,
+        "height": 780,
+        "innerWidth": 1120,
+        "innerHeight": 780,
+        "scrollWidth": 1148,
+        "scrollHeight": 870,
+        "clientWidth": 1105,
+        "clientHeight": 765,
+        "devicePixelRatio": 1
+      }
+    ],
+    "rhythm": [
+      {
+        "width": 1600,
+        "height": 1000,
+        "innerWidth": 1600,
+        "innerHeight": 1000,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "clientWidth": 1600,
+        "clientHeight": 1000,
+        "devicePixelRatio": 1
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "scrollWidth": 1265,
+        "scrollHeight": 836,
+        "clientWidth": 1265,
+        "clientHeight": 800,
+        "devicePixelRatio": 1
+      },
+      {
+        "width": 1120,
+        "height": 780,
+        "innerWidth": 1120,
+        "innerHeight": 780,
+        "scrollWidth": 1148,
+        "scrollHeight": 836,
+        "clientWidth": 1105,
+        "clientHeight": 765,
+        "devicePixelRatio": 1
+      }
+    ],
+    "evidence": [
+      {
+        "width": 1600,
+        "height": 1000,
+        "innerWidth": 1600,
+        "innerHeight": 1000,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "clientWidth": 1600,
+        "clientHeight": 1000,
+        "devicePixelRatio": 1
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "scrollWidth": 1265,
+        "scrollHeight": 836,
+        "clientWidth": 1265,
+        "clientHeight": 800,
+        "devicePixelRatio": 1
+      },
+      {
+        "width": 1120,
+        "height": 780,
+        "innerWidth": 1120,
+        "innerHeight": 780,
+        "scrollWidth": 1148,
+        "scrollHeight": 836,
+        "clientWidth": 1105,
+        "clientHeight": 765,
+        "devicePixelRatio": 1
+      }
+    ],
+    "settings": [
+      {
+        "width": 1600,
+        "height": 1000,
+        "innerWidth": 1600,
+        "innerHeight": 1000,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "clientWidth": 1600,
+        "clientHeight": 1000,
+        "devicePixelRatio": 1
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "scrollWidth": 1265,
+        "scrollHeight": 836,
+        "clientWidth": 1265,
+        "clientHeight": 800,
+        "devicePixelRatio": 1
+      },
+      {
+        "width": 1120,
+        "height": 780,
+        "innerWidth": 1120,
+        "innerHeight": 780,
+        "scrollWidth": 1148,
+        "scrollHeight": 836,
+        "clientWidth": 1105,
+        "clientHeight": 765,
+        "devicePixelRatio": 1
+      }
+    ],
+    "quick": [
+      {
+        "width": 1600,
+        "height": 1000,
+        "innerWidth": 1600,
+        "innerHeight": 1000,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "clientWidth": 1600,
+        "clientHeight": 1000,
+        "devicePixelRatio": 1
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "clientWidth": 1265,
+        "clientHeight": 785,
+        "devicePixelRatio": 1
+      },
+      {
+        "width": 1120,
+        "height": 780,
+        "innerWidth": 1120,
+        "innerHeight": 780,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "clientWidth": 1105,
+        "clientHeight": 765,
+        "devicePixelRatio": 1
+      }
+    ],
+    "desktop": [
+      {
+        "width": 1600,
+        "height": 1000,
+        "innerWidth": 1600,
+        "innerHeight": 1000,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "clientWidth": 1600,
+        "clientHeight": 1000,
+        "devicePixelRatio": 1
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "clientWidth": 1265,
+        "clientHeight": 785,
+        "devicePixelRatio": 1
+      },
+      {
+        "width": 1120,
+        "height": 780,
+        "innerWidth": 1120,
+        "innerHeight": 780,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "clientWidth": 1105,
+        "clientHeight": 765,
+        "devicePixelRatio": 1
+      }
+    ]
+  },
+  "views": {
+    "today": {
+      "view": "today",
+      "lang": "zh-CN",
+      "title": "VibeHealth · Phase 05 Design Candidate",
+      "overflow": {
+        "innerWidth": 1600,
+        "innerHeight": 1000,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "clientWidth": 1600,
+        "clientHeight": 1000,
+        "devicePixelRatio": 1
+      },
+      "textRuns": 76,
+      "fontSizes": [
+        {
+          "size": 7,
+          "runs": 1
+        },
+        {
+          "size": 8,
+          "runs": 13
+        },
+        {
+          "size": 9,
+          "runs": 19
+        },
+        {
+          "size": 10,
+          "runs": 11
+        },
+        {
+          "size": 11,
+          "runs": 3
+        },
+        {
+          "size": 12,
+          "runs": 5
+        },
+        {
+          "size": 13,
+          "runs": 5
+        },
+        {
+          "size": 13.3333,
+          "runs": 1
+        },
+        {
+          "size": 14,
+          "runs": 1
+        },
+        {
+          "size": 16,
+          "runs": 3
+        },
+        {
+          "size": 17,
+          "runs": 3
+        },
+        {
+          "size": 18,
+          "runs": 6
+        },
+        {
+          "size": 21,
+          "runs": 1
+        },
+        {
+          "size": 22,
+          "runs": 2
+        },
+        {
+          "size": 24,
+          "runs": 1
+        },
+        {
+          "size": 42,
+          "runs": 1
+        }
+      ],
+      "runsBelow13px": 52,
+      "contrast": {
+        "measured": 76,
+        "belowAA": 43,
+        "failures": [
+          {
+            "text": "VibeHealth · Design candidate 0.1",
+            "tag": "div",
+            "cls": "sidebar-footer",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "A2A3A7",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 2.21,
+            "width": 183,
+            "height": 27,
+            "threshold": 4.5
+          },
+          {
+            "text": "WORKSPACE",
+            "tag": "div",
+            "cls": "nav-label",
+            "size": 9,
+            "weight": "700",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9699A1",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 2.5,
+            "width": 183,
+            "height": 24,
+            "threshold": 4.5
+          },
+          {
+            "text": "PREFERENCES",
+            "tag": "div",
+            "cls": "nav-label nav-label-settings",
+            "size": 9,
+            "weight": "700",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9699A1",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 2.5,
+            "width": 183,
+            "height": 24,
+            "threshold": 4.5
+          },
+          {
+            "text": "VibeHealth · Stay in flow. Stay well.",
+            "tag": "span",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "A0A3AA",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.5,
+            "width": 132,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "Design candidate · Not approved",
+            "tag": "span",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "A0A3AA",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.5,
+            "width": 127,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "未启用",
+            "tag": "span",
+            "cls": "tiny-label muted-label",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9298A1",
+            "background": [
+              "F3F3F1"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.61,
+            "width": 40,
+            "height": 20,
+            "threshold": 4.5
+          },
+          {
+            "text": "默认不保存行为历史；此处仅为静态演示。",
+            "tag": "p",
+            "cls": "privacy-foot",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9A9DA5",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.71,
+            "width": 343,
+            "height": 20,
+            "threshold": 4.5
+          },
+          {
+            "text": "观测覆盖示意",
+            "tag": "span",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9299A4",
+            "background": [
+              "FFFFFF",
+              "FCFBF8"
+            ],
+            "background_kind": "gradient",
+            "ratio": 2.77,
+            "width": 54,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "VIBEHEALTH / DESKTOP COMPANION",
+            "tag": "div",
+            "cls": "eyebrow",
+            "size": 9,
+            "weight": "700",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9297A3",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.9,
+            "width": 219,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "A GENTLE PAUSE",
+            "tag": "span",
+            "cls": "eyebrow",
+            "size": 8,
+            "weight": "700",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9297A3",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.93,
+            "width": 87,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "⌂",
+            "tag": "span",
+            "cls": "local-icon",
+            "size": 16,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "6F8C7D",
+            "background": [
+              "E8ECE6",
+              "E8ECE6"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.07,
+            "width": 28,
+            "height": 28,
+            "threshold": 4.5
+          },
+          {
+            "text": "工作窗口已开启",
+            "tag": "span",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "89909B",
+            "background": [
+              "FFFFFF",
+              "FCFBF8"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.11,
+            "width": 63,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "示例快照",
+            "tag": "span",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "89909B",
+            "background": [
+              "FFFFFF",
+              "FCFBF8"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.11,
+            "width": 36,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "↗",
+            "tag": "span",
+            "cls": "status-icon move",
+            "size": 17,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "738A7B",
+            "background": [
+              "EEF2EC"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.28,
+            "width": 28,
+            "height": 28,
+            "threshold": 4.5
+          },
+          {
+            "text": "已启用",
+            "tag": "span",
+            "cls": "tiny-label",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "748A7D",
+            "background": [
+              "F0F4F0"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.33,
+            "width": 40,
+            "height": 20,
+            "threshold": 4.5
+          },
+          {
+            "text": "已启用",
+            "tag": "span",
+            "cls": "tiny-label",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "748A7D",
+            "background": [
+              "F0F4F0"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.33,
+            "width": 40,
+            "height": 20,
+            "threshold": 4.5
+          },
+          {
+            "text": "临时示例",
+            "tag": "span",
+            "cls": "tiny-label",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "748A7D",
+            "background": [
+              "F0F4F0"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.33,
+            "width": 48,
+            "height": 20,
+            "threshold": 4.5
+          },
+          {
+            "text": "⌁",
+            "tag": "span",
+            "cls": "status-icon water",
+            "size": 17,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "6C8791",
+            "background": [
+              "EDF2F4"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.38,
+            "width": 28,
+            "height": 28,
+            "threshold": 4.5
+          },
+          {
+            "text": "STAY IN FLOW. STAY WELL.",
+            "tag": "small",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.43,
+            "width": 111,
+            "height": 20,
+            "threshold": 4.5
+          },
+          {
+            "text": "✓",
+            "tag": "span",
+            "cls": "local-check",
+            "size": 16,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "718C7D",
+            "background": [
+              "FBF9F4",
+              "FBF9F4"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.47,
+            "width": 11,
+            "height": 24,
+            "threshold": 4.5
+          },
+          {
+            "text": "h",
+            "tag": "span",
+            "cls": "",
+            "size": 18,
+            "weight": "650",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7E8798",
+            "background": [
+              "FFFFFF",
+              "FCFBF8"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.5,
+            "width": 12,
+            "height": 24,
+            "threshold": 4.5
+          },
+          {
+            "text": "m",
+            "tag": "span",
+            "cls": "",
+            "size": 18,
+            "weight": "650",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7E8798",
+            "background": [
+              "FFFFFF",
+              "FCFBF8"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.5,
+            "width": 18,
+            "height": 24,
+            "threshold": 4.5
+          },
+          {
+            "text": "数据留在这台设备",
+            "tag": "small",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FBF9F4",
+              "FBF9F4"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.72,
+            "width": 72,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "这次先不用",
+            "tag": "button",
+            "cls": "quiet-btn",
+            "size": 10,
+            "weight": "600",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7D8491",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.76,
+            "width": 78,
+            "height": 32,
+            "threshold": 4.5
+          },
+          {
+            "text": "当前观测到的电脑活动时间，不代表实际用眼或久坐时长。",
+            "tag": "p",
+            "cls": "subtle",
+            "size": 10,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFFFF",
+              "FCFBF8"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.78,
+            "width": 408,
+            "height": 14,
+            "threshold": 4.5
+          },
+          {
+            "text": "演示数据 · 非真实记录",
+            "tag": "span",
+            "cls": "demo-tag",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "8A7754",
+            "background": [
+              "F4F1E9"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.84,
+            "width": 111,
+            "height": 28,
+            "threshold": 4.5
+          },
+          {
+            "text": "候选干预示意",
+            "tag": "span",
+            "cls": "demo-tag",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "8A7754",
+            "background": [
+              "F4F1E9"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.84,
+            "width": 76,
+            "height": 28,
+            "threshold": 4.5
+          },
+          {
+            "text": "我会安静待在角落里，在合适的时候陪你休息。",
+            "tag": "p",
+            "cls": "",
+            "size": 12,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.88,
+            "width": 252,
+            "height": 16,
+            "threshold": 4.5
+          },
+          {
+            "text": "只呈现当前规则状态，不计算健康分数。",
+            "tag": "p",
+            "cls": "",
+            "size": 10,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.88,
+            "width": 180,
+            "height": 14,
+            "threshold": 4.5
+          },
+          {
+            "text": "下一次检查 · 示例",
+            "tag": "p",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.91,
+            "width": 244,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "设备活动不等于坐姿",
+            "tag": "p",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.91,
+            "width": 244,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "不推断缺水程度",
+            "tag": "p",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.91,
+            "width": 244,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "看看远处，或者起身走几步。你可以现在开始，也可以等方便的时候。",
+            "tag": "p",
+            "cls": "",
+            "size": 10,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.91,
+            "width": 310,
+            "height": 16,
+            "threshold": 4.5
+          },
+          {
+            "text": "14:02 · 设备信号",
+            "tag": "small",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.91,
+            "width": 72,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "14:22 · 不代表已完成",
+            "tag": "small",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.91,
+            "width": 75,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "不记录为未完成",
+            "tag": "small",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.91,
+            "width": 56,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "本次会话",
+            "tag": "span",
+            "cls": "",
+            "size": 11,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "747D8D",
+            "background": [
+              "FFFFFF",
+              "FCFBF8"
+            ],
+            "background_kind": "gradient",
+            "ratio": 4.01,
+            "width": 44,
+            "height": 15,
+            "threshold": 4.5
+          },
+          {
+            "text": "节奏",
+            "tag": "button",
+            "cls": "nav-item",
+            "size": 13,
+            "weight": "500",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "697184",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 4.29,
+            "width": 183,
+            "height": 44,
+            "threshold": 4.5
+          },
+          {
+            "text": "科学依据",
+            "tag": "button",
+            "cls": "nav-item",
+            "size": 13,
+            "weight": "500",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "697184",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 4.29,
+            "width": 183,
+            "height": 44,
+            "threshold": 4.5
+          },
+          {
+            "text": "设置",
+            "tag": "button",
+            "cls": "nav-item",
+            "size": 13,
+            "weight": "500",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "697184",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 4.29,
+            "width": 183,
+            "height": 44,
+            "threshold": 4.5
+          }
+        ],
+        "lowest": 2.21
+      },
+      "controls": {
+        "total": 9,
+        "unnamed": 0,
+        "unnamedList": [],
+        "smallestTarget": {
+          "tag": "button",
+          "type": null,
+          "cls": "text-link",
+          "text": "管理计划 ↗",
+          "name": "textContent",
+          "role": null,
+          "ariaChecked": null,
+          "ariaCurrent": null,
+          "tabindex": null,
+          "width": 65,
+          "height": 16
+        },
+        "roles": {
+          "button:role=implicit:aria-checked=none": 9
+        }
+      },
+      "sheetFacts": {
+        "rules": 225,
+        "focusRules": [],
+        "hoverRules": 0,
+        "reducedMotionRules": 0
+      },
+      "landmarks": [
+        "aside",
+        "nav[aria-label=主导航]",
+        "nav",
+        "main",
+        "header",
+        "h1",
+        "h2",
+        "h3",
+        "h2",
+        "h3",
+        "h3",
+        "h3",
+        "h3",
+        "h3",
+        "footer"
+      ],
+      "images": [
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "",
+          "visible": true
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "鲸尾标记",
+          "visible": true
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "",
+          "visible": false
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "鲸尾标记",
+          "visible": false
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "鲸尾品牌标记",
+          "visible": false
+        }
+      ],
+      "copy": {
+        "blameTerms": [
+          "完成 行为尚未确认 不记录为未完成 默认不保存行为历史；此处"
+        ],
+        "claimTerms": [
+          "脑活动时间，不代表实际用眼或久坐时长。 观测覆盖示意 工作",
+          "提醒 需要时再开启 不推断缺水程度 A GENTLE P",
+          "展示 14:22 · 不代表已完成 行为尚未确认 不记录为未完"
+        ],
+        "scoreOrStreak": [
+          " 只呈现当前规则状态，不计算健康分数。 管理计划 ↗ ◎ 已"
+        ],
+        "medicalLookingNumbers": [
+          "次会话 电脑活动估计 02h14m 当前观测到的电脑活动时间"
+        ]
+      },
+      "screenshot": {
+        "path": "design/vibehealth/phase05/visual-evidence/today.png",
+        "bytes": 257603,
+        "sha256": "ebbf8b2930ac8eb4ba571db3b810eaecd633850ce19cec2e6a7c095d2cd65e57",
+        "image_size": [
+          1600,
+          1000
+        ]
+      }
+    },
+    "rhythm": {
+      "view": "rhythm",
+      "lang": "zh-CN",
+      "title": "VibeHealth · Phase 05 Design Candidate",
+      "overflow": {
+        "innerWidth": 1600,
+        "innerHeight": 1000,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "clientWidth": 1600,
+        "clientHeight": 1000,
+        "devicePixelRatio": 1
+      },
+      "textRuns": 54,
+      "fontSizes": [
+        {
+          "size": 8,
+          "runs": 8
+        },
+        {
+          "size": 9,
+          "runs": 14
+        },
+        {
+          "size": 10,
+          "runs": 6
+        },
+        {
+          "size": 11,
+          "runs": 2
+        },
+        {
+          "size": 12,
+          "runs": 1
+        },
+        {
+          "size": 13,
+          "runs": 8
+        },
+        {
+          "size": 13.3333,
+          "runs": 1
+        },
+        {
+          "size": 16,
+          "runs": 3
+        },
+        {
+          "size": 18,
+          "runs": 8
+        },
+        {
+          "size": 20,
+          "runs": 1
+        },
+        {
+          "size": 21,
+          "runs": 1
+        },
+        {
+          "size": 22,
+          "runs": 1
+        }
+      ],
+      "runsBelow13px": 31,
+      "contrast": {
+        "measured": 54,
+        "belowAA": 34,
+        "failures": [
+          {
+            "text": "VibeHealth · Design candidate 0.1",
+            "tag": "div",
+            "cls": "sidebar-footer",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "A2A3A7",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 2.21,
+            "width": 183,
+            "height": 27,
+            "threshold": 4.5
+          },
+          {
+            "text": "WORKSPACE",
+            "tag": "div",
+            "cls": "nav-label",
+            "size": 9,
+            "weight": "700",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9699A1",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 2.5,
+            "width": 183,
+            "height": 24,
+            "threshold": 4.5
+          },
+          {
+            "text": "PREFERENCES",
+            "tag": "div",
+            "cls": "nav-label nav-label-settings",
+            "size": 9,
+            "weight": "700",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9699A1",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 2.5,
+            "width": 183,
+            "height": 24,
+            "threshold": 4.5
+          },
+          {
+            "text": "VibeHealth · Stay in flow. Stay well.",
+            "tag": "span",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "A0A3AA",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.5,
+            "width": 132,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "Design candidate · Not approved",
+            "tag": "span",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "A0A3AA",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.5,
+            "width": 127,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "YOUR ROUTINE",
+            "tag": "span",
+            "cls": "eyebrow",
+            "size": 9,
+            "weight": "700",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9297A3",
+            "background": [
+              "FCFBF8",
+              "F3F2EE"
+            ],
+            "background_kind": "gradient",
+            "ratio": 2.61,
+            "width": 89,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "当前规则：已启用 · 用户可随时调整",
+            "tag": "small",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9299A4",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.87,
+            "width": 127,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "活动完成需由你确认",
+            "tag": "small",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9299A4",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.87,
+            "width": 72,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "可不设置每日目标",
+            "tag": "small",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9299A4",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.87,
+            "width": 64,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "不从关机时间推断睡眠",
+            "tag": "small",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9299A4",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.87,
+            "width": 80,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "VIBEHEALTH / DESKTOP COMPANION",
+            "tag": "div",
+            "cls": "eyebrow",
+            "size": 9,
+            "weight": "700",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9297A3",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.9,
+            "width": 219,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "⌂",
+            "tag": "span",
+            "cls": "local-icon",
+            "size": 16,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "6F8C7D",
+            "background": [
+              "E8ECE6",
+              "E8ECE6"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.07,
+            "width": 28,
+            "height": 28,
+            "threshold": 4.5
+          },
+          {
+            "text": "↗",
+            "tag": "div",
+            "cls": "rule-icon move",
+            "size": 18,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "738A7B",
+            "background": [
+              "EEF2EC"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.28,
+            "width": 34,
+            "height": 34,
+            "threshold": 4.5
+          },
+          {
+            "text": "⌁",
+            "tag": "div",
+            "cls": "rule-icon water",
+            "size": 18,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "6C8791",
+            "background": [
+              "EDF2F4"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.38,
+            "width": 34,
+            "height": 34,
+            "threshold": 4.5
+          },
+          {
+            "text": "STAY IN FLOW. STAY WELL.",
+            "tag": "small",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.43,
+            "width": 111,
+            "height": 20,
+            "threshold": 4.5
+          },
+          {
+            "text": "☾",
+            "tag": "div",
+            "cls": "rule-icon sleep",
+            "size": 18,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "877C9D",
+            "background": [
+              "F3F0F7"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.45,
+            "width": 34,
+            "height": 34,
+            "threshold": 4.5
+          },
+          {
+            "text": "✓",
+            "tag": "span",
+            "cls": "local-check",
+            "size": 16,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "718C7D",
+            "background": [
+              "FBF9F4",
+              "FBF9F4"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.47,
+            "width": 11,
+            "height": 24,
+            "threshold": 4.5
+          },
+          {
+            "text": "你可以随时更改提醒、暂停一段时间，或者完全关闭某项功能。",
+            "tag": "p",
+            "cls": "",
+            "size": 11,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FCFBF8",
+              "F3F2EE"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.49,
+            "width": 244,
+            "height": 37,
+            "threshold": 4.5
+          },
+          {
+            "text": "科学依据尚在独立复核流程中。此页面显示的是用户配置，不是医学处方或医学认证。",
+            "tag": "div",
+            "cls": "footnote-card",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "8B806D",
+            "background": [
+              "F6F4EF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.53,
+            "width": 850,
+            "height": 40,
+            "threshold": 4.5
+          },
+          {
+            "text": "提醒方式",
+            "tag": "span",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "777F8D",
+            "background": [
+              "FCFBF8",
+              "F3F2EE"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.6,
+            "width": 36,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "声音",
+            "tag": "span",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "777F8D",
+            "background": [
+              "FCFBF8",
+              "F3F2EE"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.6,
+            "width": 18,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "行为记录",
+            "tag": "span",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "777F8D",
+            "background": [
+              "FCFBF8",
+              "F3F2EE"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.6,
+            "width": 36,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "数据留在这台设备",
+            "tag": "small",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FBF9F4",
+              "FBF9F4"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.72,
+            "width": 72,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "设置示意",
+            "tag": "span",
+            "cls": "demo-tag",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "8A7754",
+            "background": [
+              "F4F1E9"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.84,
+            "width": 58,
+            "height": 28,
+            "threshold": 4.5
+          },
+          {
+            "text": "这里的间隔是个人提醒设置，不代表医学阈值。",
+            "tag": "p",
+            "cls": "",
+            "size": 12,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.88,
+            "width": 252,
+            "height": 16,
+            "threshold": 4.5
+          },
+          {
+            "text": "定期离开近距离屏幕，给视线一个小间歇。",
+            "tag": "p",
+            "cls": "",
+            "size": 10,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "727B8A",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 4.27,
+            "width": 398,
+            "height": 14,
+            "threshold": 4.5
+          },
+          {
+            "text": "在工作间歇邀请你站起来或走动一下。",
+            "tag": "p",
+            "cls": "",
+            "size": 10,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "727B8A",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 4.27,
+            "width": 398,
+            "height": 14,
+            "threshold": 4.5
+          },
+          {
+            "text": "水杯在手边时，可以喝几口；不判断缺水。",
+            "tag": "p",
+            "cls": "",
+            "size": 10,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "727B8A",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 4.27,
+            "width": 398,
+            "height": 14,
+            "threshold": 4.5
+          },
+          {
+            "text": "按你自己设定的计划时间提醒收尾。",
+            "tag": "p",
+            "cls": "",
+            "size": 10,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "727B8A",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 4.27,
+            "width": 398,
+            "height": 14,
+            "threshold": 4.5
+          },
+          {
+            "text": "今日",
+            "tag": "button",
+            "cls": "nav-item",
+            "size": 13,
+            "weight": "500",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "697184",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 4.29,
+            "width": 183,
+            "height": 44,
+            "threshold": 4.5
+          },
+          {
+            "text": "科学依据",
+            "tag": "button",
+            "cls": "nav-item",
+            "size": 13,
+            "weight": "500",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "697184",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 4.29,
+            "width": 183,
+            "height": 44,
+            "threshold": 4.5
+          },
+          {
+            "text": "设置",
+            "tag": "button",
+            "cls": "nav-item",
+            "size": 13,
+            "weight": "500",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "697184",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 4.29,
+            "width": 183,
+            "height": 44,
+            "threshold": 4.5
+          },
+          {
+            "text": "◎",
+            "tag": "div",
+            "cls": "rule-icon eye",
+            "size": 18,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "5D719A",
+            "background": [
+              "EDF0F7"
+            ],
+            "background_kind": "solid",
+            "ratio": 4.29,
+            "width": 34,
+            "height": 34,
+            "threshold": 4.5
+          },
+          {
+            "text": "本地运行 · 未连接云端",
+            "tag": "span",
+            "cls": "local-status",
+            "size": 10,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "707989",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 4.39,
+            "width": 137,
+            "height": 32,
+            "threshold": 4.5
+          }
+        ],
+        "lowest": 2.21
+      },
+      "controls": {
+        "total": 10,
+        "unnamed": 4,
+        "unnamedList": [
+          {
+            "tag": "input",
+            "type": "checkbox",
+            "cls": "",
+            "text": "",
+            "name": null,
+            "role": null,
+            "ariaChecked": null,
+            "ariaCurrent": null,
+            "tabindex": null,
+            "width": 0,
+            "height": 0
+          },
+          {
+            "tag": "input",
+            "type": "checkbox",
+            "cls": "",
+            "text": "",
+            "name": null,
+            "role": null,
+            "ariaChecked": null,
+            "ariaCurrent": null,
+            "tabindex": null,
+            "width": 0,
+            "height": 0
+          },
+          {
+            "tag": "input",
+            "type": "checkbox",
+            "cls": "",
+            "text": "",
+            "name": null,
+            "role": null,
+            "ariaChecked": null,
+            "ariaCurrent": null,
+            "tabindex": null,
+            "width": 0,
+            "height": 0
+          },
+          {
+            "tag": "input",
+            "type": "checkbox",
+            "cls": "",
+            "text": "",
+            "name": null,
+            "role": null,
+            "ariaChecked": null,
+            "ariaCurrent": null,
+            "tabindex": null,
+            "width": 0,
+            "height": 0
+          }
+        ],
+        "smallestTarget": {
+          "tag": "input",
+          "type": "checkbox",
+          "cls": "",
+          "text": "",
+          "name": null,
+          "role": null,
+          "ariaChecked": null,
+          "ariaCurrent": null,
+          "tabindex": null,
+          "width": 0,
+          "height": 0
+        },
+        "roles": {
+          "button:role=implicit:aria-checked=none": 6,
+          "input[checkbox]:role=implicit:aria-checked=none": 4
+        }
+      },
+      "sheetFacts": {
+        "rules": 225,
+        "focusRules": [],
+        "hoverRules": 0,
+        "reducedMotionRules": 0
+      },
+      "landmarks": [
+        "aside",
+        "nav[aria-label=主导航]",
+        "nav",
+        "main",
+        "header",
+        "h1",
+        "h2",
+        "h3",
+        "h3",
+        "h3",
+        "h3",
+        "aside",
+        "h3",
+        "footer"
+      ],
+      "images": [
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "",
+          "visible": true
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "鲸尾标记",
+          "visible": false
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "",
+          "visible": false
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "鲸尾标记",
+          "visible": false
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "鲸尾品牌标记",
+          "visible": false
+        }
+      ],
+      "copy": {
+        "blameTerms": [],
+        "claimTerms": [
+          "在手边时，可以喝几口；不判断缺水。 可不设置每日目标 ☾ "
+        ],
+        "scoreOrStreak": [],
+        "medicalLookingNumbers": []
+      },
+      "screenshot": {
+        "path": "design/vibehealth/phase05/visual-evidence/rhythm.png",
+        "bytes": 159334,
+        "sha256": "979f3392964dc5855500ac76dd8ff0f613303e158ada606761d195cd86e54a21",
+        "image_size": [
+          1600,
+          1000
+        ]
+      }
+    },
+    "evidence": {
+      "view": "evidence",
+      "lang": "zh-CN",
+      "title": "VibeHealth · Phase 05 Design Candidate",
+      "overflow": {
+        "innerWidth": 1600,
+        "innerHeight": 1000,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "clientWidth": 1600,
+        "clientHeight": 1000,
+        "devicePixelRatio": 1
+      },
+      "textRuns": 54,
+      "fontSizes": [
+        {
+          "size": 8,
+          "runs": 11
+        },
+        {
+          "size": 9,
+          "runs": 12
+        },
+        {
+          "size": 10,
+          "runs": 6
+        },
+        {
+          "size": 11,
+          "runs": 1
+        },
+        {
+          "size": 12,
+          "runs": 5
+        },
+        {
+          "size": 13,
+          "runs": 4
+        },
+        {
+          "size": 13.3333,
+          "runs": 1
+        },
+        {
+          "size": 16,
+          "runs": 3
+        },
+        {
+          "size": 17,
+          "runs": 4
+        },
+        {
+          "size": 18,
+          "runs": 5
+        },
+        {
+          "size": 21,
+          "runs": 1
+        },
+        {
+          "size": 22,
+          "runs": 1
+        }
+      ],
+      "runsBelow13px": 35,
+      "contrast": {
+        "measured": 54,
+        "belowAA": 34,
+        "failures": [
+          {
+            "text": "VibeHealth · Design candidate 0.1",
+            "tag": "div",
+            "cls": "sidebar-footer",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "A2A3A7",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 2.21,
+            "width": 183,
+            "height": 27,
+            "threshold": 4.5
+          },
+          {
+            "text": "WORKSPACE",
+            "tag": "div",
+            "cls": "nav-label",
+            "size": 9,
+            "weight": "700",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9699A1",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 2.5,
+            "width": 183,
+            "height": 24,
+            "threshold": 4.5
+          },
+          {
+            "text": "PREFERENCES",
+            "tag": "div",
+            "cls": "nav-label nav-label-settings",
+            "size": 9,
+            "weight": "700",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9699A1",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 2.5,
+            "width": 183,
+            "height": 24,
+            "threshold": 4.5
+          },
+          {
+            "text": "VibeHealth · Stay in flow. Stay well.",
+            "tag": "span",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "A0A3AA",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.5,
+            "width": 132,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "Design candidate · Not approved",
+            "tag": "span",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "A0A3AA",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.5,
+            "width": 127,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "→",
+            "tag": "span",
+            "cls": "arrow",
+            "size": 17,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "B9903F",
+            "background": [
+              "F5F6F9"
+            ],
+            "background_kind": "gradient",
+            "ratio": 2.73,
+            "width": 17,
+            "height": 63,
+            "threshold": 4.5
+          },
+          {
+            "text": "来源类型",
+            "tag": "small",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "959AA4",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.82,
+            "width": 348,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "证据限制",
+            "tag": "small",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "959AA4",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.82,
+            "width": 348,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "产品参数",
+            "tag": "small",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "959AA4",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.82,
+            "width": 348,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "专业学会建议",
+            "tag": "span",
+            "cls": "evidence-kind",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "8A93A2",
+            "background": [
+              "F5F6F9"
+            ],
+            "background_kind": "gradient",
+            "ratio": 2.87,
+            "width": 50,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "VIBEHEALTH / DESKTOP COMPANION",
+            "tag": "div",
+            "cls": "eyebrow",
+            "size": 9,
+            "weight": "700",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9297A3",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.9,
+            "width": 219,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "WHY THIS REMINDER",
+            "tag": "span",
+            "cls": "eyebrow",
+            "size": 9,
+            "weight": "700",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9297A3",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.93,
+            "width": 126,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "→",
+            "tag": "span",
+            "cls": "arrow",
+            "size": 17,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "B9903F",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.95,
+            "width": 17,
+            "height": 63,
+            "threshold": 4.5
+          },
+          {
+            "text": "→",
+            "tag": "span",
+            "cls": "arrow",
+            "size": 17,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "B9903F",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.95,
+            "width": 17,
+            "height": 63,
+            "threshold": 4.5
+          },
+          {
+            "text": "→",
+            "tag": "span",
+            "cls": "arrow",
+            "size": 17,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "B9903F",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.95,
+            "width": 17,
+            "height": 63,
+            "threshold": 4.5
+          },
+          {
+            "text": "⌂",
+            "tag": "span",
+            "cls": "local-icon",
+            "size": 16,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "6F8C7D",
+            "background": [
+              "E8ECE6",
+              "E8ECE6"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.07,
+            "width": 28,
+            "height": 28,
+            "threshold": 4.5
+          },
+          {
+            "text": "身体活动指南 / 研究",
+            "tag": "span",
+            "cls": "evidence-kind",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "8A93A2",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.1,
+            "width": 76,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "膳食指南",
+            "tag": "span",
+            "cls": "evidence-kind",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "8A93A2",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.1,
+            "width": 33,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "睡眠共识",
+            "tag": "span",
+            "cls": "evidence-kind",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "8A93A2",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.1,
+            "width": 33,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "STAY IN FLOW. STAY WELL.",
+            "tag": "small",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.43,
+            "width": 111,
+            "height": 20,
+            "threshold": 4.5
+          },
+          {
+            "text": "✓",
+            "tag": "span",
+            "cls": "local-check",
+            "size": 16,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "718C7D",
+            "background": [
+              "FBF9F4",
+              "FBF9F4"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.47,
+            "width": 11,
+            "height": 24,
+            "threshold": 4.5
+          },
+          {
+            "text": "20-20-20 属于常见的专业建议；精确频率的试验证据并不一致。",
+            "tag": "p",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "F5F6F9"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.62,
+            "width": 258,
+            "height": 14,
+            "threshold": 4.5
+          },
+          {
+            "text": "医学独立复核未完成",
+            "tag": "span",
+            "cls": "review-tag",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "967548",
+            "background": [
+              "F3EEE5"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.68,
+            "width": 103,
+            "height": 28,
+            "threshold": 4.5
+          },
+          {
+            "text": "待独立医学复核",
+            "tag": "span",
+            "cls": "review-tag",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "967548",
+            "background": [
+              "F3EEE5"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.68,
+            "width": 85,
+            "height": 28,
+            "threshold": 4.5
+          },
+          {
+            "text": "数据留在这台设备",
+            "tag": "small",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FBF9F4",
+              "FBF9F4"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.72,
+            "width": 72,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "你可以查看提醒的来源、适用范围和目前的审核状态。",
+            "tag": "p",
+            "cls": "",
+            "size": 12,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.88,
+            "width": 311,
+            "height": 16,
+            "threshold": 4.5
+          },
+          {
+            "text": "减少久坐有权威指南支持；具体提醒频率不是统一安全阈值。",
+            "tag": "p",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.91,
+            "width": 243,
+            "height": 14,
+            "threshold": 4.5
+          },
+          {
+            "text": "饮水需求因人而异，需区分直接饮水与总水摄入。",
+            "tag": "p",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.91,
+            "width": 198,
+            "height": 14,
+            "threshold": 4.5
+          },
+          {
+            "text": "一般成年人参考共识不能替代个人医疗建议。",
+            "tag": "p",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.91,
+            "width": 180,
+            "height": 14,
+            "threshold": 4.5
+          },
+          {
+            "text": "今日",
+            "tag": "button",
+            "cls": "nav-item",
+            "size": 13,
+            "weight": "500",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "697184",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 4.29,
+            "width": 183,
+            "height": 44,
+            "threshold": 4.5
+          },
+          {
+            "text": "节奏",
+            "tag": "button",
+            "cls": "nav-item",
+            "size": 13,
+            "weight": "500",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "697184",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 4.29,
+            "width": 183,
+            "height": 44,
+            "threshold": 4.5
+          },
+          {
+            "text": "设置",
+            "tag": "button",
+            "cls": "nav-item",
+            "size": 13,
+            "weight": "500",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "697184",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 4.29,
+            "width": 183,
+            "height": 44,
+            "threshold": 4.5
+          },
+          {
+            "text": "本地运行 · 未连接云端",
+            "tag": "span",
+            "cls": "local-status",
+            "size": 10,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "707989",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 4.39,
+            "width": 137,
+            "height": 32,
+            "threshold": 4.5
+          },
+          {
+            "text": "这条规则用于提醒你在工作过程中安排短暂的远距离视觉休息。它不用于诊断眼病，也不承",
+            "tag": "p",
+            "cls": "",
+            "size": 10,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "707989",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 4.39,
+            "width": 348,
+            "height": 36,
+            "threshold": 4.5
+          }
+        ],
+        "lowest": 2.21
+      },
+      "controls": {
+        "total": 6,
+        "unnamed": 0,
+        "unnamedList": [],
+        "smallestTarget": {
+          "tag": "button",
+          "type": null,
+          "cls": "avatar-mini",
+          "text": "⋯",
+          "name": "aria-label",
+          "role": null,
+          "ariaChecked": null,
+          "ariaCurrent": null,
+          "tabindex": null,
+          "width": 32,
+          "height": 32
+        },
+        "roles": {
+          "button:role=implicit:aria-checked=none": 6
+        }
+      },
+      "sheetFacts": {
+        "rules": 225,
+        "focusRules": [],
+        "hoverRules": 0,
+        "reducedMotionRules": 0
+      },
+      "landmarks": [
+        "aside",
+        "nav[aria-label=主导航]",
+        "nav",
+        "main",
+        "header",
+        "h1",
+        "h2",
+        "h3",
+        "h3",
+        "h3",
+        "h3",
+        "aside",
+        "h3",
+        "footer"
+      ],
+      "images": [
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "",
+          "visible": true
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "鲸尾标记",
+          "visible": false
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "",
+          "visible": false
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "鲸尾标记",
+          "visible": false
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "鲸尾品牌标记",
+          "visible": false
+        }
+      ],
+      "copy": {
+        "blameTerms": [
+          "连接云端 ⋯ 每一项建议，都应该说得清楚。 你可以查看提醒",
+          "的审核状态。 医学独立复核未完成 专业学会建议 远眺与数字视"
+        ],
+        "claimTerms": [
+          " 专业学会建议 远眺与数字视疲劳 20-20-20 属于常",
+          "身体活动指南 / 研究 打断久坐与轻度活动 减少久坐有权威",
+          " 打断久坐与轻度活动 减少久坐有权威指南支持；具体提醒频率",
+          "EMINDER 远眺与数字视疲劳 待独立医学复核 这条规则"
+        ],
+        "scoreOrStreak": [],
+        "medicalLookingNumbers": [
+          "会建议 远眺与数字视疲劳 20-20-20 属于常见的专业建议；精确频"
+        ]
+      },
+      "screenshot": {
+        "path": "design/vibehealth/phase05/visual-evidence/evidence.png",
+        "bytes": 156982,
+        "sha256": "86537b55bd252eabdb6f59ea10c524f9eef5431fde73ba20497c0d957d0e3931",
+        "image_size": [
+          1600,
+          1000
+        ]
+      }
+    },
+    "settings": {
+      "view": "settings",
+      "lang": "zh-CN",
+      "title": "VibeHealth · Phase 05 Design Candidate",
+      "overflow": {
+        "innerWidth": 1600,
+        "innerHeight": 1000,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "clientWidth": 1600,
+        "clientHeight": 1000,
+        "devicePixelRatio": 1
+      },
+      "textRuns": 47,
+      "fontSizes": [
+        {
+          "size": 8,
+          "runs": 6
+        },
+        {
+          "size": 9,
+          "runs": 11
+        },
+        {
+          "size": 10,
+          "runs": 8
+        },
+        {
+          "size": 11,
+          "runs": 2
+        },
+        {
+          "size": 12,
+          "runs": 5
+        },
+        {
+          "size": 13,
+          "runs": 4
+        },
+        {
+          "size": 13.3333,
+          "runs": 1
+        },
+        {
+          "size": 16,
+          "runs": 3
+        },
+        {
+          "size": 18,
+          "runs": 5
+        },
+        {
+          "size": 21,
+          "runs": 1
+        },
+        {
+          "size": 22,
+          "runs": 1
+        }
+      ],
+      "runsBelow13px": 32,
+      "contrast": {
+        "measured": 47,
+        "belowAA": 29,
+        "failures": [
+          {
+            "text": "VibeHealth · Design candidate 0.1",
+            "tag": "div",
+            "cls": "sidebar-footer",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "A2A3A7",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 2.21,
+            "width": 183,
+            "height": 27,
+            "threshold": 4.5
+          },
+          {
+            "text": "WORKSPACE",
+            "tag": "div",
+            "cls": "nav-label",
+            "size": 9,
+            "weight": "700",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9699A1",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 2.5,
+            "width": 183,
+            "height": 24,
+            "threshold": 4.5
+          },
+          {
+            "text": "PREFERENCES",
+            "tag": "div",
+            "cls": "nav-label nav-label-settings",
+            "size": 9,
+            "weight": "700",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9699A1",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 2.5,
+            "width": 183,
+            "height": 24,
+            "threshold": 4.5
+          },
+          {
+            "text": "VibeHealth · Stay in flow. Stay well.",
+            "tag": "span",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "A0A3AA",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.5,
+            "width": 132,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "Design candidate · Not approved",
+            "tag": "span",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "A0A3AA",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.5,
+            "width": 127,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "待确认迁移策略",
+            "tag": "span",
+            "cls": "tiny-label muted-label",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9298A1",
+            "background": [
+              "F3F3F1"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.61,
+            "width": 72,
+            "height": 20,
+            "threshold": 4.5
+          },
+          {
+            "text": "VIBEHEALTH / DESKTOP COMPANION",
+            "tag": "div",
+            "cls": "eyebrow",
+            "size": 9,
+            "weight": "700",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9297A3",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.9,
+            "width": 219,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "⌂",
+            "tag": "div",
+            "cls": "privacy-icon",
+            "size": 18,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "718A78",
+            "background": [
+              "E3EAE1"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.05,
+            "width": 34,
+            "height": 34,
+            "threshold": 4.5
+          },
+          {
+            "text": "⌂",
+            "tag": "span",
+            "cls": "local-icon",
+            "size": 16,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "6F8C7D",
+            "background": [
+              "E8ECE6",
+              "E8ECE6"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.07,
+            "width": 28,
+            "height": 28,
+            "threshold": 4.5
+          },
+          {
+            "text": "STAY IN FLOW. STAY WELL.",
+            "tag": "small",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.43,
+            "width": 111,
+            "height": 20,
+            "threshold": 4.5
+          },
+          {
+            "text": "✓",
+            "tag": "span",
+            "cls": "local-check",
+            "size": 16,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "718C7D",
+            "background": [
+              "FBF9F4",
+              "FBF9F4"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.47,
+            "width": 11,
+            "height": 24,
+            "threshold": 4.5
+          },
+          {
+            "text": "默认关闭。开启前需要明确授权；拒绝后仍可使用手动工作时段。",
+            "tag": "div",
+            "cls": "setting-help",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "8B806D",
+            "background": [
+              "F8F5EE"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.57,
+            "width": 623,
+            "height": 28,
+            "threshold": 4.5
+          },
+          {
+            "text": "核心提醒无需账号或云端模型。未来若启用模型或同步，会单独征求授权。",
+            "tag": "p",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "788477",
+            "background": [
+              "F3F5F1"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.57,
+            "width": 297,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "数据留在这台设备",
+            "tag": "small",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FBF9F4",
+              "FBF9F4"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.72,
+            "width": 72,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "设置界面提案",
+            "tag": "span",
+            "cls": "demo-tag",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "8A7754",
+            "background": [
+              "F4F1E9"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.84,
+            "width": 76,
+            "height": 28,
+            "threshold": 4.5
+          },
+          {
+            "text": "隐私、提醒和外观都由你掌控。",
+            "tag": "p",
+            "cls": "",
+            "size": 12,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.88,
+            "width": 289,
+            "height": 16,
+            "threshold": 4.5
+          },
+          {
+            "text": "只读取系统活动状态，不读取键盘内容、代码或屏幕。",
+            "tag": "p",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.91,
+            "width": 216,
+            "height": 14,
+            "threshold": 4.5
+          },
+          {
+            "text": "由你主动开始和结束，不补算过去的时间。",
+            "tag": "p",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.91,
+            "width": 171,
+            "height": 14,
+            "threshold": 4.5
+          },
+          {
+            "text": "默认关闭。开启后只保存你主动确认的行为；跳过、推迟和关闭不会记入历史。",
+            "tag": "p",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.91,
+            "width": 315,
+            "height": 14,
+            "threshold": 4.5
+          },
+          {
+            "text": "旧版本的安静/隐藏语义需要保留并明确迁移，不能擅自改变。",
+            "tag": "p",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7A8190",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 3.91,
+            "width": 247,
+            "height": 14,
+            "threshold": 4.5
+          },
+          {
+            "text": "提醒",
+            "tag": "button",
+            "cls": "",
+            "size": 10,
+            "weight": "500",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "777F8D",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 4,
+            "width": 170,
+            "height": 37,
+            "threshold": 4.5
+          },
+          {
+            "text": "工作与专注",
+            "tag": "button",
+            "cls": "",
+            "size": 10,
+            "weight": "500",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "777F8D",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 4,
+            "width": 170,
+            "height": 37,
+            "threshold": 4.5
+          },
+          {
+            "text": "隐私与数据",
+            "tag": "button",
+            "cls": "",
+            "size": 10,
+            "weight": "500",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "777F8D",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 4,
+            "width": 170,
+            "height": 37,
+            "threshold": 4.5
+          },
+          {
+            "text": "外观与可访问性",
+            "tag": "button",
+            "cls": "",
+            "size": 10,
+            "weight": "500",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "777F8D",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 4,
+            "width": 170,
+            "height": 37,
+            "threshold": 4.5
+          },
+          {
+            "text": "模型与记忆",
+            "tag": "button",
+            "cls": "",
+            "size": 10,
+            "weight": "500",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "777F8D",
+            "background": [
+              "FFFEFB"
+            ],
+            "background_kind": "solid",
+            "ratio": 4,
+            "width": 170,
+            "height": 37,
+            "threshold": 4.5
+          },
+          {
+            "text": "今日",
+            "tag": "button",
+            "cls": "nav-item",
+            "size": 13,
+            "weight": "500",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "697184",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 4.29,
+            "width": 183,
+            "height": 44,
+            "threshold": 4.5
+          },
+          {
+            "text": "节奏",
+            "tag": "button",
+            "cls": "nav-item",
+            "size": 13,
+            "weight": "500",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "697184",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 4.29,
+            "width": 183,
+            "height": 44,
+            "threshold": 4.5
+          },
+          {
+            "text": "科学依据",
+            "tag": "button",
+            "cls": "nav-item",
+            "size": 13,
+            "weight": "500",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "697184",
+            "background": [
+              "F7F5F0",
+              "F2F0EB"
+            ],
+            "background_kind": "gradient",
+            "ratio": 4.29,
+            "width": 183,
+            "height": 44,
+            "threshold": 4.5
+          },
+          {
+            "text": "本地运行 · 未连接云端",
+            "tag": "span",
+            "cls": "local-status",
+            "size": 10,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "707989",
+            "background": [
+              "FFFFFF"
+            ],
+            "background_kind": "solid",
+            "ratio": 4.39,
+            "width": 137,
+            "height": 32,
+            "threshold": 4.5
+          }
+        ],
+        "lowest": 2.21
+      },
+      "controls": {
+        "total": 14,
+        "unnamed": 2,
+        "unnamedList": [
+          {
+            "tag": "input",
+            "type": "checkbox",
+            "cls": "",
+            "text": "",
+            "name": null,
+            "role": null,
+            "ariaChecked": null,
+            "ariaCurrent": null,
+            "tabindex": null,
+            "width": 0,
+            "height": 0
+          },
+          {
+            "tag": "input",
+            "type": "checkbox",
+            "cls": "",
+            "text": "",
+            "name": null,
+            "role": null,
+            "ariaChecked": null,
+            "ariaCurrent": null,
+            "tabindex": null,
+            "width": 0,
+            "height": 0
+          }
+        ],
+        "smallestTarget": {
+          "tag": "input",
+          "type": "checkbox",
+          "cls": "",
+          "text": "",
+          "name": null,
+          "role": null,
+          "ariaChecked": null,
+          "ariaCurrent": null,
+          "tabindex": null,
+          "width": 0,
+          "height": 0
+        },
+        "roles": {
+          "button:role=implicit:aria-checked=none": 12,
+          "input[checkbox]:role=implicit:aria-checked=none": 2
+        }
+      },
+      "sheetFacts": {
+        "rules": 225,
+        "focusRules": [],
+        "hoverRules": 0,
+        "reducedMotionRules": 0
+      },
+      "landmarks": [
+        "aside",
+        "nav[aria-label=主导航]",
+        "nav",
+        "main",
+        "header",
+        "h1",
+        "h2",
+        "nav",
+        "h3",
+        "h3",
+        "h3",
+        "h3",
+        "h3",
+        "footer"
+      ],
+      "images": [
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "",
+          "visible": true
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "鲸尾标记",
+          "visible": false
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "",
+          "visible": false
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "鲸尾标记",
+          "visible": false
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "鲸尾品牌标记",
+          "visible": false
+        }
+      ],
+      "copy": {
+        "blameTerms": [],
+        "claimTerms": [],
+        "scoreOrStreak": [],
+        "medicalLookingNumbers": []
+      },
+      "screenshot": {
+        "path": "design/vibehealth/phase05/visual-evidence/settings.png",
+        "bytes": 123733,
+        "sha256": "a71cda8d148e75e2cf695e32cdefeddf974cb93fb2594272959d3b4e3facbd67",
+        "image_size": [
+          1600,
+          1000
+        ]
+      }
+    },
+    "quick": {
+      "view": "quick",
+      "lang": "zh-CN",
+      "title": "VibeHealth · Phase 05 Design Candidate",
+      "overflow": {
+        "innerWidth": 1600,
+        "innerHeight": 1000,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "clientWidth": 1600,
+        "clientHeight": 1000,
+        "devicePixelRatio": 1
+      },
+      "textRuns": 23,
+      "fontSizes": [
+        {
+          "size": 8,
+          "runs": 7
+        },
+        {
+          "size": 9,
+          "runs": 9
+        },
+        {
+          "size": 10,
+          "runs": 2
+        },
+        {
+          "size": 11,
+          "runs": 1
+        },
+        {
+          "size": 12,
+          "runs": 1
+        },
+        {
+          "size": 14,
+          "runs": 2
+        },
+        {
+          "size": 22,
+          "runs": 1
+        }
+      ],
+      "runsBelow13px": 20,
+      "contrast": {
+        "measured": 23,
+        "belowAA": 7,
+        "failures": [
+          {
+            "text": "未启用",
+            "tag": "b",
+            "cls": "muted-label",
+            "size": 9,
+            "weight": "500",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9298A1",
+            "background": [
+              "F3F3F1",
+              "F3F3F1",
+              "F3F3F1",
+              "F3F3F1",
+              "F3F3F1",
+              "F3F3F1"
+            ],
+            "background_kind": "solid",
+            "ratio": 2.61,
+            "width": 27,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "QUICK PANEL · DESIGN CANDIDATE",
+            "tag": "div",
+            "cls": "candidate-stamp",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "6D7789",
+            "background": [
+              "E6E8EC",
+              "D9DFE8",
+              "D4D9E1"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.19,
+            "width": 195,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "现有角色立绘保留",
+            "tag": "span",
+            "cls": "",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "667085",
+            "background": [
+              "E6E8EC",
+              "D9DFE8",
+              "D4D9E1"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.51,
+            "width": 72,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "快速面板",
+            "tag": "small",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "C5CDE0",
+            "background": [
+              "45578C",
+              "45578C",
+              "45578C",
+              "31406B",
+              "31406B",
+              "31406B"
+            ],
+            "background_kind": "gradient",
+            "ratio": 4.4,
+            "width": 32,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "本次会话",
+            "tag": "small",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "C5CDE0",
+            "background": [
+              "45578C",
+              "45578C",
+              "45578C",
+              "31406B",
+              "31406B",
+              "31406B"
+            ],
+            "background_kind": "gradient",
+            "ratio": 4.4,
+            "width": 210,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "演示数据",
+            "tag": "i",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "C5CDE0",
+            "background": [
+              "45578C",
+              "45578C",
+              "45578C",
+              "31406B",
+              "31406B",
+              "31406B"
+            ],
+            "background_kind": "gradient",
+            "ratio": 4.4,
+            "width": 32,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "右键面板 · 不遮挡人物",
+            "tag": "div",
+            "cls": "quick-foot",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "C5CDE0",
+            "background": [
+              "45578C",
+              "45578C",
+              "45578C",
+              "31406B",
+              "31406B",
+              "31406B"
+            ],
+            "background_kind": "gradient",
+            "ratio": 4.4,
+            "width": 210,
+            "height": 10,
+            "threshold": 4.5
+          }
+        ],
+        "lowest": 2.61
+      },
+      "controls": {
+        "total": 3,
+        "unnamed": 0,
+        "unnamedList": [],
+        "smallestTarget": {
+          "tag": "button",
+          "type": null,
+          "cls": "",
+          "text": "安静一会儿",
+          "name": "textContent",
+          "role": null,
+          "ariaChecked": null,
+          "ariaCurrent": null,
+          "tabindex": null,
+          "width": 58,
+          "height": 25
+        },
+        "roles": {
+          "button:role=implicit:aria-checked=none": 3
+        }
+      },
+      "sheetFacts": {
+        "rules": 225,
+        "focusRules": [],
+        "hoverRules": 0,
+        "reducedMotionRules": 0
+      },
+      "landmarks": [
+        "aside"
+      ],
+      "images": [
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "",
+          "visible": false
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "鲸尾标记",
+          "visible": false
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "",
+          "visible": true
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "鲸尾标记",
+          "visible": true
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "鲸尾品牌标记",
+          "visible": false
+        }
+      ],
+      "copy": {
+        "blameTerms": [],
+        "claimTerms": [],
+        "scoreOrStreak": [],
+        "medicalLookingNumbers": [
+          "会话 电脑活动估计 02h 14m 演示数据 眼睛休息 按你的"
+        ]
+      },
+      "screenshot": {
+        "path": "design/vibehealth/phase05/visual-evidence/quick.png",
+        "bytes": 348350,
+        "sha256": "a225cb014a53e0f7b00862589029d39d4ee1495cb46cc778635ea4588f8e5560",
+        "image_size": [
+          1600,
+          1000
+        ]
+      }
+    },
+    "desktop": {
+      "view": "desktop",
+      "lang": "zh-CN",
+      "title": "VibeHealth · Phase 05 Design Candidate",
+      "overflow": {
+        "innerWidth": 1600,
+        "innerHeight": 1000,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "clientWidth": 1600,
+        "clientHeight": 1000,
+        "devicePixelRatio": 1
+      },
+      "textRuns": 16,
+      "fontSizes": [
+        {
+          "size": 8,
+          "runs": 2
+        },
+        {
+          "size": 9,
+          "runs": 2
+        },
+        {
+          "size": 10,
+          "runs": 5
+        },
+        {
+          "size": 13,
+          "runs": 6
+        },
+        {
+          "size": 18,
+          "runs": 1
+        }
+      ],
+      "runsBelow13px": 9,
+      "contrast": {
+        "measured": 16,
+        "belowAA": 6,
+        "failures": [
+          {
+            "text": "VIBEHEALTH · COMPANION",
+            "tag": "span",
+            "cls": "bubble-label",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "9B8A68",
+            "background": [
+              "FFFEFB",
+              "FFFEFB",
+              "FDF8EF",
+              "FDF8EF",
+              "F4EDDE",
+              "F4EDDE"
+            ],
+            "background_kind": "gradient",
+            "ratio": 2.89,
+            "width": 130,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "这次先不用",
+            "tag": "button",
+            "cls": "quiet-btn",
+            "size": 10,
+            "weight": "600",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "7D8491",
+            "background": [
+              "FFFEFB",
+              "FFFEFB",
+              "FDF8EF",
+              "FDF8EF",
+              "F4EDDE",
+              "F4EDDE"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.23,
+            "width": 78,
+            "height": 32,
+            "threshold": 4.5
+          },
+          {
+            "text": "你可以看看远处，或者起身走走。我会在这里等你。",
+            "tag": "p",
+            "cls": "",
+            "size": 10,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "777F8D",
+            "background": [
+              "FFFEFB",
+              "FFFEFB",
+              "FDF8EF",
+              "FDF8EF",
+              "F4EDDE",
+              "F4EDDE"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.46,
+            "width": 307,
+            "height": 18,
+            "threshold": 4.5
+          },
+          {
+            "text": "DESKTOP COMPANION · DESIGN CANDIDATE",
+            "tag": "div",
+            "cls": "desktop-stamp",
+            "size": 9,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "667186",
+            "background": [
+              "E7E9ED",
+              "DCE1E8"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.74,
+            "width": 245,
+            "height": 12,
+            "threshold": 4.5
+          },
+          {
+            "text": "复用现有蓝发鲸尾桌宠立绘",
+            "tag": "span",
+            "cls": "",
+            "size": 8,
+            "weight": "400",
+            "family": "\"Noto Sans CJK SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+            "color": "64708A",
+            "background": [
+              "E9EDF5",
+              "E9EDF5",
+              "DDE4F1",
+              "DDE4F1"
+            ],
+            "background_kind": "gradient",
+            "ratio": 3.89,
+            "width": 120,
+            "height": 10,
+            "threshold": 4.5
+          },
+          {
+            "text": "Synthetic Agent event · demo only",
+            "tag": "span",
+            "cls": "muted-code",
+            "size": 13,
+            "weight": "400",
+            "family": "ui-monospace, monospace",
+            "color": "7F8A9D",
+            "background": [
+              "1F2632",
+              "1F2632"
+            ],
+            "background_kind": "solid",
+            "ratio": 4.36,
+            "width": 238,
+            "height": 13,
+            "threshold": 4.5
+          }
+        ],
+        "lowest": 2.89
+      },
+      "controls": {
+        "total": 3,
+        "unnamed": 0,
+        "unnamedList": [],
+        "smallestTarget": {
+          "tag": "button",
+          "type": null,
+          "cls": "primary-btn",
+          "text": "开始休息",
+          "name": "textContent",
+          "role": null,
+          "ariaChecked": null,
+          "ariaCurrent": null,
+          "tabindex": null,
+          "width": 68,
+          "height": 32
+        },
+        "roles": {
+          "button:role=implicit:aria-checked=none": 3
+        }
+      },
+      "sheetFacts": {
+        "rules": 225,
+        "focusRules": [],
+        "hoverRules": 0,
+        "reducedMotionRules": 0
+      },
+      "landmarks": [
+        "aside",
+        "h3"
+      ],
+      "images": [
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "",
+          "visible": false
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "鲸尾标记",
+          "visible": false
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "",
+          "visible": false
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "鲸尾标记",
+          "visible": false
+        },
+        {
+          "src": "assets/whale-tail.svg",
+          "alt": "鲸尾品牌标记",
+          "visible": true
+        }
+      ],
+      "copy": {
+        "blameTerms": [],
+        "claimTerms": [],
+        "scoreOrStreak": [],
+        "medicalLookingNumbers": []
+      },
+      "screenshot": {
+        "path": "design/vibehealth/phase05/visual-evidence/desktop.png",
+        "bytes": 344771,
+        "sha256": "7a0b50e8d84e1799a7cd8fd59b3c94f3942390cb8d90db681b15430118ab8517",
+        "image_size": [
+          1600,
+          1000
+        ]
+      }
+    }
+  },
+  "css": {
+    "colors": {
+      "#F4F2EE": 1,
+      "#FFFEFB": 2,
+      "#FDF8EF": 9,
+      "#F4EDDE": 3,
+      "#3D517E": 2,
+      "#31406B": 4,
+      "#2E3752": 1,
+      "#B9903F": 1,
+      "#E9EDF5": 5,
+      "#81998F": 3,
+      "#E5E3DE": 1,
+      "#7A8190": 1,
+      "#B9813D": 1,
+      "#A85E58": 1,
+      "#E4E8F0": 1,
+      "#E9E8E4": 1,
+      "#F7F5F0": 1,
+      "#F2F0EB": 1,
+      "#9699A1": 1,
+      "#697184": 1,
+      "#E8ECF4": 1,
+      "#E6E1D6": 1,
+      "#FBF9F4": 1,
+      "#E8ECE6": 1,
+      "#6F8C7D": 1,
+      "#718C7D": 1,
+      "#A2A3A7": 1,
+      "#9297A3": 1,
+      "#707989": 2,
+      "#FFFFFF": 5,
+      "#D8DDE8": 2,
+      "#F4F1E9": 1,
+      "#8A7754": 1,
+      "#E8E0D1": 1,
+      "#F3EEE5": 1,
+      "#967548": 1,
+      "#FCFBF8": 2,
+      "#747D8D": 1,
+      "#EEF1F6": 2,
+      "#566482": 1,
+      "#7E8798": 1,
+      "#9299A4": 2,
+      "#ECEEF2": 1,
+      "#7D91B6": 1,
+      "#A8B6CF": 1,
+      "#F0EFEA": 6,
+      "#89909B": 1,
+      "#C3CBE0": 1,
+      "#E0E5F0": 1,
+      "#D4DFD7": 1,
+      "#D1D8E7": 1,
+      "#EDF0F7": 1,
+      "#5D719A": 1,
+      "#EEF2EC": 1,
+      "#738A7B": 1,
+      "#EDF2F4": 1,
+      "#6C8791": 1,
+      "#F3F0F7": 1,
+      "#877C9D": 1,
+      "#748A7D": 1,
+      "#F0F4F0": 1,
+      "#9298A1": 1,
+      "#F3F3F1": 1,
+      "#7D8491": 1,
+      "#9EAD9F": 1,
+      "#EFF3EF": 1,
+      "#9A9DA5": 1,
+      "#A0A3AA": 1,
+      "#727B8A": 1,
+      "#D9DCE3": 1,
+      "#F3F2EE": 1,
+      "#E6E3DC": 1,
+      "#777F8D": 3,
+      "#F6F4EF": 1,
+      "#EAE6DC": 1,
+      "#8B806D": 2,
+      "#F5F6F9": 1,
+      "#8A93A2": 1,
+      "#959AA4": 1,
+      "#F8F5EE": 1,
+      "#F3F5F1": 1,
+      "#E5EAE2": 1,
+      "#E3EAE1": 1,
+      "#718A78": 1,
+      "#788477": 1,
+      "#D8DCE4": 1,
+      "#E6E8EC": 1,
+      "#D9DFE8": 1,
+      "#D4D9E1": 1,
+      "#F7F4ED": 1,
+      "#E3E7EC": 1,
+      "#D4DCE8": 1,
+      "#202633": 1,
+      "#41495A": 1,
+      "#25314A @0.20": 1,
+      "#2B3341": 1,
+      "#B9C2D2": 1,
+      "#C47E77": 1,
+      "#C4A36F": 1,
+      "#7FA08C": 1,
+      "#C4CBD6": 1,
+      "#252D3A": 1,
+      "#9AA6B8": 1,
+      "#C7D0DD": 1,
+      "#45578C": 1,
+      "#FFFFFF @0.14": 3,
+      "#B9903F @0.33": 1,
+      "#C5CDE0": 4,
+      "#FFFFFF @0.08": 1,
+      "#E5E8F0": 1,
+      "#FFFFFF @0.07": 1,
+      "#FFFFFF @0.19": 1,
+      "#667085": 1,
+      "#B9903F @0.53": 1,
+      "#34405C @0.15": 1,
+      "#6D7789": 1,
+      "#E7E9ED": 1,
+      "#DCE1E8": 1,
+      "#F7F5EF": 1,
+      "#E4E7EC": 1,
+      "#D9E0E9": 1,
+      "#1F2632": 1,
+      "#444C5D": 1,
+      "#28344B @0.23": 1,
+      "#2A3240": 1,
+      "#AAB4C4": 1,
+      "#C27F78": 1,
+      "#C8A66E": 1,
+      "#7D9F8B": 1,
+      "#252E3C": 1,
+      "#8E9AAD": 1,
+      "#CBD2DD": 1,
+      "#B6A0E0": 1,
+      "#8CB5D8": 1,
+      "#8BAA96": 1,
+      "#7F8A9D": 1,
+      "#28344B @0.16": 1,
+      "#9B8A68": 1,
+      "#DDE4F1": 1,
+      "#D3D9E5": 1,
+      "#34405C @0.11": 1,
+      "#B9903F @0.50": 1,
+      "#64708A": 1,
+      "#667186": 1,
+      "#232D46 @0.07": 1,
+      "#1E263A @0.18": 1,
+      "#31406B @0.08": 1,
+      "#B9903F @0.42": 1,
+      "#1E263A @0.04": 1,
+      "#282F41 @0.03": 1,
+      "#FFFFFF @0.10": 1,
+      "#FDF8EF @0.28": 1,
+      "#FDF8EF @0.08": 1,
+      "#31406B @0.88": 1,
+      "#B9903F @0.80": 2,
+      "#1E263A @0.25": 1
+    },
+    "fontSizes": {
+      "7": 1,
+      "8": 18,
+      "9": 21,
+      "10": 14,
+      "11": 6,
+      "12": 6,
+      "13": 4,
+      "14": 2,
+      "16": 2,
+      "17": 2,
+      "18": 6,
+      "20": 1,
+      "21": 1,
+      "22": 3,
+      "24": 1,
+      "42": 1
+    },
+    "radii": {
+      "24px": 1,
+      "14px": 2,
+      "12px": 2,
+      "50%": 12,
+      "9px": 4,
+      "999px": 4,
+      "17px": 3,
+      "99px": 4,
+      "13px": 1,
+      "11px": 2,
+      "10px": 1,
+      "8px": 2,
+      "20px": 1,
+      "15px": 1,
+      "16px": 1,
+      "18px 18px 7px 18px": 1,
+      "75px 75px 45px 45px": 1
+    },
+    "shadows": [
+      "var(--window-shadow)",
+      "0 3px 8px rgba(30,38,58,.04)",
+      "0 4px 16px rgba(40,47,65,.025)",
+      "0 0 0 4px #EFF3EF",
+      "0 1px 3px #0002",
+      "var(--window-shadow)",
+      "0 25px 65px #25314a33",
+      "0 18px 45px rgba(30,38,58,.25)",
+      "0 12px 30px #34405c25",
+      "0 26px 70px #28344b3a",
+      "0 15px 35px #28344b28",
+      "0 14px 30px #34405c1c"
+    ],
+    "customProperties": [
+      {
+        "name": "--paper",
+        "value": "#F4F2EE"
+      },
+      {
+        "name": "--surface",
+        "value": "#FFFEFB"
+      },
+      {
+        "name": "--apron",
+        "value": "#FDF8EF"
+      },
+      {
+        "name": "--apron-deep",
+        "value": "#F4EDDE"
+      },
+      {
+        "name": "--navy",
+        "value": "#3D517E"
+      },
+      {
+        "name": "--navy-deep",
+        "value": "#31406B"
+      },
+      {
+        "name": "--ink",
+        "value": "#2E3752"
+      },
+      {
+        "name": "--gold",
+        "value": "#B9903F"
+      },
+      {
+        "name": "--mist",
+        "value": "#E9EDF5"
+      },
+      {
+        "name": "--sage",
+        "value": "#81998F"
+      },
+      {
+        "name": "--line",
+        "value": "#E5E3DE"
+      },
+      {
+        "name": "--muted",
+        "value": "#7A8190"
+      },
+      {
+        "name": "--warning",
+        "value": "#B9813D"
+      },
+      {
+        "name": "--danger",
+        "value": "#A85E58"
+      },
+      {
+        "name": "--ui",
+        "value": "\"Noto Sans CJK SC\",\"Microsoft YaHei\",Segoe UI,sans-serif"
+      },
+      {
+        "name": "--shadow",
+        "value": "0 10px 30px rgba(35,45,70,.07)"
+      },
+      {
+        "name": "--window-shadow",
+        "value": "0 24px 70px rgba(30,38,58,.18)"
+      }
+    ],
+    "untokenizedColors": [
+      "#E4E8F0",
+      "#E9E8E4",
+      "#F7F5F0",
+      "#F2F0EB",
+      "#9699A1",
+      "#697184",
+      "#E8ECF4",
+      "#E6E1D6",
+      "#FBF9F4",
+      "#E8ECE6",
+      "#6F8C7D",
+      "#718C7D",
+      "#A2A3A7",
+      "#9297A3",
+      "#707989",
+      "#FFFFFF",
+      "#D8DDE8",
+      "#F4F1E9",
+      "#8A7754",
+      "#E8E0D1",
+      "#F3EEE5",
+      "#967548",
+      "#FCFBF8",
+      "#747D8D",
+      "#EEF1F6",
+      "#566482",
+      "#7E8798",
+      "#9299A4",
+      "#ECEEF2",
+      "#7D91B6",
+      "#A8B6CF",
+      "#F0EFEA",
+      "#89909B",
+      "#C3CBE0",
+      "#E0E5F0",
+      "#D4DFD7",
+      "#D1D8E7",
+      "#EDF0F7",
+      "#5D719A",
+      "#EEF2EC",
+      "#738A7B",
+      "#EDF2F4",
+      "#6C8791",
+      "#F3F0F7",
+      "#877C9D",
+      "#748A7D",
+      "#F0F4F0",
+      "#9298A1",
+      "#F3F3F1",
+      "#7D8491",
+      "#9EAD9F",
+      "#EFF3EF",
+      "#9A9DA5",
+      "#A0A3AA",
+      "#727B8A",
+      "#D9DCE3",
+      "#F3F2EE",
+      "#E6E3DC",
+      "#777F8D",
+      "#F6F4EF",
+      "#EAE6DC",
+      "#8B806D",
+      "#F5F6F9",
+      "#8A93A2",
+      "#959AA4",
+      "#F8F5EE",
+      "#F3F5F1",
+      "#E5EAE2",
+      "#E3EAE1",
+      "#718A78",
+      "#788477",
+      "#D8DCE4",
+      "#E6E8EC",
+      "#D9DFE8",
+      "#D4D9E1",
+      "#F7F4ED",
+      "#E3E7EC",
+      "#D4DCE8",
+      "#202633",
+      "#41495A",
+      "#25314A @0.20",
+      "#2B3341",
+      "#B9C2D2",
+      "#C47E77",
+      "#C4A36F",
+      "#7FA08C",
+      "#C4CBD6",
+      "#252D3A",
+      "#9AA6B8",
+      "#C7D0DD",
+      "#45578C",
+      "#FFFFFF @0.14",
+      "#B9903F @0.33",
+      "#C5CDE0",
+      "#FFFFFF @0.08",
+      "#E5E8F0",
+      "#FFFFFF @0.07",
+      "#FFFFFF @0.19",
+      "#667085",
+      "#B9903F @0.53",
+      "#34405C @0.15",
+      "#6D7789",
+      "#E7E9ED",
+      "#DCE1E8",
+      "#F7F5EF",
+      "#E4E7EC",
+      "#D9E0E9",
+      "#1F2632",
+      "#444C5D",
+      "#28344B @0.23",
+      "#2A3240",
+      "#AAB4C4",
+      "#C27F78",
+      "#C8A66E",
+      "#7D9F8B",
+      "#252E3C",
+      "#8E9AAD",
+      "#CBD2DD",
+      "#B6A0E0",
+      "#8CB5D8",
+      "#8BAA96",
+      "#7F8A9D",
+      "#28344B @0.16",
+      "#9B8A68",
+      "#DDE4F1",
+      "#D3D9E5",
+      "#34405C @0.11",
+      "#B9903F @0.50",
+      "#64708A",
+      "#667186",
+      "#232D46 @0.07",
+      "#1E263A @0.18",
+      "#31406B @0.08",
+      "#B9903F @0.42",
+      "#1E263A @0.04",
+      "#282F41 @0.03",
+      "#FFFFFF @0.10",
+      "#FDF8EF @0.28",
+      "#FDF8EF @0.08",
+      "#31406B @0.88",
+      "#B9903F @0.80",
+      "#1E263A @0.25"
+    ],
+    "tokenColors": {
+      "#F4F2EE": "porcelain",
+      "#FFFEFB": "surface",
+      "#FDF8EF": "apron",
+      "#F4EDDE": "apron_deep",
+      "#3D517E": "dress",
+      "#31406B": "dress_deep",
+      "#2E3752": "ink",
+      "#B9903F": "gold",
+      "#E9EDF5": "mist_blue",
+      "#81998F": "sage",
+      "#E5E3DE": "line",
+      "#7A8190": "muted",
+      "#B9813D": "warning",
+      "#A85E58": "danger"
+    },
+    "tokensFile": "docs/vibehealth/phase05/package/docs/vibehealth/phase05/DESIGN-TOKENS.json"
+  },
+  "tokensFile": "docs/vibehealth/phase05/package/docs/vibehealth/phase05/DESIGN-TOKENS.json"
+}

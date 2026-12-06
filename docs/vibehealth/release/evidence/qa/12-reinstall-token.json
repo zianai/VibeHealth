@@ -1,0 +1,360 @@
+{
+    "watched":  "VibeHealth-Setup-0.1.0-x64",
+    "seen":  true,
+    "samples":  [
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:06.557"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:06.799"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:07.028"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:07.242"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:07.459"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:07.677"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:07.906"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:08.126"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:08.343"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:08.562"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:08.781"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:09.012"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:09.223"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:09.440"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:09.655"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:09.878"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:10.109"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:10.327"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:10.547"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:10.760"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:10.987"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:11.218"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:11.427"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:11.649"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:11.869"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:12.097"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:12.322"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:12.543"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:12.758"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:12.975"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:13.207"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:13.429"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:13.650"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:13.869"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:14.089"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:14.317"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:14.541"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:14.753"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:14.975"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:15.194"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:15.427"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:15.651"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:15.868"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:16.088"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:16.305"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:16.542"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:16.756"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:16.975"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:17.190"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:17.434"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:17.643"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:17.866"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:18.085"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:18.316"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:18.536"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:18.751"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:18.984"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:19.221"
+                    },
+                    {
+                        "path":  "E:\\projects\\VibeHealth\\dist\\VibeHealth-Setup-0.1.0-x64.exe",
+                        "token":  "integrityRid=0x3000 (high); administrators=deny-only; hasRestrictions=1",
+                        "id":  45472,
+                        "at":  "10:35:19.468"
+                    }
+                ]
+}

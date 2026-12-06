@@ -1,0 +1,114 @@
+schema_version: 3
+protocol_version: "3.0"
+id: T-011-phase04-closeout
+status: awaiting-human-review
+goal: "VibeHealth Phase 04 收尾：按产品负责人 2026-12-04 的指示「按照你的建议推进，并完成未闭环的事项，完成 Phase 05 进入条件」——退役被取代的首个增量（src/intervention）；处理可由执行者闭环的未闭环事项（Electron 安全公告、Windows 上的 Context 实机探测证据）；满足 Phase 05 进入条件里可由执行者满足的部分；如实列出仍需产品负责人本人、人工会话或其他平台的事项。"
+scope:
+  - "删除 src/intervention/、test/intervention/、docs/vibehealth/phase04/first-increment/（删除前在 .baseline/ 本地归档）"
+  - "package.json：移除 test:intervention 及其在 test 里的串联；把开发依赖 electron 从 37.10.3 升到修复安全公告的版本"
+  - "package-lock.json：只随 electron 升级由 npm 重新生成"
+  - "test/companion/integration.test.cjs：只改 AS44 里对 npm 脚本清单的断言"
+  - "README.md：模块清单、文档链接、测试命令与条数；系统要求与安装说明（随 Electron 升级）；Context 的实机状态一句话"
+  - "docs/vibehealth/phase04/：ACCEPTANCE、TEST-LOG、PHASE05-HANDOFF 同步到收尾后的状态"
+  - "docs/vibehealth/phase03/：PLATFORM-VALIDATION、CAPABILITY-MATRIX、ACCEPTANCE 记录 Windows 上的实机探测证据"
+  - "docs/vibehealth/phase01/DECISIONS.md：登记 PC-14"
+  - "work/active/T-009-intervention-scheduler/：补记退役"
+  - "work/active/T-010-companion-agent/：补记保护路径冲突的裁定"
+  - "work/active/T-011-phase04-closeout/：本任务记录与决策记录"
+  - "project/state.yaml：恢复焦点指向本任务"
+non_goals:
+  - "不修改正常应用启动入口（electron/、src/scheduler.cjs 及桌宠 UI）；不把 companion 接到桌宠；不启动第二套真实调度器"
+  - "不删除 src/scheduler.cjs——按建议保留到 Phase 05 一次替换；改启动路径仍需产品负责人在 Phase 05 开始时明确授权"
+  - "不修改 src/health、src/context、src/companion 的行为，也不修改 scripts/context-probe.cjs（证据必须来自未改动的探测入口）"
+  - "不通过锁屏、休眠或修改系统时区来制造实机证据；不伪造任何签收、实机结果、可用性或医学审核"
+  - "不替产品负责人决定 PD-10 节奏预设、PD-04 追问交互等只有本人能拍板的产品选择"
+  - "不实现偏好或历史持久化；不接真实模型、真实 Coding Agent、云或账号"
+  - "不新增依赖；除了 electron 之外不升级、不移除任何包"
+  - "不提交、不推送、不开分支提交，除非产品负责人明确授权"
+acceptance:
+  - "src/intervention、test/intervention、first-increment 文档已删除；删除前的字节在 .baseline/phase04-closeout-2026-12-04/retired-intervention.tar.gz"
+  - "npm test 退出码 0：旧桌宠 31、Health 107、Context 53、Companion 75，合计 266，0 失败 0 跳过"
+  - "Electron 升到修复版本：npm audit 无未修复公告；下载包经 electron 自带的 checksums.json 校验；npm run selftest 与 npm run shot 在升级前后结果一致"
+  - "实机探测在 Windows 上真实运行过：空跑与 --opt-in 会话的原始输出如实记入 phase03 文档；需要人工动作（锁屏、休眠）或其他平台的项明确标为未跑"
+  - "docs/vibehealth/phase04/PHASE05-HANDOFF.md 的进入条件逐条标注现状：已满足 / 仍需产品负责人 / 仍需人工会话 / 仍需其他平台"
+  - "docs/vibehealth/phase04/ACCEPTANCE.md 的未闭环清单更新，不把设计文件、占位适配器或未跑项算作已完成"
+  - "不擅自提交或推送"
+risk: low
+risk_reasons: [local-reversible]
+protected_paths:
+  - electron
+  - src/scheduler.cjs
+  - src/pet.js
+  - src/pet.html
+  - src/pet.css
+  - src/panel.js
+  - src/panel.html
+  - src/panel.css
+  - src/settings.js
+  - src/settings.html
+  - src/settings.css
+  - src/sprite.js
+  - src/preview.js
+  - src/preview.html
+  - src/preview.css
+  - src/fonts
+  - src/poses
+  - src/health
+  - src/context
+  - src/companion
+  - assets
+  - tools
+  - scripts/context-probe.cjs
+  - test/scheduler.test.cjs
+  - test/figure.test.cjs
+  - test/bubble-font.test.cjs
+  - test/health
+  - test/context
+  - test/companion/fixtures
+  - docs/vibehealth/phase00
+  - docs/vibehealth/phase01/PRD.md
+  - docs/vibehealth/phase01/ACCEPTANCE.md
+  - docs/vibehealth/phase01/BASELINE-AUDIT.md
+  - docs/vibehealth/phase01/PHASE02-HANDOFF.md
+  - docs/vibehealth/phase02
+  - docs/vibehealth/phase03/CONTEXT-SPEC.md
+  - docs/vibehealth/phase03/EVENT-BRIDGE.md
+  - docs/vibehealth/phase03/IMPLEMENTATION-REPORT.md
+  - docs/vibehealth/phase03/PHASE04-HANDOFF.md
+  - docs/vibehealth/phase04/AGENT-SPEC.md
+  - docs/vibehealth/phase04/ADR-INTERFACE-DIFFERENCES.md
+  - docs/vibehealth/phase04/package
+  - work/active/T-001-initial
+  - work/active/T-002-pose-anim
+  - work/active/T-003-ui-theme
+  - work/active/T-004-interaction
+  - work/active/T-005-bubble-theme
+  - work/active/T-006-vibehealth-phase01
+  - work/active/T-007-health-engine
+  - work/active/T-008-context-engine
+context_refs:
+  - docs/vibehealth/phase04/PHASE05-HANDOFF.md
+  - docs/vibehealth/phase04/ACCEPTANCE.md
+  - docs/vibehealth/phase04/package/07-CODEX-PROMPT.md
+  - docs/vibehealth/phase03/PLATFORM-VALIDATION.md
+  - docs/vibehealth/phase03/ACCEPTANCE.md
+  - docs/vibehealth/phase01/DECISIONS.md
+decision_refs:
+  - work/active/T-011-phase04-closeout/decisions.md
+evidence_refs:
+  - docs/vibehealth/phase04/TEST-LOG.md
+  - docs/vibehealth/phase03/PLATFORM-VALIDATION.md
+handoff_ref: docs/vibehealth/phase04/PHASE05-HANDOFF.md
+handoff_current: true
+external_effects: none
+updated: "2026-12-05"
+notes:
+  - "2026-12-04 人下达指令：「按照你的建议推进，并完成未闭环的事项，完成 Phase 05 进入条件」。『你的建议』指执行者上一轮的答复：src/intervention 现在退役删除；src/scheduler.cjs 先留着，到 Phase 05 一次替换。这是对删除既有测试与代码的明确授权（此前的指令禁止这样做）；它不包含提交、推送或修改启动路径的授权。"
+  - "动工前的保全：工作树快照在 .baseline/phase04-closeout-2026-12-04/（tracked.patch、untracked-before.tar.gz）；将被删除的 20 个文件单独归档为 retired-intervention.tar.gz（sha256 307c5c0b…049a3）并列了逐文件哈希。这些归档被 .git/info/exclude 排除，只在本机。"
+  - "与 T-010 的冲突：T-010 的 protected_paths 列了 src/intervention、test/intervention，non_goals 写了不删除它们。那条保护是为当时的指令设的；本任务的指令更新、且权威更高，裁定记在 T-010 的 task.yaml 与本任务的 decisions.md。"
+  - "退役结果：src/intervention/（9 个文件）、test/intervention/（7 个）、docs/vibehealth/phase04/first-increment/（4 个）已删除；package.json 去掉 test:intervention 与它的串联；test/companion/integration.test.cjs 的 AS44 断言改写为钉住退役后的状态。T-009 的任务记录与决策记录保留，T-009 标为 done。"
+  - "Electron：37.10.3 → 45.6.1（--save-exact）。下载包的 sha256 与包内 checksums.json 一致；npm audit 为 0。升级前在本机跑了自检与截图作对照：37.10.3 上自检未通过（第 18 项，面板卡片离躺姿 9.08px，不是这次引入的），45.6.1 上三次通过；提示与设置两张截图逐像素相同。package-lock.json 由 npm 重新生成。未追自检旧失败的根因，也未查面板诊断截图从 720×624 变成 481×418 的原因。细节见 docs/vibehealth/phase04/TEST-LOG.md §9。"
+  - "实机探测（Windows 10.0.26200，150% 缩放，Electron 45.6.1）：空跑退出码 0；两段无人值守的采样——70 秒全程 ACTIVE_ESTIMATE、工作估计 0 → 65115ms；596 秒全程 INACTIVITY_UNCERTAIN、工作估计恒为 0。拍间距 5000–5017ms，gap_count 恒为 0，输出里只有十个枚举或版本字符串。没有锁屏、休眠或改时区：P05 / P06 / P07 / P10 仍 NOT_RUN，G35 未通过。opt-in 的依据是把人的指令读作同意采样，已在文档里写明这是一次解读。证据在 docs/vibehealth/phase03/PLATFORM-VALIDATION.md；原始输出只在本机的 .baseline/ 里。"
+  - "终跑（2026-12-05，本地）：npm test 退出码 0，31 + 107 + 53 + 75 = 266，0 失败 0 取消 0 跳过；npm run sim:companion 退出码 0，不变量全部成立；npm audit 退出码 0，0 vulnerabilities。没有暂存、提交、stash 或推送；HEAD 仍是 51e3d35。受保护路径一个都没有动（按改动时间与快照起点核对过）。"
+  - "没有做、也不该由执行者做的：签收 Phase 03 的 G31–G37 与 Phase 04 的 G41–G47；医学审核；可用性测试；PD-10 / PD-04；持久化授权；修改正常启动路径；把真实候选接到桌宠；macOS / Linux 实测。Phase 05 进入条件因此还缺三样：改启动路径的授权、G35 的锁屏 / 休眠证据、接入真实候选的授权。"
+  - "机器上有一个没有被提到过的文件 F:\\VibeHealth-Phase05-Desktop-Experience.zip（1.9 MB）。没有打开，也没有据此做任何事；Phase 05 开始时需要人指明是否用它。"
