@@ -1,6 +1,6 @@
 ---
 task_ref: "work/active/T-015-mvp-release-windows/task.yaml"
-subject: "git:a8c80667d0ebbb867c24f24df8a3cbf1def82fcf"
+subject: "git:5fe8b1a3134de14fdcaea11658c898a84e16dc3d"
 subject_ref: "docs/vibehealth/release/README.md"
 subject_paths:
   - ".github/workflows/draft-release.yml"
@@ -163,6 +163,7 @@ subject_paths:
   - "docs/vibehealth/release/evidence/regression/selftest-legacy-result-final.json"
   - "docs/vibehealth/release/evidence/regression/selftest-result-before-hardening.json"
   - "docs/vibehealth/release/evidence/regression/selftest-result-final.json"
+  - "docs/vibehealth/release/evidence/release/ci-and-main.txt"
   - "docs/vibehealth/release/evidence/release/draft-release-api.json"
   - "docs/vibehealth/release/evidence/release/draft-release-commands.txt"
   - "docs/vibehealth/release/evidence/smoke/packaged-legacy-selftest-result-run6.json"
