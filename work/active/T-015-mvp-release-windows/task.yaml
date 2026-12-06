@@ -45,7 +45,7 @@ risk_reasons:
   - "security-or-safety"
   - "modifies-security-boundaries"
   - "local-reversible"
-  - "external-effect: 在本机安装与卸载应用（测试后清理）；推送分支 release/v0.1.0 与标签 v0.1.0 到公开仓库、创建 draft release（A-001 到 A-003，已执行）"
+  - "external-effect: 在本机安装与卸载应用（测试后清理）；推送分支 release/v0.1.0 与标签 v0.1.0、快进 main 到公开仓库、创建 draft release（A-001 到 A-004，已执行）"
 protected_paths:
   - AGENTS.md
   - src/health
@@ -139,11 +139,12 @@ handoff_ref: work/active/T-015-mvp-release-windows/handoff.md
 handoff_current: true
 review_ref: work/active/T-015-mvp-release-windows/review.md
 review_current: true
-external_effects: "github-publication: 推送分支 release/v0.1.0 与标签 v0.1.0 到公开仓库，创建草稿预发布；见 action_refs"
+external_effects: "github-publication: 推送分支 release/v0.1.0 与标签 v0.1.0、把 main 快进到同一个提交、创建草稿预发布；见 action_refs"
 action_refs:
   - work/active/T-015-mvp-release-windows/actions/A-001-push-branch.md
   - work/active/T-015-mvp-release-windows/actions/A-002-push-tag.md
   - work/active/T-015-mvp-release-windows/actions/A-003-draft-release.md
+  - work/active/T-015-mvp-release-windows/actions/A-004-fast-forward-main.md
 authorization_basis: direct-human-instruction
 updated: "2026-12-06"
 notes:
@@ -154,7 +155,8 @@ notes:
   - "2026-12-06 执行结果（详见 handoff.md 与各发布文档）：npm test 351 通过；开发态与打包版自检都是 54 条与 25 条；本地构建出 dist/VibeHealth-Setup-0.1.0-x64.exe，SHA256 793cc3b3780b7bf407e70c10c38640abc908f2d65ae2a28edd1cebe2c092dee2，verify:package 与 verify:runtime 通过；篡改 app.asar 文件头后程序拒绝启动；Windows 11 实机验收 42 项里 31 项通过（12 项有保留）、0 失败、11 项没有执行；测试机已还原到安装前的状态。与入口基线对照（docs/vibehealth/release/evidence/baseline-compare.txt）：390 个文件里 378 个未变、12 个改动、0 个丢失，新增 195 个都在声明的范围里；受保护路径（68 项、374 个文件）里经人直接指示改动 1 个（tools/make-sheets.js，T-015 决策 23），未经指示的改动 0 个。"
   - "2026-12-06 收尾时发现并处理的事（T-015 决策 19、20、21）：一是证据里 7 份原始日志用的是 .log 后缀，被 .gitignore 的 *.log 挡在仓库之外，已改成 .txt 并同步引用；二是把工作区导出成全新签出的副本、按工作流的顺序在本地跑，发现按 CRLF 签出时 npm test 会失败一条（GitHub 的 Windows runner 默认就是这样签出；test/companion/policy-templates.test.cjs 钉死了两份数据文件的 sha256），两个工作流原本第一次运行就会停在跑测试——已在签出之前加 git config --global core.autocrlf false，并加了测试 REL-PKG-14 防回退；三是草稿工作流写出的 SHA256SUMS.txt 原来是 CRLF，sha256sum -c 会校验失败——已改为 LF，并加了测试 REL-PKG-15。另外把两个工作流里全部 18 个 PowerShell 步骤做了解析（0 个错误），其中生成校验和与核对 tag 两步在本地执行过（docs/vibehealth/release/evidence/ci/README.txt）。"
   - "2026-12-06 发现但没有修的（T-015 决策 22）：打包版自检有一处偶发失败。刚构建、第一次运行的程序跑 --selftest，4 次里 1 次失败在 panel eye row: —（自检读快速面板的状态行时读到了占位符）；已经在磁盘上放了一阵的构建上重跑 14 次（含 6 次带负载）全部通过。失败那次的状态里护眼剩余时间是 20 分钟，主进程日志里没有 IPC 报错；原因没有稳定复现，最可能是时序。那段断言是 T-012 的逻辑，本任务没有改；证据原样保留，失败的那一次没有被后来的通过覆盖。"
-  - "2026-12-06 没有做完的（截至当天最后一次回填）：两个工作流没有在 GitHub 上实际运行过——windows-ci 只在推送到 main 或有 PR 时触发，草稿工作流的文件不在默认分支上触发不了；只在本地按全新签出的副本模拟过。草稿 Release 上传的是本机实测过的安装包，工作流构建的那一份没有测过。Windows 10、开着 UAC 的普通账号、托盘的真实点击、其他缩放比例、睡眠与锁屏、第二个 Windows 用户都没有测。正式发布没有做，也不该由自动工具做。"
+  - "2026-12-06 没有做完的（截至当天最后一次回填）：草稿工作流（draft-release.yml）没有在 GitHub 上运行过，只在本地按全新签出的副本模拟过；现在它的文件在默认分支上，具备手动触发的条件，本任务没有触发。windows-ci 已经在 GitHub 上真实运行过两次（PR #1 与推送到 main），都通过。草稿 Release 上传的是本机实测过的安装包，runner 上构建的那一份没有测过。Windows 10、开着 UAC 的普通账号、托盘的真实点击、其他缩放比例、睡眠与锁屏、第二个 Windows 用户都没有测。正式发布没有做，也不该由自动工具做。"
   - "2026-12-06 推送与建草稿的结果（动作记录 A-001 到 A-003，证据在 docs/vibehealth/release/evidence/release/）：本地提交 52aa44b9815c839c93db424dd15f3ac9f78c04d2（472 个文件：456 个新增、16 个改动）和带说明的标签 v0.1.0（对象 6fcbe4c9ea85f97f267546f4a21f5891bf36ec48）已推到 origin 的 release/v0.1.0；main 仍是 51e3d35afd413d9fc8e2048f8820041d7bd6f66b，没有动。草稿预发布（Release id 471102233，draft 与 prerelease 都是 true，未发布）挂着安装包、SHA256SUMS.txt 与 Release Notes，三个附件的 SHA256 经 API 读回与本地一致，安装包是 793cc3b3780b7bf407e70c10c38640abc908f2d65ae2a28edd1cebe2c092dee2。WINDOWS-QA 的 WIN41 不再带保留意见，WIN42 改为通过：42 项里 32 项通过（其中 11 项有保留）、0 失败、10 项没有执行。过程中有三件事：第一次推送被 GitHub 拒绝（令牌缺 workflow 权限，因为提交里有 .github/workflows 下的文件），由人再用一次性代码授权后成功；这台机器直连 github.com 超时，命令走的是 Windows 系统代理 127.0.0.1:10808（只在单条命令里指定）；登录是由本任务发起设备码流程、人在浏览器里完成的，令牌在 gh 的钥匙串里，权限为 gist、read:org、repo、workflow。"
-  - "2026-12-06 等产品负责人定的事（LICENSE-DECISION.md 与 T-015 决策 6、8、14、20、22）：源代码许可证；第三方资产能不能再分发；应用图标用哪一个；是否签名；Windows 10 未实测的说法；发布者名称是否就用 GitHub 账号名 zianai；test/companion/integration.test.cjs 里 AS44 那处断言的修改是否保留；仓库里那两份被测试钉死 sha256 的 LF 文件怎么根治（在 Windows 上用默认设置的 Git 克隆后 npm test 会失败一条）——加 .gitattributes，还是改那条测试；打包版自检那处偶发失败怎么修；main 要不要快进到 52aa44b（已推送，提交与推送的做法不用再定）；5 条高危已按决策 23 解决。"
+  - "2026-12-06 更晚（动作记录 A-004，证据在 docs/vibehealth/release/evidence/release/ci-and-main.txt）：人自己为 release/v0.1.0 开了 PR #1，Windows CI 在 PR 上跑过一次并通过；随后人指示「帮我commit剩下的分支吧」，协调者把它理解为把 main 更新到发布分支（当时唯一没做的就是这一件），把 main 从 51e3d35 快进到 b34c33b17ffb3b760181082a3998221c6613af17（a8c8066、b34c33b 是回填记录的两个提交）并推送，PR #1 自动变为 MERGED。推送到 main 又触发了一次 Windows CI，作业 test-and-package 的 15 个步骤全部通过。这是 windows-ci 第一次在 GitHub 的 runner 上真实运行；runner 上构建的安装包没有人测过，也不在草稿里。这一条里 main 的更新没有经过独立复核。"
+  - "2026-12-06 等产品负责人定的事（LICENSE-DECISION.md 与 T-015 决策 6、8、14、20、22）：源代码许可证；第三方资产能不能再分发；应用图标用哪一个；是否签名；Windows 10 未实测的说法；发布者名称是否就用 GitHub 账号名 zianai；test/companion/integration.test.cjs 里 AS44 那处断言的修改是否保留；仓库里那两份被测试钉死 sha256 的 LF 文件怎么根治（在 Windows 上用默认设置的 Git 克隆后 npm test 会失败一条）——加 .gitattributes，还是改那条测试；打包版自检那处偶发失败怎么修；main 要不要快进到 52aa44b 这一项已由人在同日稍后指示并执行（见下一条）；5 条高危已按决策 23 解决。"
   - "2026-12-06 人在对话里继续下达的指示（按时间顺序）：「你有帮我做好 github 仓库同步和版本管理和发布吗」——汇报三项都没有到达 GitHub，并给出两种做法；「1」——按第一种理解（人在自己的终端提交和推送），给出了命令；「我已完成登录，剩下的你帮我完成」——授权由本任务完成：提交到独立分支 release/v0.1.0、打标签 v0.1.0、推送分支与标签、建草稿预发布并上传安装包、SHA256SUMS 与 Release Notes、核对附件、回填记录。范围以此前给出的命令为准：不更新 main，不正式发布。核对后发现 gh 仍没有登录，且代码安全防护的 Git 门禁在拦截提交与推送；「那你帮我解决 tools/make-sheets.js 上那 5 条高危」——授权为此目的修改这个受保护文件（T-015 决策 23）。"

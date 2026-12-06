@@ -222,5 +222,15 @@
 - Decision: 人于 2026-12-06 指示「我已完成登录，剩下的你帮我完成」，按第一种做法执行：工作区做成一个快照提交 `52aa44b9815c839c93db424dd15f3ac9f78c04d2`（父提交 `51e3d35`，472 个文件），放到独立分支 `release/v0.1.0`，打带说明的标签 `v0.1.0`，推送分支与标签；不上 `main`，不正式发布。草稿不用草稿工作流（它的文件不在默认分支上，触发不了），直接用 `gh release create … --draft --prerelease --verify-tag` 建，上传的是本机实测过的安装包 `dist/VibeHealth-Setup-0.1.0-x64.exe`（SHA256 `793cc3b3…092dee2`）、`dist/SHA256SUMS.txt` 与 `RELEASE-NOTES-v0.1.0.md`。
 - Subject or revision: 分支与标签都指向 `git:52aa44b9815c839c93db424dd15f3ac9f78c04d2`；草稿 Release 的编号是 `471102233`，附件的主体里安装包那一份是 `sha256:793cc3b3780b7bf407e70c10c38640abc908f2d65ae2a28edd1cebe2c092dee2`。
 - Scope and conditions: 这是高影响的对外动作，三份动作记录在 `actions/`（A-001 推送分支、A-002 推送标签、A-003 建草稿），都是 `succeeded`，读回的远端状态与附件校验和在 `docs/vibehealth/release/evidence/release/`。第一次推送被远端拒绝（令牌缺 `workflow` 权限），确认远端没有变化后，由人再授权一次才重推；这台机器直连 `github.com` 超时，命令走的是 Windows 系统代理 `127.0.0.1:10808`。没有做的：点「Publish」；把 `main` 快进到 `52aa44b`；在 GitHub 上运行两个工作流（`windows-ci` 只在推送到 `main` 或有 PR 时触发，这次推送没有触发任何运行）。
-- Not decided: 正式发布；`main` 要不要快进；发布前 Release Notes 如果再改，草稿里的附件要不要重传。
+- Not decided: 正式发布；发布前 Release Notes 如果再改，草稿里的附件要不要重传；要不要手动运行一次草稿工作流。
+- 补记（同日更晚，T-015 决策 25）：人指示「帮我commit剩下的分支吧」之后，`main` 已快进到 `b34c33b`，与 `release/v0.1.0` 相同；上面「不上 `main`」只描述第一次推送。
 - Authority or source: 人在对话里的直接指示（2026-12-06，原文见 `task.yaml` 的说明）；`actions/A-001` 到 `A-003`。
+
+## 25. 按人的指示，把 `main` 快进到发布分支
+
+- Question: 发布分支上的三个提交（`52aa44b` 和两个回填记录的提交）要不要进 `main`。不进的话，工作流文件不在默认分支上：`windows-ci` 只在推送到 `main` 或有 PR 时运行，草稿工作流触发不了。
+- Decision: 人于 2026-12-06 指示「帮我commit剩下的分支吧」。当时可见的情形里只有这一件没做，而且人自己已经为发布分支开了 PR #1，所以把它理解为「把 `main` 更新到发布分支」。`main` 从 `51e3d35` 快进到 `b34c33b17ffb3b760181082a3998221c6613af17`，没有合并提交，没有强推；PR #1 自动变为已合并。
+- Subject or revision: `git:b34c33b17ffb3b760181082a3998221c6613af17`。
+- Scope and conditions: 动作记录 `actions/A-004-fast-forward-main.md`。`main` 上没有发布分支缺的提交，所以是纯快进。连带的结果：推送到 `main` 触发了 `windows-ci`，作业的 15 个步骤全部通过；加上人在 PR 上触发的那一次，这个工作流在 GitHub 的 runner 上通过了两遍（`docs/vibehealth/release/evidence/release/ci-and-main.txt`）。runner 上构建的安装包不是草稿里那一份，也没有人测过。「这是人对 `main` 的意思」是协调者对一句话的解读，人没有逐字说「更新 `main`」；要撤回的话见 A-004 的补偿办法（要改写默认分支，得由产品负责人说了算）。这一步没有独立复核。
+- Not decided: 要不要手动运行一次草稿工作流；正式发布。
+- Authority or source: 人在对话里的直接指示（2026-12-06，原文见 `task.yaml` 的说明）；`actions/A-004`。

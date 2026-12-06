@@ -1,0 +1,22 @@
+recorded: 2026-12-06T11:33:17Z
+
+$ gh pr view 1 --json state,mergedAt,url
+{"mergedAt":"2026-12-06T11:29:36Z","state":"MERGED","url":"https://github.com/zianai/VibeHealth/pull/1"}
+
+$ gh run list (two runs)
+[{"conclusion":"success","createdAt":"2026-12-06T11:29:37Z","databaseId":47644085332,"event":"push","headBranch":"main","headSha":"b34c33b17ffb3b760181082a3998221c6613af17","name":"Windows CI","status":"completed"},{"conclusion":"success","createdAt":"2026-12-06T11:18:15Z","databaseId":47643080769,"event":"pull_request","headBranch":"release/v0.1.0","headSha":"b34c33b17ffb3b760181082a3998221c6613af17","name":"Windows CI","status":"completed"}]
+
+$ gh run view 47643080769 (pull_request, release/v0.1.0)
+{"conclusion":"success","createdAt":"2026-12-06T11:18:15Z","event":"pull_request","headSha":"b34c33b17ffb3b760181082a3998221c6613af17","jobs":[{"conclusion":"success","name":"test-and-package","runner":null,"steps":[{"conclusion":"success","name":"Set up job"},{"conclusion":"success","name":"Keep line endings exactly as committed"},{"conclusion":"success","name":"Checkout"},{"conclusion":"success","name":"Setup Node"},{"conclusion":"success","name":"Install locked dependencies"},{"conclusion":"success","name":"Install the official Electron distribution"},{"conclusion":"success","name":"Run full test suite"},{"conclusion":"success","name":"Build Windows x64 NSIS installer"},{"conclusion":"success","name":"Verify the packaged app against the runtime inventory"},{"conclusion":"success","name":"Verify the Electron runtime against the official distribution"},{"conclusion":"success","name":"Packaged selftest (not blocking yet)"},{"conclusion":"success","name":"Upload installer artifact"},{"conclusion":"success","name":"Post Setup Node"},{"conclusion":"success","name":"Post Checkout"},{"conclusion":"success","name":"Complete job"}]}],"updatedAt":"2026-12-06T11:21:38Z"}
+
+$ gh run view 47644085332 (push, main)
+{"conclusion":"success","createdAt":"2026-12-06T11:29:37Z","event":"push","headSha":"b34c33b17ffb3b760181082a3998221c6613af17","jobs":[{"conclusion":"success","name":"test-and-package","runner":null,"steps":[{"conclusion":"success","name":"Set up job"},{"conclusion":"success","name":"Keep line endings exactly as committed"},{"conclusion":"success","name":"Checkout"},{"conclusion":"success","name":"Setup Node"},{"conclusion":"success","name":"Install locked dependencies"},{"conclusion":"success","name":"Install the official Electron distribution"},{"conclusion":"success","name":"Run full test suite"},{"conclusion":"success","name":"Build Windows x64 NSIS installer"},{"conclusion":"success","name":"Verify the packaged app against the runtime inventory"},{"conclusion":"success","name":"Verify the Electron runtime against the official distribution"},{"conclusion":"success","name":"Packaged selftest (not blocking yet)"},{"conclusion":"success","name":"Upload installer artifact"},{"conclusion":"success","name":"Post Setup Node"},{"conclusion":"success","name":"Post Checkout"},{"conclusion":"success","name":"Complete job"}]}],"updatedAt":"2026-12-06T11:32:56Z"}
+
+$ git ls-remote origin (after pushing main)
+b34c33b17ffb3b760181082a3998221c6613af17	HEAD
+b34c33b17ffb3b760181082a3998221c6613af17	refs/heads/main
+b34c33b17ffb3b760181082a3998221c6613af17	refs/heads/release/v0.1.0
+51e3d35afd413d9fc8e2048f8820041d7bd6f66b	refs/heads/zianai/VibeHealth
+b34c33b17ffb3b760181082a3998221c6613af17	refs/pull/1/head
+6fcbe4c9ea85f97f267546f4a21f5891bf36ec48	refs/tags/v0.1.0
+52aa44b9815c839c93db424dd15f3ac9f78c04d2	refs/tags/v0.1.0^{}

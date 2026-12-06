@@ -214,14 +214,16 @@ subject_paths:
 
 ## 未完成
 
-- **草稿 Release 没有发布，也不该由接手的代理发布。** 正式发布要等产品负责人确认许可证、第三方资产权益、签名状态和实机测试结果（`LICENSE-DECISION.md`）。`main` 还停在 `51e3d35`，要不要快进到 `52aa44b` 也等产品负责人定。
-- **两个工作流没有在 GitHub 上实际运行过。** 本地的模拟覆盖了它们的命令序列和其中两步 PowerShell，没有覆盖托管 runner 的环境、Action 自身和用 `GITHUB_TOKEN` 建草稿那一步。
+- **草稿 Release 没有发布，也不该由接手的代理发布。** 正式发布要等产品负责人确认许可证、第三方资产权益、签名状态和实机测试结果（`LICENSE-DECISION.md`）。
+- **草稿工作流没有在 GitHub 上运行过。** 本地的模拟覆盖了两个工作流的命令序列和其中两步 PowerShell，没有覆盖托管 runner 的环境、Action 自身和用 `GITHUB_TOKEN` 建草稿那一步。`windows-ci` 不同：它已经在 GitHub 的 runner 上通过了两遍（PR #1 一次、推送到 `main` 一次，`docs/vibehealth/release/evidence/release/ci-and-main.txt`）；runner 上构建的安装包没有人测过，也不在草稿里。
 - **打包版自检有一处偶发失败没有修**（T-015 决策 22）：刚构建、第一次运行的程序，4 次里 1 次失败在 `panel eye row: —`。
 - **没有做的实机项**：Windows 10、开着 UAC 的普通账号、托盘的真实点击、鼠标穿透、100% / 125% / 200% 缩放、两台缩放不同的显示器、睡眠与锁屏、第二个 Windows 用户。清单在 `WINDOWS-QA.md` 第 5 节。
 
 ## 本地状态
 
-分支 `release/v0.1.0`，标签 `v0.1.0` 指向快照提交 `52aa44b9815c839c93db424dd15f3ac9f78c04d2`；`main` 仍是 `51e3d35`，与 `origin/main` 相同，本任务没有动它。`52aa44b` 是整棵工作区的快照，其他任务（T-009 到 T-014）此前未提交的成果都在里面；仓库是公开的，所以它们从推送起对外可见。它之后是回填记录的提交（本文件、`task.yaml`、决策 24、动作记录、`review.md`、`evidence/release/`、几份发布文档的现状描述），不在标签 `v0.1.0` 里；回填的那一份 `WINDOWS-QA.md` 才有 WIN41、WIN42 的最终结果，标签里那一份还是回填前的。本文件 front matter 里的 `subject` 指向回填记录的那个提交，`subject_paths` 列的是它与当前工作区之间应当完全相同的 194 个文件。
+分支 `release/v0.1.0`，标签 `v0.1.0` 指向快照提交 `52aa44b9815c839c93db424dd15f3ac9f78c04d2`；`main` 在同日更晚按人的指示快进到了发布分支（T-015 决策 25，动作记录 A-004），两者现在相同，与 `origin` 一致。`52aa44b` 是整棵工作区的快照，其他任务（T-009 到 T-014）此前未提交的成果都在里面；仓库是公开的，所以它们从推送起对外可见。它之后是回填记录的提交（本文件、`task.yaml`、决策 24、动作记录、`review.md`、`evidence/release/`、几份发布文档的现状描述），不在标签 `v0.1.0` 里；回填的那一份 `WINDOWS-QA.md` 才有 WIN41、WIN42 的最终结果，标签里那一份还是回填前的。本文件 front matter 里的 `subject` 指向最近一次回填记录的提交，`subject_paths` 列的是它与当前工作区之间应当完全相同的文件。
+
+快进 `main` 这一步（A-004）没有独立复核；它之前的三个动作有（`review.md`）。
 
 只在本机、不进仓库的东西：
 
@@ -287,7 +289,7 @@ subject_paths:
 
 ## 接手后最有用的一步
 
-先向产品负责人要两个答案：`LICENSE-DECISION.md` 里的几项怎么定；`main` 要不要快进到 `52aa44b`。草稿 Release 已经建好，发布它（以及在此之前要不要重传更新过的 Release Notes）是产品负责人亲手做的事，不是代理的下一步。
+先向产品负责人要一个答案：`LICENSE-DECISION.md` 里的几项怎么定。草稿 Release 已经建好，发布它（以及在此之前要不要重传更新过的 Release Notes）是产品负责人亲手做的事，不是代理的下一步。
 
 这台机器上与 GitHub 有关的几件事，别处推不出来：
 
