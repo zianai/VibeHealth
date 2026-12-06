@@ -1,6 +1,6 @@
 ---
 task_ref: "work/active/T-015-mvp-release-windows/task.yaml"
-subject: "worktree:371205466fb40ce9394e8b7a1a24ea80d81f93b54db8b82b66cbeb7750013b1a"
+subject: "git:a8c80667d0ebbb867c24f24df8a3cbf1def82fcf"
 subject_ref: "docs/vibehealth/release/README.md"
 subject_paths:
   - ".github/workflows/draft-release.yml"
@@ -221,7 +221,7 @@ subject_paths:
 
 ## 本地状态
 
-分支 `release/v0.1.0`，`HEAD` 是 `52aa44b9815c839c93db424dd15f3ac9f78c04d2`，与 `origin/release/v0.1.0` 相同；标签 `v0.1.0` 指向它。`main` 仍是 `51e3d35`，与 `origin/main` 相同，本任务没有动它。`52aa44b` 是整棵工作区的快照，其他任务（T-009 到 T-014）此前未提交的成果都在里面；仓库是公开的，所以它们从推送起对外可见。这个提交之后回填的记录（本文件、`task.yaml`、决策 24、动作记录、`evidence/release/`、几份发布文档的现状描述）是另一次提交，不在标签 `v0.1.0` 里。
+分支 `release/v0.1.0`，标签 `v0.1.0` 指向快照提交 `52aa44b9815c839c93db424dd15f3ac9f78c04d2`；`main` 仍是 `51e3d35`，与 `origin/main` 相同，本任务没有动它。`52aa44b` 是整棵工作区的快照，其他任务（T-009 到 T-014）此前未提交的成果都在里面；仓库是公开的，所以它们从推送起对外可见。它之后是回填记录的提交（本文件、`task.yaml`、决策 24、动作记录、`review.md`、`evidence/release/`、几份发布文档的现状描述），不在标签 `v0.1.0` 里；回填的那一份 `WINDOWS-QA.md` 才有 WIN41、WIN42 的最终结果，标签里那一份还是回填前的。本文件 front matter 里的 `subject` 指向回填记录的那个提交，`subject_paths` 列的是它与当前工作区之间应当完全相同的 194 个文件。
 
 只在本机、不进仓库的东西：
 
