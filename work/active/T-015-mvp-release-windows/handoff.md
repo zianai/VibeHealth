@@ -1,6 +1,6 @@
 ---
 task_ref: "work/active/T-015-mvp-release-windows/task.yaml"
-subject: "worktree:231e2163ef1bce8dc65fbb63c87de6b31850324504f61f6295894f83fb3be03f"
+subject: "worktree:371205466fb40ce9394e8b7a1a24ea80d81f93b54db8b82b66cbeb7750013b1a"
 subject_ref: "docs/vibehealth/release/README.md"
 subject_paths:
   - ".github/workflows/draft-release.yml"
@@ -163,6 +163,8 @@ subject_paths:
   - "docs/vibehealth/release/evidence/regression/selftest-legacy-result-final.json"
   - "docs/vibehealth/release/evidence/regression/selftest-result-before-hardening.json"
   - "docs/vibehealth/release/evidence/regression/selftest-result-final.json"
+  - "docs/vibehealth/release/evidence/release/draft-release-api.json"
+  - "docs/vibehealth/release/evidence/release/draft-release-commands.txt"
   - "docs/vibehealth/release/evidence/smoke/packaged-legacy-selftest-result-run6.json"
   - "docs/vibehealth/release/evidence/smoke/packaged-selftest-result-run6.json"
   - "docs/vibehealth/release/evidence/smoke/smoke-packaged-legacy-run6.json"
@@ -206,19 +208,20 @@ subject_paths:
 - 基线审计、范围冻结：`docs/vibehealth/release/BASELINE-AUDIT.md`。
 - 安全加固（导航与新窗口、webview、权限、旧通道的发送方校验、CSP、状态的原子写入与损坏留底）与回归：`ELECTRON-SECURITY-REVIEW.md`。
 - NSIS x64 打包与两项核对；安装包 `dist/VibeHealth-Setup-0.1.0-x64.exe`，SHA256 `793cc3b3780b7bf407e70c10c38640abc908f2d65ae2a28edd1cebe2c092dee2`：`WINDOWS-PACKAGING.md`。
-- Windows 11 上的实机验收：`WINDOWS-QA.md`，42 项里 31 项通过（12 项有保留）、11 项没有执行。
+- Windows 11 上的实机验收：`WINDOWS-QA.md`，42 项里 32 项通过（11 项有保留）、10 项没有执行。
+- 提交、推送与草稿 Release（2026-12-06，按产品负责人的指示，T-015 决策 24；动作记录 A-001 到 A-003）：整棵工作区做成快照提交 `52aa44b`，推到 `origin/release/v0.1.0`，标签 `v0.1.0` 指向同一个提交；`main` 没有动。用 `gh release create` 建成草稿预发布（Release id `471102233`，没有发布），三个附件的 SHA256 经 API 读回与本地一致：`docs/vibehealth/release/evidence/release/`。
 - 两个工作流文件（签出前固定换行、校验和文件用 LF；本地按「全新签出」的副本模拟过，命令序列通过，打包版自检有一处偶发失败没有修：`evidence/ci/README.txt`）、Release Notes、隐私说明、许可证决定待填表、第三方声明。
 
 ## 未完成
 
-- **GitHub Draft Pre-release 还没有建。** 原因是发布工作流要从已经推到远端的 tag 构建，而工作区里的东西（包括其他任务的成果）一行都还没有提交；提交与推送的方式要产品负责人先定。本机的 `gh` 没有登录，也没有存着 GitHub 的 Git 凭据，所以推送和建草稿都得先登录。2026-12-06 收尾时向产品负责人请示过一次（独立分支加标签、更新 main、暂不推送三种做法），没有收到答复，所以什么都没有提交和推送。
+- **草稿 Release 没有发布，也不该由接手的代理发布。** 正式发布要等产品负责人确认许可证、第三方资产权益、签名状态和实机测试结果（`LICENSE-DECISION.md`）。`main` 还停在 `51e3d35`，要不要快进到 `52aa44b` 也等产品负责人定。
 - **两个工作流没有在 GitHub 上实际运行过。** 本地的模拟覆盖了它们的命令序列和其中两步 PowerShell，没有覆盖托管 runner 的环境、Action 自身和用 `GITHUB_TOKEN` 建草稿那一步。
 - **打包版自检有一处偶发失败没有修**（T-015 决策 22）：刚构建、第一次运行的程序，4 次里 1 次失败在 `panel eye row: —`。
 - **没有做的实机项**：Windows 10、开着 UAC 的普通账号、托盘的真实点击、鼠标穿透、100% / 125% / 200% 缩放、两台缩放不同的显示器、睡眠与锁屏、第二个 Windows 用户。清单在 `WINDOWS-QA.md` 第 5 节。
 
 ## 本地状态
 
-分支 `main`，`HEAD` 仍是 `51e3d35`，与 `origin/main` 相同。本任务没有提交、没有推送、没有暂存任何东西。工作区里同时有其他任务（T-009 到 T-014）的未提交改动，一律没动。
+分支 `release/v0.1.0`，`HEAD` 是 `52aa44b9815c839c93db424dd15f3ac9f78c04d2`，与 `origin/release/v0.1.0` 相同；标签 `v0.1.0` 指向它。`main` 仍是 `51e3d35`，与 `origin/main` 相同，本任务没有动它。`52aa44b` 是整棵工作区的快照，其他任务（T-009 到 T-014）此前未提交的成果都在里面；仓库是公开的，所以它们从推送起对外可见。这个提交之后回填的记录（本文件、`task.yaml`、决策 24、动作记录、`evidence/release/`、几份发布文档的现状描述）是另一次提交，不在标签 `v0.1.0` 里。
 
 只在本机、不进仓库的东西：
 
@@ -284,14 +287,13 @@ subject_paths:
 
 ## 接手后最有用的一步
 
-先向产品负责人要两个答案：提交与推送怎么做；`LICENSE-DECISION.md` 里的几项怎么定。有了第一个答案才能建草稿。
+先向产品负责人要两个答案：`LICENSE-DECISION.md` 里的几项怎么定；`main` 要不要快进到 `52aa44b`。草稿 Release 已经建好，发布它（以及在此之前要不要重传更新过的 Release Notes）是产品负责人亲手做的事，不是代理的下一步。
 
-推送之前有两个前提：产品负责人先在本机终端执行 `gh auth login` 和 `gh auth setup-git`（仓库里没有任何 GitHub 凭据）；提交前扫描对 `tools/make-sheets.js` 报的高危要先由产品负责人处理。三种做法：
+这台机器上与 GitHub 有关的几件事，别处推不出来：
 
-1. **独立分支加标签，不动 `main`。** 把整棵工作区做成一个快照提交，放到 `release/v0.1.0`，打标签 `v0.1.0`，推送后用 `gh release create v0.1.0 <安装包> dist/SHA256SUMS.txt <Release Notes> --draft --prerelease --verify-tag` 直接建草稿。上传的可以是实测过的本地安装包（`dist/` 里已有与工作流同格式的 `SHA256SUMS.txt`）。草稿工作流这次不会被触发（见上面）。之后 `main` 可以快进到这个提交。
-2. **更新 `main` 并打标签，走工作流。** 快照提交直接放到 `main`，推送 `main` 和标签，CI 会自动运行一次；再到 Actions 页面手动运行草稿工作流，输入 `v0.1.0`，由它构建、算校验和、建草稿。安装包会是工作流构建的那一份，`WINDOWS-QA.md` 的结论不覆盖它。
-3. **暂不推送。** 什么都不提交。
-
-无论哪种，都会把其他任务的成果（包括权益还没定的立绘和图标）公开到公开仓库，这一点要产品负责人知道。草稿建好后核对附件的 `SHA256SUMS.txt`，并把 `WINDOWS-QA.md` 的 WIN42 改成实际结果。
+- **直连 `github.com` 会超时，`api.github.com` 可以直连。** 推送、`gh` 的登录流程、`gh release` 都要走 Windows 系统代理 `127.0.0.1:10808`（它是开着的），命令行里要自己指定：`git -c http.proxy=http://127.0.0.1:10808 …`，或先设 `https_proxy`。之前构建时直连 GitHub Releases 超时也是同一个原因。
+- **`gh` 已登录 `zianai`**，令牌在 gh 的钥匙串里，权限 `gist`、`read:org`、`repo`、`workflow`；Git 的凭据助手由 `gh auth setup-git` 配过。登录是设备码流程，由人在浏览器里完成的；令牌不进仓库。换一台机器或另一个 Windows 账号要重新登录。
+- **推送带 `.github/workflows/` 文件的提交，令牌必须有 `workflow` 权限**，否则远端会整次拒绝。
+- **远端还有一个分支 `zianai/VibeHealth`**，停在 `51e3d35`，与 `main` 相同。仓库事件记录显示它是 2026-12-04 由 `zianai` 推送的，早于本任务；本任务没有动它，不知道它的用途。
 
 改了 `subject_paths` 里任何一个文件，这份记录的摘要就会过期，要重新算（`.baseline/mvp-release-2026-12-05/tools/subject-digest.py` 调的是检查脚本自己的函数，算法归它所有）。`subject_paths` 是本任务新建的文件（任务记录自身和 `docs/vibehealth/release/package/` 的任务包副本除外）加上改动过的 11 个已跟踪文件。

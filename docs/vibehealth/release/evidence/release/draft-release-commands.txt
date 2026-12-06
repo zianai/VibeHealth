@@ -1,0 +1,21 @@
+recorded: 2026-12-06T10:48:15Z  (commands run from this machine; network via the Windows system proxy 127.0.0.1:10808 because direct connections to github.com time out here)
+
+$ git ls-remote origin refs/heads/main refs/heads/release/v0.1.0 refs/tags/v0.1.0 'refs/tags/v0.1.0^{}'
+51e3d35afd413d9fc8e2048f8820041d7bd6f66b	refs/heads/main
+52aa44b9815c839c93db424dd15f3ac9f78c04d2	refs/heads/release/v0.1.0
+6fcbe4c9ea85f97f267546f4a21f5891bf36ec48	refs/tags/v0.1.0
+52aa44b9815c839c93db424dd15f3ac9f78c04d2	refs/tags/v0.1.0^{}
+
+$ sha256sum (local files that were uploaded)
+793cc3b3780b7bf407e70c10c38640abc908f2d65ae2a28edd1cebe2c092dee2 *dist/VibeHealth-Setup-0.1.0-x64.exe
+3892f4048c3a289ae85f3ae33e9322da320db45b2d4202ea41cae44c9aeae8e1 *dist/SHA256SUMS.txt
+2f90cdfd4502a4b2787082608b7f967fc68620e38097afe3da4a886a7d6e0514 *docs/vibehealth/release/RELEASE-NOTES-v0.1.0.md
+
+$ unauthenticated GET https://api.github.com/repos/zianai/VibeHealth/releases
+[
+
+]
+
+
+$ gh run list --repo zianai/VibeHealth --limit 10 (after the push)
+[]

@@ -2,7 +2,7 @@
 
 日期：2026-12-06。任务：T-015。对象：本地构建的 `VibeHealth-Setup-0.1.0-x64.exe` 对应的安装、运行、升级、卸载。
 
-**结论：在一台 Windows 11 上，42 项里 31 项通过（其中 12 项有保留意见，见表下注），0 项失败，11 项没有执行。Windows 10、其他缩放比例、第二个 Windows 用户、睡眠与锁屏这四类没有条件测，发布前必须由人补做（见第 5 节）。**
+**结论：在一台 Windows 11 上，42 项里 32 项通过（其中 11 项有保留意见，见表下注），0 项失败，10 项没有执行（同日补做了 WIN42、解除了 WIN41 的保留：草稿 Release 已建成，见第 3 节）。Windows 10、其他缩放比例、第二个 Windows 用户、睡眠与锁屏这四类没有条件测，发布前必须由人补做（见第 5 节）。**
 
 ## 1. 证据记录
 
@@ -17,7 +17,7 @@
 | 安装后的 `VibeHealth.exe` SHA256 | `3442a27a97a31d338ee35c447f6149718f51514bb8453e11e2201eb944204147`（与 `dist/win-unpacked` 里的同一个文件相同） |
 | 测试账号的环境 | 管理员账号，**UAC 被关闭**，会话本身是提升权限的 |
 | 显示器 | 两台，都是 150% 缩放：主屏 3840×2160，副屏 2304×1296 在主屏左侧；任务栏在主屏底部 |
-| 证据目录 | `docs/vibehealth/release/evidence/qa/`（下文只写文件名）；构建与回归证据在 `evidence/build/`、`evidence/smoke/`、`evidence/regression/` |
+| 证据目录 | `docs/vibehealth/release/evidence/qa/`（下文只写文件名）；构建与回归证据在 `evidence/build/`、`evidence/smoke/`、`evidence/regression/`；草稿 Release 的 API 读回与推送命令的输出在 `evidence/release/` |
 
 证据里的本机账户目录名与计算机名已换成 `<user>`、`<machine>`，其余内容原样保留。
 
@@ -96,10 +96,10 @@
 | WIN38 | IPC 发送方校验 | PASS | 打包版自检（`release-ipc`）；安装版上的真实拒绝：桌宠页面打开设置被拒（见第 6 节）、`06-quit-from-pet.txt` |
 | WIN39 | 远程导航与外部地址 | PASS | 打包版自检（`navigation + new window denied x3`）；代码里没有 `shell.openExternal`（T-013 的契约测试 UI31、UI32） |
 | WIN40 | 网络观察 | PASS | 不带调试端口、从启动前 4 秒到运行 75 秒，609 次采样，4 个进程 **0 个 TCP/UDP 端点**：`13-network-observation.json`；同一观察器的阳性对照看到了调试端口的监听：`13b-observer-positive-control.json` |
-| WIN41 | 发布校验和 | PASS＊¹¹ | 本地安装包的 SHA256 如第 1 节；测的就是这个文件。GitHub Release 上的附件还没生成 |
-| WIN42 | 草稿 Release | NOT_RUN | 等提交与推送方式确定之后再建 |
+| WIN41 | 发布校验和 | PASS | 本地安装包的 SHA256 如第 1 节；测的就是这个文件。草稿 Release 上同名附件的 SHA256 经 API 读回，与本地一致：`evidence/release/draft-release-api.json`（注 11 已解决） |
+| WIN42 | 草稿 Release | PASS | 2026-12-06 用 `gh release create` 建成草稿预发布（没有走草稿工作流，没有发布）：`draft: true`、`prerelease: true`，标签 `v0.1.0`，三个附件都已上传；未登录访问 Release 列表返回空。`evidence/release/`。没有测到的：工作流构建的那一份安装包、点「Publish」这一步 |
 
-统计：PASS 19 项，PASS＊ 12 项，FAIL 0 项，BLOCKED 0 项，NOT_RUN 11 项。
+统计：PASS 21 项，PASS＊ 11 项，FAIL 0 项，BLOCKED 0 项，NOT_RUN 10 项。
 
 **注**
 
@@ -113,7 +113,7 @@
 8. 退出走的是快速面板的退出通道。托盘菜单的「退出」调用的是同一个 `quitApp()`，但没有点过。
 9. 「开始休息」「推迟」「跳过」实测；「当天不再提醒」这类操作只在打包版自检里覆盖。
 10. 两台显示器缩放相同，程序只在主屏上验证过；副屏存在但没把桌宠拖过去。
-11. GitHub Release 附件的校验和要等草稿建好后核对。
+11. GitHub Release 附件的校验和要等草稿建好后核对。**2026-12-06 已核对**：草稿 Release 上三个附件的 SHA256 经 API 读回，与上传的本地文件一致，所以 WIN41 不再带保留意见（`evidence/release/`）。
 
 ## 4. 安装版上的提醒流程（WIN17）
 

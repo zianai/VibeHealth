@@ -215,3 +215,12 @@
   改完之后核对过（`docs/vibehealth/release/evidence/regression/make-sheets-guard-check.txt`，54 项全过）：工具实际会用到的 9 个路径，新旧 `fileUrl` 的结果完全相同；19 个真实文件名都被 `savePng` 接受；越出项目目录的输入和带目录部分的文件名都被拒绝；87 组命令行参数下新旧写法选出的姿态和名字完全相同（含 7 个姿态两两组合的全部顺序）。又用 Electron 跑了只写 `tools/out/` 的 `analyze` 模式：启动正常，三处 `fileUrl` 加载成功、一处 `savePng` 写出成功，随后停在一个与本次改动无关的旧缺陷上（脚本引用了从未定义的常量 `IDLE`，上一个提交里就有，本次没有修）。
 - Not decided: 这个工具本身的去留（文件头注释说它是一次性的，用完可以删）；`analyze` 模式那个旧缺陷。
 - Authority or source: 人在对话里的直接指示（2026-12-06）；`.mimosa/finding-ledger` 里 2026-12-04 的记录。
+
+## 24. 提交与推送：独立分支加标签，不动 `main`；草稿用 `gh release create` 直接建
+
+- Question: 整棵工作区（含其他任务未提交的成果）怎么进 Git、到不到 GitHub、草稿 Release 怎么建。收尾时给过三种做法（独立分支加标签、更新 `main` 并走工作流、暂不推送），请产品负责人定。
+- Decision: 人于 2026-12-06 指示「我已完成登录，剩下的你帮我完成」，按第一种做法执行：工作区做成一个快照提交 `52aa44b9815c839c93db424dd15f3ac9f78c04d2`（父提交 `51e3d35`，472 个文件），放到独立分支 `release/v0.1.0`，打带说明的标签 `v0.1.0`，推送分支与标签；不上 `main`，不正式发布。草稿不用草稿工作流（它的文件不在默认分支上，触发不了），直接用 `gh release create … --draft --prerelease --verify-tag` 建，上传的是本机实测过的安装包 `dist/VibeHealth-Setup-0.1.0-x64.exe`（SHA256 `793cc3b3…092dee2`）、`dist/SHA256SUMS.txt` 与 `RELEASE-NOTES-v0.1.0.md`。
+- Subject or revision: 分支与标签都指向 `git:52aa44b9815c839c93db424dd15f3ac9f78c04d2`；草稿 Release 的编号是 `471102233`，附件的主体里安装包那一份是 `sha256:793cc3b3780b7bf407e70c10c38640abc908f2d65ae2a28edd1cebe2c092dee2`。
+- Scope and conditions: 这是高影响的对外动作，三份动作记录在 `actions/`（A-001 推送分支、A-002 推送标签、A-003 建草稿），都是 `succeeded`，读回的远端状态与附件校验和在 `docs/vibehealth/release/evidence/release/`。第一次推送被远端拒绝（令牌缺 `workflow` 权限），确认远端没有变化后，由人再授权一次才重推；这台机器直连 `github.com` 超时，命令走的是 Windows 系统代理 `127.0.0.1:10808`。没有做的：点「Publish」；把 `main` 快进到 `52aa44b`；在 GitHub 上运行两个工作流（`windows-ci` 只在推送到 `main` 或有 PR 时触发，这次推送没有触发任何运行）。
+- Not decided: 正式发布；`main` 要不要快进；发布前 Release Notes 如果再改，草稿里的附件要不要重传。
+- Authority or source: 人在对话里的直接指示（2026-12-06，原文见 `task.yaml` 的说明）；`actions/A-001` 到 `A-003`。
